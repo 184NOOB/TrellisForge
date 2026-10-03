@@ -31,6 +31,7 @@ No test here spawns or waits for a real agent, and none invokes
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import json
 import os
 import re
@@ -565,6 +566,52 @@ class DispatchChainDerivationTests(unittest.TestCase):
             )
             self.assertEqual(chain_line, "dispatch chain: second -> third")
             self.assertNotIn("frozen plans:", chain_line)
+
+    def test_format_status_repo_root_is_required(self) -> None:
+        """The silent ``repo_root`` default must stay gone: callers always pass it.
+
+        With a default, forgetting the argument made ``format_status`` compute
+        the report artifact key against the task dir instead of the repo root,
+        so a registered final report displayed as "not registered". A required
+        parameter turns that drift into an immediate ``TypeError``.
+        """
+        default = inspect.signature(ep.format_status).parameters["repo_root"].default
+        self.assertIs(default, inspect.Parameter.empty)
+
+    def test_format_status_report_key_matches_recorded_artifact(self) -> None:
+        """Display side and record side must derive the SAME repo-relative key.
+
+        The fixture drives the real ``cmd_validate`` -> ``cmd_start`` ->
+        ``cmd_record`` path (never a hand-written execution-events.jsonl) in a
+        temp task dir under the repo root, so ``rel_posix(repo_root, ...)`` is
+        exercised for real on both sides.
+        """
+        with tempfile.TemporaryDirectory(dir=REPO_ROOT) as tmp:
+            task_dir = Path(tmp)
+            report_task = _task("verify-final")
+            report_task["verification"] = {
+                "level": "report",
+                "required_checks": ["final-report-written"],
+                "report_path": "final-report.md",
+            }
+            _write_plan(task_dir, _plan([report_task], status="proposed"))
+            ep.cmd_validate(REPO_ROOT, task_dir)
+            ep.cmd_start(REPO_ROOT, task_dir, "verify-final")
+            (task_dir / "final-report.md").write_text(
+                "report body\n", encoding="utf-8", newline="\n"
+            )
+            ep.cmd_record(
+                REPO_ROOT, task_dir, "verify-final", "pass", "fixture", 0,
+                "final-report.md", "fixture", "final-report-written",
+            )
+            text = ep.format_status(task_dir, REPO_ROOT)
+            self.assertIn("[ in_progress] verify-final", text)
+            self.assertNotIn("not registered via record --artifact", text)
+            self.assertNotIn("missing final-report.md file", text)
+
+            (task_dir / "final-report.md").unlink()
+            missing = ep.format_status(task_dir, REPO_ROOT)
+            self.assertIn("missing final-report.md file", missing)
 
 
 if __name__ == "__main__":

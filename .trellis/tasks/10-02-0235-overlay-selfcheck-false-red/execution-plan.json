@@ -1,0 +1,456 @@
+{
+  "schema": 3,
+  "task": ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red",
+  "revision": 1,
+  "status": "approved",
+  "audit": {
+    "required": true,
+    "file": "execution-events.jsonl"
+  },
+  "created_by": "main-session",
+  "goal": "在发布模板内修掉四处「只在 Forge 源树/本机成立」的隐含主语缺陷：TEMPLATE-CONTENTS 登记断言加 skip 守卫、删除 .opencode/package.json 存在性断言、硬编码 D:/node 路径换三级候选解析、format_status 的 repo_root 改为必传并加回归锁；只改 4 个模板文件，不碰根目录自用实现与任何版本资产。",
+  "constraints": {
+    "forbidden_git_operations": [
+      "commit",
+      "push",
+      "tag",
+      "reset",
+      "restore-modified-source"
+    ],
+    "max_tasks": 8,
+    "max_edits_per_file": 8,
+    "allow_parallel_tasks": false
+  },
+  "tasks": [
+    {
+      "id": "baseline",
+      "title": "批次0：清理模板 __pycache__ 并建立三套件真基线",
+      "status": "completed",
+      "objective": "删除 templates/embedded-c-overlay/ 下全部 54 个 2026-10-01 遗留 .pyc（仅模板内，不动根目录），确认 git status --short -- templates 仍无输出；随后按 research/01-baselines.md 逐条复现三套件基线：安装器套件预期 Ran 52 tests 且 OK（超时放大到 >=600000ms，输出重定向后按 utf-16 解析），模板套件预期 Ran 271 tests 且 OK，根套件预期 Ran 271 tests 且 FAILED (errors=1)、唯一错误为 test_template_contents_registers_new_tests；并把 plan.py status 的改前完整输出存到 research/03-status-before.txt 作为批次4逐字对照物。若清理后安装器套件仍非全绿，立即停止并报告，不得进入后续批次。",
+      "depends_on": [],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          "tests/**",
+          "tools/**",
+          ".trellis/scripts/**",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/research/03-status-before.txt"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "pycache-cleaned",
+          "installer-baseline-green",
+          "template-baseline-271-ok",
+          "root-baseline-271-1error",
+          "status-before-captured"
+        ]
+      },
+      "verification_results": {
+        "pycache-cleaned": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:45:03Z",
+          "command": "powershell-remove-pycache",
+          "summary": "Removed 6 __pycache__ dirs / 54 pyc under templates/embedded-c-overlay only; 0 remaining; git status -- templates clean"
+        },
+        "installer-baseline-green": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:45:03Z",
+          "command": "unittest-installer-baseline",
+          "summary": "Ran 52 tests in 167.560s; OK (after pycache cleanup; matches expected true baseline)"
+        },
+        "template-baseline-271-ok": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:45:03Z",
+          "command": "unittest-template-baseline",
+          "summary": "Ran 271 tests in 7.021s; OK"
+        },
+        "status-before-captured": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:45:03Z",
+          "command": "capture-status-before",
+          "summary": "research/03-status-before.txt (13073 bytes) holds root CLI + template CLI + 3 in-process call paths under template execution_plan.py"
+        },
+        "root-baseline-271-1error": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:45:24Z",
+          "command": "check-root-suite-baseline",
+          "summary": "Wrapper assert: Ran 271 tests; FAILED (errors=1); unique error test_template_contents_registers_new_tests FileNotFoundError root TEMPLATE-CONTENTS.md; matches research/01-baselines.md"
+        }
+      }
+    },
+    {
+      "id": "fix-contents-skip",
+      "title": "批次1（R1）：TEMPLATE-CONTENTS 登记断言加 skipUnless 守卫",
+      "status": "completed",
+      "objective": "在 test_codex_native_wait_contract.py 的 test_template_contents_registers_new_tests（:306）上方加 @unittest.skipUnless(TEMPLATE_CONTENTS.is_file(), <理由串>)，理由串须说明 TEMPLATE-CONTENTS.md 是 Forge 侧发布清单、永不安装到下游、故登记只在源树内可断言。不得改动 :25 的 REPO_ROOT、:35 的 TEMPLATE_CONTENTS、:307-309 的断言正文，不得删除该测试方法，不得改同 TestNativeWaitContractText 类的其他用例。守卫必须使下游结果为 skipped 而非 pass。",
+      "depends_on": [
+        "baseline"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_codex_native_wait_contract.py",
+          "templates/embedded-c-overlay/TEMPLATE-CONTENTS.md",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/design.md"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_codex_native_wait_contract.py"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "py-compile-codex-wait",
+          "template-suite-271-ok"
+        ]
+      },
+      "verification_results": {
+        "py-compile-codex-wait": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:46:12Z",
+          "command": "py-compile-codex-wait",
+          "summary": "py_compile pass on test_codex_native_wait_contract.py; generated __pycache__ deleted under templates"
+        },
+        "template-suite-271-ok": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:46:12Z",
+          "command": "unittest-template-suite",
+          "summary": "Ran 271 tests in 5.991s; OK; guarded test still runs (ok, not skipped) in source tree"
+        }
+      }
+    },
+    {
+      "id": "fix-packagejson-assert",
+      "title": "批次2（R2）：删除 .opencode/package.json 存在性断言",
+      "status": "completed",
+      "objective": "在 test_opencode_platform_contract.py 的 test_local_package_json_is_gitignored_not_delivered 内删除 :193-196 的 self.assertFalse((OPENCODE / \"package.json\").exists(), ...) 整块，保留 :190-192 的 gitignore 两行断言（package.json 与 package-lock.json），并把 :187-189 的行内注释改写为「本机依赖清单由使用者生成，『不作为模板文件交付』这一半由 Forge 侧 tests/test_overlay_tools.py:321 保证，本文件只断言下游侧成立的 gitignore 合同」。方法名保持不变。不得改动 :101-114 的 REQUIRED_ROOTS、:130 的 LOCAL_ONLY_UPSTREAM_PATHS、:179-182 的跳过分支、:198 之后的 Node harness 用例。",
+      "depends_on": [
+        "fix-contents-skip"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_opencode_platform_contract.py",
+          "tests/test_overlay_tools.py",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/design.md"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_opencode_platform_contract.py"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "py-compile-opencode-contract",
+          "template-suite-271-ok"
+        ]
+      },
+      "verification_results": {
+        "py-compile-opencode-contract": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:46:40Z",
+          "command": "py-compile-opencode-contract",
+          "summary": "py_compile pass; generated __pycache__ deleted under templates"
+        },
+        "template-suite-271-ok": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:46:40Z",
+          "command": "unittest-template-suite",
+          "summary": "Ran 271 tests in 5.766s; OK; gitignore two-line assertions kept, assertFalse package.json removed, method name unchanged"
+        }
+      }
+    },
+    {
+      "id": "fix-hardcoded-npm-path",
+      "title": "批次3（R3）：硬编码 D:/node 路径换三级有序候选解析",
+      "status": "completed",
+      "objective": "在 test_opencode_platform_contract.py 的 LOCAL_ONLY_UPSTREAM_PATHS（:130）之后新增模块级常量 _UPSTREAM_PKG_SUBPATH = (\"dist\", \"configurators\", \"opencode.js\") 与 _UPSTREAM_RESOLVE_TIMEOUT = 30，并新增 _upstream_pkg_candidates() -> list[str]，严格按 design.md §3.3：① TRELLIS_UPSTREAM_PKG_DIR 环境变量；② shutil.which(\"npm\") 守卫下的 npm root -g 拼接 @mindfoldhq/trellis；③ _NODE 存在时 node -e require.resolve('@mindfoldhq/trellis/package.json')（cwd=str(TEMPLATE_ROOT)）取其父目录；按序去重，捕获 OSError/SubprocessError/TimeoutError 并降级为少一个候选，永不抛异常、永不虚构路径。把 :160-161 的 pkg_entry 与 candidates 替换为 candidates = _upstream_pkg_candidates()，探测循环体改用 Path(base).joinpath(*_UPSTREAM_PKG_SUBPATH).as_posix()。保留 :151 的 skipIf(_NODE is None)、timeout=60、:171-174 的 skipTest 分支与 :176 的 >=50 断言；skip 文案可改为「未能在本机定位上游 @mindfoldhq/trellis」但不得改成 pass 或静默返回。不得新增任何 import。",
+      "depends_on": [
+        "fix-packagejson-assert"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_opencode_platform_contract.py",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/design.md",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/research/01-baselines.md"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_opencode_platform_contract.py"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "py-compile-opencode-contract",
+          "template-suite-271-ok",
+          "node-global-zero-hit"
+        ]
+      },
+      "verification_results": {
+        "py-compile-opencode-contract": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:47:42Z",
+          "command": "py-compile-opencode-contract",
+          "summary": "py_compile pass; generated __pycache__ deleted under templates"
+        },
+        "template-suite-271-ok": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:47:42Z",
+          "command": "unittest-template-suite",
+          "summary": "Ran 271 tests in 6.123s; OK; test_collector_path_parity actually ran and passed via npm root -g"
+        },
+        "node-global-zero-hit": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:47:42Z",
+          "command": "check-hardcoded-paths",
+          "summary": "node_global and D:/node zero hits under template; root D:/d/Users comments intact; helper candidates=[D:/node/node_global/node_modules/@mindfoldhq/trellis]"
+        }
+      }
+    },
+    {
+      "id": "fix-format-status-repo-root",
+      "title": "批次4（R4+R5）：format_status 的 repo_root 改为必传并加 2 条回归锁",
+      "status": "completed",
+      "objective": "R4：把模板 common/execution_plan.py:2123 的签名改为 def format_status(task_dir: Path, repo_root: Path, *, verbose: bool = True) -> str:（移除 Path | None 与 = None，若 docstring 描述 repo_root 可选则同步改为必传语义），并把 :2193-2195 改为 report_key = _artifact_requirement_key(repo_root, live_dir, REPORT_FILE)，删除 or live_dir 兜底。严禁改动 :186-187 的 rel_posix、:1744-1754 的 _resolve_artifact_path/_artifact_requirement_key、:1906-1931 的 cmd_done 门禁、:2284 的 plan_breadcrumb、:2388 与 :2424 的 plan_protocol_block，以及 common/config.py:187 与 common/trellis_config.py:122 的 repo_root or 兜底。R5：在模板 tests/test_dispatch_chain_contract.py 内补 import inspect（若尚未导入）并新增恰好 2 个测试方法——test_format_status_repo_root_is_required 断言 inspect.signature(ep.format_status).parameters[\"repo_root\"].default is inspect.Parameter.empty；test_format_status_report_key_matches_recorded_artifact 构造 verification.level == \"report\" 的 phase，经真实 record --artifact final-report.md 登记并落盘该文件后断言 format_status(task_dir, REPO_ROOT) 输出不含 not registered via record --artifact，随后删除该文件断言输出含 missing final-report.md file。必须走真实 record 路径产生事件，不得手写 execution-events.jsonl 伪造 artifact 字段。既有 5 个 test_format_status_* 用例（:470-561）与 test_execution_plan.py 全部零改动。零行为变化证明：模板 execution_plan.py 内 repo_root or  零命中，且重跑批次0捕获的 plan.py status 命令输出与 research/03-status-before.txt 逐字一致。",
+      "depends_on": [
+        "fix-hardcoded-npm-path"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/.trellis/scripts/common/execution_plan.py",
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_dispatch_chain_contract.py",
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_execution_plan.py",
+          "templates/embedded-c-overlay/.trellis/scripts/plan.py",
+          ".trellis/spec/main/tooling/python.md",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/design.md",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/research/02-format-status-repo-root.md"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/.trellis/scripts/common/execution_plan.py",
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_dispatch_chain_contract.py"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "py-compile-execution-plan",
+          "py-compile-dispatch-chain",
+          "template-suite-273-ok",
+          "repo-root-or-zero-hit",
+          "status-output-byte-identical"
+        ]
+      },
+      "verification_results": {
+        "py-compile-execution-plan": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:53:46Z",
+          "command": "py-compile-execution-plan",
+          "summary": "py_compile pass on template common/execution_plan.py; __pycache__ deleted under templates"
+        },
+        "py-compile-dispatch-chain": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:53:47Z",
+          "command": "py-compile-dispatch-chain",
+          "summary": "py_compile pass on test_dispatch_chain_contract.py; import inspect added; 2 new methods appended only"
+        },
+        "template-suite-273-ok": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:53:47Z",
+          "command": "unittest-template-suite",
+          "summary": "Ran 273 tests in 6.009s; OK; both new tests ran and passed (27 in module, not skipped)"
+        },
+        "repo-root-or-zero-hit": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:53:47Z",
+          "command": "grep-repo-root-or",
+          "summary": "0 hits of 'repo_root or ' in template common/execution_plan.py; rel_posix/cmd_done/plan_breadcrumb/plan_protocol_block untouched"
+        },
+        "status-output-byte-identical": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:53:47Z",
+          "command": "verify-status-equivalence",
+          "summary": "Replay vs research/03-status-before.txt: sections [1][2][3] byte-identical; old HEAD vs edited module byte-identical on frozen report fixture for all 3 real call paths"
+        }
+      }
+    },
+    {
+      "id": "downstream-parity",
+      "title": "批次5（R9）：构造忠实下游布局证明修复真的生效",
+      "status": "completed",
+      "objective": "在 C:/Users/10671/AppData/Local/Temp/opencode 下建临时目录并全量复制 templates/embedded-c-overlay/（排除 __pycache__）；在副本内模拟安装器排除行为与接入指南第 7 步：删除 TEMPLATE-CONTENTS.md 与 AGENTS.md.template，创建 .opencode/package.json（形如 {\"dependencies\": {\"@opencode-ai/plugin\": \"1.18.32\"}}），保留受管交付物 .opencode/.gitignore。以临时目录为 cwd 跑 test_codex_native_wait_contract.py、test_opencode_platform_contract.py、test_dispatch_chain_contract.py 三个模块：必须零 FAIL 零 ERROR，test_template_contents_registers_new_tests 必须计为 skipped（而非 pass），test_collector_path_parity 允许 skipped，R5 新增 2 例必须真跑且通过。若出现其他失败，不得通过放宽断言修绿：先判断是否属临时副本缺少下游未交付文件所致并记录结论，无法归因则停止报告。最后删除临时目录并确认工作树无残留。",
+      "depends_on": [
+        "fix-format-status-repo-root"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/design.md"
+        ],
+        "write": []
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "downstream-three-modules-green",
+          "contents-test-skipped-not-passed",
+          "temp-dir-removed"
+        ]
+      },
+      "verification_results": {
+        "downstream-three-modules-green": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:55:39Z",
+          "command": "run-downstream-parity",
+          "summary": "Downstream copy (TEMPLATE-CONTENTS/AGENTS.md.template removed, .opencode/package.json created): codex 23 OK(skipped=1); opencode 13 OK; dispatch 27 OK; zero FAIL/ERROR"
+        },
+        "contents-test-skipped-not-passed": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:55:39Z",
+          "command": "run-downstream-parity",
+          "summary": "test_template_contents_registers_new_tests ... skipped with the Forge-only reason string (not ok/pass)"
+        },
+        "temp-dir-removed": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T09:55:39Z",
+          "command": "run-downstream-parity",
+          "summary": "Harness asserts the copy at Temp/opencode/downstream-parity is removed in finally; Test-Path false; worktree untouched"
+        }
+      }
+    },
+    {
+      "id": "verify-final",
+      "title": "批次6：边界审计、全量验证与四项交接",
+      "status": "completed",
+      "objective": "逐条取证 AC1-AC9：git diff --stat -- .trellis 必须无输出（根目录自用实现零 diff）；git status --short 显示改动只落在 templates/embedded-c-overlay/ 的 4 个文件与本任务目录，VERSION、history/、migrations/、tools/、tests/、README.md、docs/、模板 TEMPLATE-CONTENTS.md 与三份 findings 文档全部零 diff；重跑根套件确认仍为 Ran 271 tests / FAILED (errors=1) 且唯一错误与失败集合与基线完全一致；重跑安装器套件（超时 >=600000ms，输出按 utf-16 解析），逐一确认所有新增失败均可归因于 Assert-OverlayLiveTemplateMatchesManifest 的同版本漂移（错误串含「同一版本 live 模板与 manifest 漂移」）且漂移清单恰为本任务改动的 4 个文件，出现任何其他类别失败即视为本任务引入的缺陷必须修复；重跑模板套件确认 Ran 273 tests / OK；确认 node_global 与 D:/node 在模板内零命中且 .claude/hooks/session-start.py:27 与 .codex/hooks/session-start.py:49 的 D:/d/Users... 注释未被误改；git diff --check 无输出；4 个改动文件 python -m py_compile 通过；构建/部署/硬件验证报告 not applicable。最后写 final-report.md，含四处改动 diff 摘要、逐 AC 证据、基线对照表（模板 271->273、根 271/1error 不变、安装器漂移归因清单）、下游等价性结论、D1 造成的根/模板 execution_plan.py 分叉事实，以及四项交接给收尾任务 10-02-0135：① 带上 master:74c3a74；② 把接入指南第 9 步「修复排在 1.4」改为事实描述并同步 README 验证与安全边界；③ 生成 1.4 manifest/对象/structural/1.3-to-1.4.json 收口漂移；④ 处置三份受管 findings 文档中已失效的 R2-1/L5/R3-2 条目。",
+      "depends_on": [
+        "baseline",
+        "fix-contents-skip",
+        "fix-packagejson-assert",
+        "fix-hardcoded-npm-path",
+        "fix-format-status-repo-root",
+        "downstream-parity"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/**",
+          "tests/**",
+          "tools/**",
+          "history/**",
+          "migrations/**",
+          "docs/**",
+          "README.md",
+          "VERSION"
+        ],
+        "write": [
+          "final-report.md"
+        ]
+      },
+      "verification": {
+        "level": "report",
+        "required_checks": [
+          "root-zero-diff",
+          "write-boundary-audit",
+          "root-suite-baseline-identical",
+          "installer-drift-attributable",
+          "template-suite-273-ok",
+          "hardcoded-path-zero-hit",
+          "diff-check",
+          "py-compile-all",
+          "final-report-written"
+        ],
+        "report_path": "final-report.md"
+      },
+      "verification_results": {
+        "root-zero-diff": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:37Z",
+          "command": "check-write-boundary",
+          "summary": "git diff --stat -- .trellis empty; root .trellis/ self-use implementation zero diff"
+        },
+        "write-boundary-audit": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:37Z",
+          "command": "check-write-boundary",
+          "summary": "Tracked changes exactly the 4 template files; untracked only .trellis/tasks dirs; VERSION/history/migrations/tools/tests/README/docs/TEMPLATE-CONTENTS zero diff"
+        },
+        "root-suite-baseline-identical": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:37Z",
+          "command": "check-root-suite-baseline",
+          "summary": "Ran 271 tests; FAILED (errors=1); unique error test_template_contents_registers_new_tests FileNotFoundError; identical to baseline"
+        },
+        "installer-drift-attributable": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:37Z",
+          "command": "check-installer-drift",
+          "summary": "52 tests/failures=29; all attributed to same-version drift; mismatch list exactly the 4 edited files; scratch probe refused pre-backup"
+        },
+        "template-suite-273-ok": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:37Z",
+          "command": "unittest-template-suite",
+          "summary": "Ran 273 tests in 6.617s; OK"
+        },
+        "hardcoded-path-zero-hit": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:37Z",
+          "command": "check-hardcoded-paths",
+          "summary": "node_global / D:/node zero hits under template; root D:/d/Users comments intact; pkcs cleaned"
+        },
+        "diff-check": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:38Z",
+          "command": "git-diff-check",
+          "summary": "git diff --check no output"
+        },
+        "py-compile-all": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:38Z",
+          "command": "py-compile-all",
+          "summary": "py_compile pass on all 4 changed files; template __pycache__ cleaned afterwards (pyc=0)"
+        },
+        "final-report-written": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-03T10:03:38Z",
+          "command": "write-final-report",
+          "summary": "final-report.md written: per-AC evidence, baseline table, downstream parity, D1 fork, 4 handoffs to 10-02-0135, deviations",
+          "artifact": ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/final-report.md"
+        }
+      }
+    }
+  ],
+  "approved_fingerprint": "4f2dc3bdbbf9ef7fa7e67e7949bd1ce6e8be794281bc13506ada1afafed11799"
+}

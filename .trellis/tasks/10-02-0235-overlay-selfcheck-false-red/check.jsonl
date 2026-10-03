@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "审查是否越界：根目录自用实现必须零 diff，VERSION/history/manifest/结构链/README/接入指南/TEMPLATE-CONTENTS 不得被触碰"}
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "审查安装器套件的新增红是否全部可归因于同版本漂移，且实施者没有为修绿改写版本资产"}
+{"file": ".trellis/spec/shared/validation.md", "reason": "审查六类验证是否分别如实报告，skip 与探测失败没有被记成 pass，not applicable 类别有说明"}
+{"file": ".trellis/spec/guides/index.md", "reason": "AI 交叉审查假阳性核验规则（信任边界混淆、忽略设计注释、变量误读、同义反复测试），用于复核 finding 真实性与定级"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "审查模板断言、下游验证与接入指南文档三层的措辞一致性，以及交接给收尾任务的文档改写项是否完整"}
+{"file": ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/research/01-baselines.md", "reason": "比对实施前后失败集合是否完全一致，确认根副本 1 个既有 error 未被扩大、模板 271 例未退化"}
+{"file": ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/research/02-format-status-repo-root.md", "reason": "审查 R8：签名默认值确已移除、键一致性断言真实存在、三条调用路径输出零变化、既有 format_status 用例未被修改，以及写入面是否与用户选定的 D1/D2 一致"}

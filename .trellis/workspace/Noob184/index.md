@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 16
-- **Last Active**: 2026-10-09
+- **Total Sessions**: 17
+- **Last Active**: 2026-10-10
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~485 | Active |
+| `journal-1.md` | ~515 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 17 | 2026-10-10 | 覆盖层种子所有权与规则槽位保护完成 | `4289e1f` | `v1.4-development` |
 | 16 | 2026-10-09 | 完成 PRD 先行两段式规划并归档 | `82fff34` | `v1.4-development` |
 | 15 | 2026-10-03 | 修复覆盖层自检在下游必红的断言与 format_status 默认参数陷阱 | `217152a`, `a2fe3d1` | `v1.4-development` |
 | 14 | 2026-10-01 | 发布 TrellisForge 1.3 并归档父任务 | `869d7ab` | `v1.3-development` |

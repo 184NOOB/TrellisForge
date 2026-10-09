@@ -483,3 +483,33 @@ trellis-implement(sonnet) 8/8 阶段交付 templates/embedded-c-overlay/.opencod
 ### Status
 
 [OK] **Completed**
+
+
+## Session 17: 覆盖层种子所有权与规则槽位保护完成
+
+**Date**: 2026-10-10
+**Task**: 覆盖层种子所有权与规则槽位保护完成
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+完成通用代理、seeded所有权与原始字节槽位保护；standard审查发现的转权漏洞及根测试假红已修复，归档任务。正式1.4发布资产与真实入口闭合交接发布收尾任务。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `4289e1f` | (see git log) |
+
+### Testing
+
+- [OK] 合成15项、历史52项及修复后9项通过；模板275项通过；根271项270通过1跳过，部分验证使用已记录的沙箱环境适配。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 发布收尾任务生成1.4对象、清单、迁移链及版本号，完成真实入口验证。

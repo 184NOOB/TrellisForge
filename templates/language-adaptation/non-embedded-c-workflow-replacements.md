@@ -1,20 +1,28 @@
-# 非嵌入式 C 迁移替换表
+# 新归属模型下的项目适配
 
-TrellisForge 的规划收敛、用户审批、派发边界、批量探索、阶段验证、停止条件和
-review profile 可保留。迁移到其他语言时，只按本表替换领域语义，不得让 AI
-重新设计整套工作流。
+通用受管工作流与代理不再要求手工替换 C/固件术语。规划、批准、执行链、审查
+等级和真实验证报告协议由官方正文维护；不要为了换语言改写这些协议。
+新归属须由下一版 manifest 与相邻 ownership 动作发布后才生效；在当前真实
+发布资产尚未更新时，安装与升级入口因 live 漂移阻断，这是发布交接红窗。
 
-| 文件 | 搜索的 C/固件语义 | 替换规则 |
-| --- | --- | --- |
-| `.trellis/workflow.md` | `embedded C project`、`firmware Specs`、`target builds`、`hardware validation` | 替换为目标语言的项目 Spec、构建/测试和部署验证；保留规划门禁、派发边界和效率规则 |
-| `.trellis/agents/implement.md` | 嵌入式 C 检查、目标构建、硬件验证 | 改为项目定义的静态分析、测试、构建和运行时验证 |
-| `.trellis/agents/check.md` | 嵌入式 C Spec、目标构建、硬件合同 | 改为目标语言的影响范围、依赖、接口和验证合同 |
-| `.agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md` | ISR、DMA、Flash、寄存器、硬件验证 | 替换为目标语言的并发、依赖、迁移、兼容和发布风险 |
-| `.claude/agents/trellis-*.md` | 不虚构 Web lint/typecheck、目标构建 | 改为只运行目标项目已定义的检查和构建命令 |
-| `.codex/agents/trellis-*.toml` | 嵌入式 C 项目检查/目标构建 | 同步目标语言的验证类别和报告字段 |
-| `.claude/hooks/inject-subagent-context.py`、`.codex/hooks/inject-subagent-context.py` | C 固件检查和硬件验证提示 | 同步替换完成提示中的领域类别，不改变上下文注入和停止逻辑 |
-| `.trellis/spec/shared/*.md`、`AGENTS.md` | MCU、ISR、DMA、Flash、寄存器约束 | 用目标语言的真实仓库结构、工具链、并发和部署约束替换占位符 |
+项目适配分三处：
 
-禁止只改命令名称而保留 C 固件风险术语；也禁止为了换语言删除规划收敛或
-子代理批量操作规则。
+1. 填写根 AGENTS.md 的仓库事实、真实命令与约束；安装器只生成
+   AGENTS.md.trellisforge-template，不覆盖根文件，TRELLIS 官方块人工合并。
+2. 编辑 .trellis/spec/shared/ 中的 validation.md、hardware-contracts.md、
+   repository-layout.md、index.md。这些 seeded 文件保留嵌入式 C 初始示例；
+   非嵌入式项目用真实语言、并发、部署、工具链事实替换示例及占位符。
+   无硬件目标时报告 not applicable，不编造硬件验证或构建命令。
+3. 针对单个 check/implement 代理的增量规则写进该代理 project-rules 槽。
+   Markdown 和 Codex TOML 提示词内都使用配对 HTML START/END 标记。
+   保留标记；Codex literal 多行槽体不得含连续三个单引号或非法控制字符。
+   八份代理槽不自动同步，共用规则应写 AGENTS.md 或 seeded Spec。
 
+首次 managed→seeded 交接以磁盘实测为准：未定制刷新新种子，已定制原样保留。
+首次新增 seeded 已有文件也保留；之后升级不覆盖、不合并，用户删除不复活。
+.opencode/.gitignore 可维护项目共享项，本机私有项用 .git/info/exclude。
+trellis-maintenance.md 继续受管，不作为项目事实适配入口。
+
+历史规则写在槽外时，首次迁移仍可能出现三方冲突。审查 Git 元数据运行目录
+的候选和 originals 原文附件，把持续规则搬进项目 Spec 或槽后重新预检。
+不要用 -Force 安装器替代升级：Force 会备份后整文件覆盖种子与槽。

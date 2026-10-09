@@ -328,7 +328,7 @@ class OpenCodeClosureStaticTests(unittest.TestCase):
         self.assertNotIn("TypeCheck: Passed", text)
         self.assertNotIn("fix them directly. Re-run project checks", text)
         self.assertIn("not applicable", text)
-        self.assertIn("hardware validation", text.lower())
+        self.assertIn("target validation", text.lower())
 
     def test_no_stale_semantics_anywhere_in_opencode_tree(self) -> None:
         for path in OPENCODE.rglob("*"):

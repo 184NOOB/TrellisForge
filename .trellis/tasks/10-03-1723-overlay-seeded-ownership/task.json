@@ -1,0 +1,29 @@
+{
+  "id": "overlay-seeded-ownership",
+  "name": "overlay-seeded-ownership",
+  "title": "覆盖层去定制化：通用代理、播种 Spec 与所有权模型改造",
+  "description": "",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": null,
+  "package": "main",
+  "priority": "P2",
+  "creator": "Noob184",
+  "assignee": "Noob184",
+  "createdAt": "2026-10-03",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "master",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "10-02-0134-trellisforge-1-4-upgrade",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "planning_ready": "true",
+    "plan_approved": "true"
+  }
+}

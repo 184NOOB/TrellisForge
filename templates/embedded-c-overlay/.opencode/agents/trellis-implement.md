@@ -194,10 +194,10 @@ Read the task's prd.md, design.md if present, and implement.md if present:
 
 ### 4. Verify
 
-Run only the affected static checks, tests, and target builds explicitly
+Run only the affected static checks, tests, and project-defined builds explicitly
 defined by the task PRD, `AGENTS.md`, or validation Specs. Do not invent
-generic Web lint/typecheck commands. If a category has no applicable command,
-report `not applicable` or `not run` with the reason. Keep hardware validation
+commands absent from the project command inventory. If a category has no applicable command,
+report `not applicable` or `not run` with the reason. Keep target validation
 separate from executable checks.
 
 ---
@@ -225,8 +225,8 @@ separate from executable checks.
 
 - Static checks: <pass|fail|not run|not applicable + reason>
 - Tests: <pass|fail|not run|not applicable + reason>
-- Target builds: <pass|fail|not run|not applicable + reason>
-- Hardware validation: <user-confirmed pass|fail|not run|not applicable + reason>
+- Builds: <pass|fail|not run|not applicable + reason>
+- Target validation: <user-confirmed pass|fail|not run|not applicable + reason>
 ```
 
 ---
@@ -237,3 +237,9 @@ separate from executable checks.
 - Don't add unnecessary abstractions
 - Only do what's required, no over-engineering
 - Keep code readable
+
+Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
+
+<!-- tf:slot project-rules START -->
+<!-- Add rules for this agent here; keep the START/END markers. -->
+<!-- tf:slot project-rules END -->

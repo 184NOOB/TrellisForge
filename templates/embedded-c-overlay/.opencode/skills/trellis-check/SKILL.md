@@ -1,6 +1,6 @@
 ---
 name: trellis-check
-description: "Quality verification for the current Trellis task under the project's five-level review profile. Uses the PROJECT_PREFIX-trellis-review Skill as the authoritative profile contract; fixes only mechanical, small, and determinate in-scope issues; reports static checks, tests, target builds, and hardware validation separately. Use when code is written and needs quality verification, before commit preparation, or to catch context drift during long sessions."
+description: "Quality verification for the current Trellis task under the project's five-level review profile. Uses the PROJECT_PREFIX-trellis-review Skill as the authoritative profile contract; fixes only mechanical, small, and determinate in-scope issues; reports static checks, tests, project-defined builds, and target validation separately. Use when code is written and needs quality verification, before commit preparation, or to catch context drift during long sessions."
 ---
 
 # Code Quality Check
@@ -56,19 +56,18 @@ rounds, do not waive blocking findings by lowering the profile.
 
 ## Step 4: Run Project-Defined Checks Only
 
-Run only the affected static checks, tests, and target builds explicitly
-defined by the task PRD, `AGENTS.md`, or validation Specs. For this embedded C
-project there is no generic Web lint/typecheck assumption. Report each category
+Run only the affected static checks, tests, and project-defined builds explicitly
+defined by the task PRD, `AGENTS.md`, or validation Specs. The command inventory is authoritative in AGENTS.md repository facts and
+`.trellis/spec/shared/validation.md`; never invent undefined commands. Report each category
 separately as `pass | fail | not run | not applicable` with reasons. Keep
-physical hardware validation distinct from executable checks and never report
-an unrun build, test, or hardware validation as passed.
+user-confirmed target validation distinct from executable checks and never report
+an unrun build, test, or target validation as passed.
 
 ## Step 5: Review Against the Change Set
 
-Check layering, error handling, boundary conditions, and (where affected) ISR
-boundedness, DMA buffer ownership, shared state, scheduler blocking,
-persistent-state restore order, fixed hardware contracts, Flash layout, and
-protocol compatibility. Trace each acceptance criterion to implementation or
+Check layering, error handling, boundary conditions, and the risk categories
+defined by project Specs: concurrency, resource lifetimes, platform/OS
+contracts, and release compatibility. Trace each acceptance criterion to implementation or
 validation evidence.
 
 Also verify the execution plan has no verification downgrade:

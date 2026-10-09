@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import sys
+import tomllib
 import unittest
 
 
@@ -283,6 +284,38 @@ class ReviewProfileContractTests(unittest.TestCase):
         # The hook must not grow review routing or gate logic.
         self.assertNotIn("VALID_REVIEW_LEVELS", hook)
         self.assertNotIn("validate_planning_gate", hook)
+
+
+class GenericAgentAndSlotContractTests(unittest.TestCase):
+    def test_all_eight_runtime_prompts_have_named_project_slot(self):
+        paths = [TEMPLATE_ROOT / '.trellis' / 'agents' / (role + '.md')
+                 for role in ('check', 'implement')]
+        paths += [TEMPLATE_ROOT / ('.' + platform) / 'agents' / ('trellis-' + role + extension)
+                  for platform, extension in (('claude', '.md'), ('codex', '.toml'), ('opencode', '.md'))
+                  for role in ('check', 'implement')]
+        for path in paths:
+            with self.subTest(path=path):
+                source = _read(path)
+                prompt = tomllib.loads(source)['developer_instructions'] if path.suffix == '.toml' else source
+                self.assertEqual(prompt.count('<!-- tf:slot project-rules START -->'), 1)
+                self.assertEqual(prompt.count('<!-- tf:slot project-rules END -->'), 1)
+                self.assertIn('AGENTS.md repository facts', prompt)
+                self.assertIn('.trellis/spec/shared/validation.md', prompt)
+                self.assertIn('Never invent commands this project has not defined', prompt)
+                for phrase in ('embedded C', 'public headers', 'target builds', 'hardware validation',
+                               'ISR boundedness', 'DMA buffer ownership', 'Flash layout'):
+                    self.assertNotIn(phrase, prompt)
+                if path.suffix == '.toml':
+                    self.assertIn("developer_instructions = '''", source)
+
+    def test_review_risk_examples_are_defined_by_project_specs(self):
+        for path in (REVIEW_SKILL, OPENCODE_REVIEW_SKILL):
+            text = _read(path)
+            self.assertIn('risk categories defined by project Specs', text)
+            self.assertIn('AGENTS.md repository facts', text)
+            self.assertNotRegex(text, r'public\s+headers')
+            for phrase in ('ISR boundedness', 'DMA buffer ownership', 'fixed hardware', 'Flash layout'):
+                self.assertNotIn(phrase, text)
 
 
 if __name__ == "__main__":

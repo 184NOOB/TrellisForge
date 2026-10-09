@@ -1,0 +1,28 @@
+{
+  "AC1": "pass: content-checks.txt and domain-allowed.json",
+  "AC2": "pass for implemented mechanism: review-fix-synthetic-final.txt 15 pass; two independent entry probes reject intermediate exit/retake with zero writes",
+  "AC3": "pass: synthetic bytes/fail-closed matrix, slot-carriers and TOML runtime checks",
+  "AC4": "pass: synthetic install, backup, rollback and idempotence matrix",
+  "AC5": "template 275 pass with explicit environment adaptations; historical 52 pass; synthetic 12 plus subsequent receipt-only pass; real tools 64 has 29 accepted handoff failures and 1 environment error",
+  "AC6": "pass with explicit environment adaptations: original root 271 tests, 270 pass and 1 justified skip; root lacks release manifest, template registration executes and passes; B2 resolved under user-authorized test-only guard",
+  "AC7": "pass: handoff-to-release.md",
+  "root_runtime": {
+    "total": 271,
+    "pass": 270,
+    "skipped": 1,
+    "errors": 0,
+    "suite_pass": true,
+    "environment_adapted": true,
+    "historical_error_preserved_in_prior_logs": true
+  },
+  "root_tools": {
+    "total_at_full_run": 64,
+    "accepted_failures": 29,
+    "environment_errors": 1,
+    "suite_pass": false
+  },
+  "root_workflow_runtime_changed": [],
+  "authorized_root_test_changed": ".trellis/scripts/tests/test_codex_native_wait_contract.py",
+  "independent_standard_review": "completed one standard round; cross-line headers mechanically fixed; B1 implementation fixed and 15 synthetic/9 historical targeted checks pass; B2 resolved with user-approved existing template guard and actual complete root suite",
+  "claim": "evidence aggregation pass is not a claim that original suites passed"
+}

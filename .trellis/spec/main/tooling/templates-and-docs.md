@@ -3,7 +3,9 @@
 ## 发布边界
 
 - `templates/embedded-c-overlay/` 是面向下游嵌入式 C 项目的发布模板；其中的硬件术语仅属于模板示例，不代表本仓库拥有硬件目标。
-- `templates/language-adaptation/` 描述迁移到其他语言时必须替换的 C 特化规则。
+- `templates/language-adaptation/` 描述新归属模型下的项目适配：修改根 AGENTS
+  仓库事实、seeded Spec 和单代理 project-rules 槽，不再逐文件替换通用受管正文。
+  领域实例保留在种子中；新归属由发布 manifest 与结构链生效，不能仅靠文件头。
 - `.trellis/tasks/`、`.trellis/workspace/`、`.trellis/.runtime/` 和 `.trellis/.template-hashes.json` 是运行状态，禁止加入发布模板。
 - `.git/trellisforge-backup/` 是安装器的 Git 元数据备份，不属于工作树或模板。
 - `history/embedded-c-overlay/`（对象库 + 版本 manifest）与

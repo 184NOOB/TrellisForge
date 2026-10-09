@@ -1,0 +1,9 @@
+OK implement-order-normalize
+OK check-shape
+OK fail-closed
+OK shell-bridge
+OK workflow-state
+OK session-start
+OK normalization-parity
+OK budget-notices
+NODE-HARNESS-OK

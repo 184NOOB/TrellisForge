@@ -1,0 +1,7 @@
+{
+  "source": "templates/embedded-c-overlay/.trellis/scripts/tests/test_opencode_platform_contract.py",
+  "harness_sha256": "a74db2dd53b0fbe6ebb8c365a7f6523353ade6bb97aae44bac1876d8633462a9",
+  "unchanged_harness": true,
+  "unchanged_samples": true,
+  "execution_contract_unchanged": true
+}

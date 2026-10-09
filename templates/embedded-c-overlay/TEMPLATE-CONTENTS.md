@@ -2,6 +2,34 @@
 
 本目录设计为覆盖已经执行过 `trellis init` 的项目，且不包含运行时任务资料。
 
+## 内容归属与项目适配（下一版发布合同）
+
+官方工作流与代理正文使用通用项目协议，检查命令以根 `AGENTS.md` 仓库事实和
+`.trellis/spec/shared/validation.md` 为准。未定义或不适用的类别如实报告原因。
+以下新归属由发布 manifest 与相邻 `ownership` 动作生效；仅改正文不表示当前
+1.3 资产已经完成转权。
+
+- `seeded`：`.trellis/spec/shared/` 的 `validation.md`、`hardware-contracts.md`、
+  `repository-layout.md`、`index.md`，以及 `.opencode/.gitignore`。初次缺失时播种；
+  初次引入已有项目文件时保留。原 managed 文件交接时，未定制刷新新种子，
+  已定制原样保留；此后升级保留修改与删除，不再合并或复活。
+- `managed`：其余官方正文继续三方合并；`trellis-maintenance.md` 是官方维护协议，
+  不属于项目事实种子。
+- 八份 check/implement 代理各有一个 `project-rules` 槽，保留 START/END HTML 标记，
+  在其中追加本代理规则。升级按原始 UTF-8 字节保留槽体（含混合换行和空白）。
+  槽名未知、重复、嵌套、损坏或删除既有标记时阻断；删除含项目定制的槽也阻断。
+  Codex 槽位在 `developer_instructions` 的 TOML literal 多行字符串内，
+  槽体不得包含连续三个单引号或 TOML 禁止的控制字符。
+
+同名槽只影响当前代理，不跨八份文件同步；共用规则写根 `AGENTS.md` 或 seeded
+Spec。`AGENTS.md` 不受管，仍通过生成的人工合并模板接入。历史槽外定制首次
+迁移仍可能冲突；审查候选与 `originals/` 原文附件，手工安置持续规则后重预检。
+`.opencode/.gitignore` 存放项目共享项；本机私有项写 `.git/info/exclude`。
+重复首次安装默认拒绝；`-Force` 先备份再整文件覆盖（包括种子与槽）。
+安装器不执行升级合并；使用升级器保留项目定制。
+
+下面的 1.3 版本说明是尚未提升 VERSION 的历史基线，发布后需同步更新。
+
 | 路径 | 安装策略 | 说明 |
 | --- | --- | --- |
 | `.trellis/workflow.md` | `-Force` 覆盖前备份 | 规划、实施、审查路由（Claude Code / Codex / OpenCode 三平台）、Channel 派发与唯一等待、子代理效率规则 |

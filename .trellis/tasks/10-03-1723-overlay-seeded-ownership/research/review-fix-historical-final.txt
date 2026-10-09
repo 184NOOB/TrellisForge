@@ -1,0 +1,14 @@
+test_clean_10_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_upgrade_applies_and_is_idempotent) ... ok
+test_clean_11_receipt_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom11Tests.test_clean_11_receipt_upgrade_applies_and_is_idempotent) ... ok
+test_sources_use_only_their_adjacent_structural_steps (test_overlay_tools.UpgradeFrom11Tests.test_sources_use_only_their_adjacent_structural_steps) ... ok
+test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file (test_overlay_tools.UpgradeFrom12Tests.test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file) ... ok
+test_structural_chain_files (test_overlay_tools.StructuralAndSafetyTests.test_structural_chain_files) ... ok
+test_chain_rejects_broken_step (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_broken_step) ... ok
+test_chain_rejects_illegal_action (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_illegal_action) ... ok
+test_chain_rejects_illegal_receipt_transition (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_illegal_receipt_transition) ... ok
+test_chain_rejects_version_order_violations (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_version_order_violations) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 45.181s
+
+OK

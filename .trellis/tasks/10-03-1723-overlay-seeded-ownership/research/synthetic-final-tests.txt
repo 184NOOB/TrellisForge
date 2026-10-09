@@ -1,0 +1,17 @@
+test_custom_seed_and_existing_first_add_never_written (test_overlay_ownership_slots.SyntheticOverlayTests.test_custom_seed_and_existing_first_add_never_written) ... ok
+test_first_slot_and_early_legal_slot (test_overlay_ownership_slots.SyntheticOverlayTests.test_first_slot_and_early_legal_slot) ... ok
+test_handoff_clean_custom_missing_and_followup_delete (test_overlay_ownership_slots.SyntheticOverlayTests.test_handoff_clean_custom_missing_and_followup_delete) ... ok
+test_install_repeat_force_backup_and_byte_transaction_rollback (test_overlay_ownership_slots.SyntheticOverlayTests.test_install_repeat_force_backup_and_byte_transaction_rollback) ... ok
+test_live_seed_drift_and_directory_fail_closed (test_overlay_ownership_slots.SyntheticOverlayTests.test_live_seed_drift_and_directory_fail_closed) ... ok
+test_missing_handoff_and_first_add_seeded (test_overlay_ownership_slots.SyntheticOverlayTests.test_missing_handoff_and_first_add_seeded) ... ok
+test_multihop_uses_actual_source_seed_and_no_receipt_10 (test_overlay_ownership_slots.SyntheticOverlayTests.test_multihop_uses_actual_source_seed_and_no_receipt_10) ... ok
+test_ownership_invalid_missing_duplicate_reverse_and_rename (test_overlay_ownership_slots.SyntheticOverlayTests.test_ownership_invalid_missing_duplicate_reverse_and_rename) ... ok
+test_slot_damage_and_shortcuts_zero_write (test_overlay_ownership_slots.SyntheticOverlayTests.test_slot_damage_and_shortcuts_zero_write) ... ok
+test_slot_removal_default_empty_custom_and_original_attachment (test_overlay_ownership_slots.SyntheticOverlayTests.test_slot_removal_default_empty_custom_and_original_attachment) ... ok
+test_slots_preserve_original_bytes_and_toml_runtime (test_overlay_ownership_slots.SyntheticOverlayTests.test_slots_preserve_original_bytes_and_toml_runtime) ... ok
+test_toml_delimiter_and_control_character_fail_closed (test_overlay_ownership_slots.SyntheticOverlayTests.test_toml_delimiter_and_control_character_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 55.028s
+
+OK

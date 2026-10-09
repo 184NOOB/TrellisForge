@@ -60,15 +60,12 @@ $resolvedPrefix = $null
 $resolvedName = $null
 
 if ($null -ne $receipt) {
-    if ([string]$receipt.trellisforge_version -eq $forgeVersion) {
-        Write-Host "目标已是 TrellisForge $forgeVersion（收据 .trellis/trellisforge.json）。"
-        Write-Host "状态: already-current。无需升级，安全退出。"
-        exit 0
-    }
     # 已安装旧版本（有收据）。来源版本 = 收据 trellisforge_version。
     $from = [string]$receipt.trellisforge_version
     $resolvedPrefix = [string]$receipt.project_prefix
     $resolvedName = [string]$receipt.project_name
+    if ([string]$receipt.overlay -ne $overlay) { throw 'unsupported: 收据 overlay 不匹配' }
+    Assert-OverlayProjectParams -ProjectPrefix $resolvedPrefix -ProjectName $resolvedName | Out-Null
     if ([string]::IsNullOrWhiteSpace($resolvedName)) {
         $resolvedName = [string]$receipt.project_name
     }
@@ -111,6 +108,24 @@ Assert-OverlayLiveTemplateMatchesManifest `
     -TemplateRoot $sourceRoot `
     -Manifest $dstManifest | Out-Null
 
+# Even same-version requests validate managed slots and project parameters.
+# This branch never writes a receipt, repairs missing files, or walks from=to.
+if ($from -eq $forgeVersion) {
+    foreach ($entry in $dstManifest.Files) {
+        if ($entry.Ownership -ne 'managed') { continue }
+        $relative = Get-OverlayRenderRelative -Relative $entry.Path -ProjectPrefix $resolvedPrefix
+        $path = Assert-OverlaySafeRelative -Relative $relative -TargetRoot $targetRootFull
+        $body = Get-OverlayRenderContent -Content (Get-OverlayCanonicalText -Overlay $overlay -CanonicalSha256 $entry.CanonicalSha256) -ProjectPrefix $resolvedPrefix -ProjectName $resolvedName
+        Get-OverlaySlotDocument -Bytes ([System.Text.Encoding]::UTF8.GetBytes($body)) -IsToml ($relative.EndsWith('.toml')) | Out-Null
+        if (Test-Path -LiteralPath $path -PathType Leaf) {
+            Assert-OverlaySlotInputs -OldText $body -CurrentBytes ([System.IO.File]::ReadAllBytes($path)) -NewText $body -IsToml ($relative.EndsWith('.toml')) | Out-Null
+        }
+        elseif (Test-Path -LiteralPath $path -PathType Container) { throw "unsupported: 目标路径是目录: $path" }
+    }
+    Write-Host "目标已是 TrellisForge $forgeVersion。状态: already-current。无需升级，安全退出。"
+    exit 0
+}
+
 # 结构迁移链预演（按相邻版本步骤组合 $from -> $forgeVersion；actions 为空 =
 # 无结构变化，仅校验收据转换定义）
 $chain = Get-OverlayStructuralChain -Overlay $overlay -FromVersion $from -ToVersion $forgeVersion
@@ -132,7 +147,8 @@ if ($srcOnly.Count -gt 0) {
     $structuralActions = @($chain.Actions)
     $missing = @()
     foreach ($srcOnlyPath in $srcOnly) {
-        $covered = @($structuralActions | Where-Object { ([string]$_.path) -eq $srcOnlyPath }).Count -gt 0
+        $exitActions = if ($srcByPath[$srcOnlyPath].Ownership -eq 'seeded') { @('remove') } else { @('remove', 'rename') }
+        $covered = @($structuralActions | Where-Object { ([string]$_.path) -eq $srcOnlyPath -and ([string]$_.action) -in $exitActions }).Count -gt 0
         if (-not $covered) {
             $missing += $srcOnlyPath
         }
@@ -157,7 +173,9 @@ function Add-OverlayClassification {
         [AllowNull()][string]$Content,
         [AllowNull()][string]$Candidate,
         [string]$Suggestion,
-        [bool]$UseCrLf
+        [bool]$UseCrLf,
+        [AllowNull()][byte[]]$Bytes = $null,
+        [AllowNull()][byte[]]$OriginalBytes = $null
     )
     $null = $List.Add([pscustomobject]@{
             Path       = $Path
@@ -167,6 +185,8 @@ function Add-OverlayClassification {
             Candidate  = $Candidate
             Suggestion = $Suggestion
             UseCrLf    = $UseCrLf
+            Bytes      = $Bytes
+            OriginalBytes = $OriginalBytes
         })
 }
 
@@ -197,6 +217,16 @@ function Invoke-OverlayUpgradePreflight {
 
         $renderedRelative = Get-OverlayRenderRelative -Relative $relative -ProjectPrefix $Prefix
         $targetPath = Assert-OverlaySafeRelative -Relative $renderedRelative -TargetRoot $Root
+        $parent = Split-Path -Parent $targetPath
+        $invalidParent = $false
+        while ($parent -and $parent -ne $Root) {
+            if (Test-Path -LiteralPath $parent -PathType Leaf) { $invalidParent = $true; break }
+            $parent = Split-Path -Parent $parent
+        }
+        if ($invalidParent) {
+            Add-OverlayClassification -List $classifications -Path $relative -Action $dstEntry.Ownership -Status 'unsupported' -Content $null -Candidate $null -Suggestion '目标父路径是文件。' -UseCrLf $false
+            continue
+        }
         $currentExists = Test-Path -LiteralPath $targetPath -PathType Leaf
         $useCrlf = $false
         $currentText = $null
@@ -212,6 +242,45 @@ function Invoke-OverlayUpgradePreflight {
         $dstCanonical = Get-OverlayCanonicalText -Overlay $overlay -CanonicalSha256 $dstEntry.CanonicalSha256
         $dstRendered = Get-OverlayRenderContent -Content $dstCanonical -ProjectPrefix $Prefix -ProjectName $Name
         $dstRenderedHash = Get-OverlayTextHash -Text $dstRendered -NormalizeLineEndings
+
+        if ($dstEntry.Ownership -eq 'seeded') {
+            if ($null -ne $srcEntry -and $srcEntry.Ownership -eq 'seeded') {
+                Add-OverlayClassification -List $classifications -Path $relative -Action 'seeded' -Status 'seeded-kept' -Content $null -Candidate $null -Suggestion '项目所有文件保持原样；用户删除不重新播种。' -UseCrLf $false
+            }
+            elseif (-not $currentExists) {
+                Add-OverlayClassification -List $classifications -Path $relative -Action 'seeded' -Status 'add' -Content $dstRendered -Candidate $null -Suggestion '首次引入缺失种子，写入目标初始正文。' -UseCrLf $false
+            }
+            elseif ($null -eq $srcEntry) {
+                Add-OverlayClassification -List $classifications -Path $relative -Action 'seeded' -Status 'seeded-kept' -Content $null -Candidate $null -Suggestion '首次引入已有项目文件，原样保留。' -UseCrLf $false
+            }
+            else {
+                $oldSeed = Get-OverlayRenderContent -Content (Get-OverlayCanonicalText -Overlay $overlay -CanonicalSha256 $srcEntry.CanonicalSha256) -ProjectPrefix $Prefix -ProjectName $Name
+                if ((Get-OverlayTextHash -Text $currentText -NormalizeLineEndings) -eq (Get-OverlayTextHash -Text $oldSeed -NormalizeLineEndings)) {
+                    Add-OverlayClassification -List $classifications -Path $relative -Action 'seeded' -Status 'seeded-refreshed' -Content (ConvertTo-OverlayLineEndings -Text $dstRendered -UseCrLf $useCrlf) -Candidate $null -Suggestion '来源正文未定制，刷新种子并转交项目所有。' -UseCrLf $useCrlf
+                }
+                else {
+                    Add-OverlayClassification -List $classifications -Path $relative -Action 'seeded' -Status 'seeded-kept' -Content $null -Candidate $null -Suggestion '磁盘实测已有定制，原样保留并转交项目所有。' -UseCrLf $false
+                }
+            }
+            continue
+        }
+
+        $srcRendered = ''
+        if ($null -ne $srcEntry) {
+            $srcRendered = Get-OverlayRenderContent -Content (Get-OverlayCanonicalText -Overlay $overlay -CanonicalSha256 $srcEntry.CanonicalSha256) -ProjectPrefix $Prefix -ProjectName $Name
+        }
+        $documents = $null
+        try {
+            Get-OverlaySlotDocument -Bytes ([System.Text.Encoding]::UTF8.GetBytes($srcRendered)) -IsToml ($relative.EndsWith('.toml')) | Out-Null
+            Get-OverlaySlotDocument -Bytes ([System.Text.Encoding]::UTF8.GetBytes($dstRendered)) -IsToml ($relative.EndsWith('.toml')) | Out-Null
+            if ($currentExists) {
+                $documents = Assert-OverlaySlotInputs -OldText $srcRendered -CurrentBytes ([System.IO.File]::ReadAllBytes($targetPath)) -NewText $dstRendered -IsToml ($relative.EndsWith('.toml'))
+            }
+        }
+        catch {
+            Add-OverlayClassification -List $classifications -Path $relative -Action 'managed' -Status 'unsupported' -Content $null -Candidate $null -Suggestion $_.Exception.Message -UseCrLf $false -OriginalBytes $(if ($currentExists) { [System.IO.File]::ReadAllBytes($targetPath) } else { $null })
+            continue
+        }
 
         if ($null -eq $srcEntry) {
             # add：目标版本新增且没有来源 canonical old
@@ -248,13 +317,19 @@ function Invoke-OverlayUpgradePreflight {
             Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'add' -Content $dstRendered -Candidate $null -Suggestion "目标缺少由 $from/上游生成的文件，直接写入 $forgeVersion 模板内容。" -UseCrLf $false
             continue
         }
-        $merge = Invoke-OverlayThreeWayMerge -OldText $srcRendered -CurrentText $currentText -NewText $dstRendered
+        try {
+            $merge = Invoke-OverlaySlotMerge -Documents $documents -UseCrLf $useCrlf -IsToml ($relative.EndsWith('.toml'))
+        }
+        catch {
+            Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'unsupported' -Content $null -Candidate $null -Suggestion $_.Exception.Message -UseCrLf $false -OriginalBytes ([System.IO.File]::ReadAllBytes($targetPath))
+            continue
+        }
         if ($merge.ExitCode -lt 0 -or $merge.ExitCode -gt 127) {
             Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'unsupported' -Content $null -Candidate $null -Suggestion "git merge-file 工具错误(exit=$($merge.ExitCode)): $($merge.Error)" -UseCrLf $false
             continue
         }
         if ($merge.ExitCode -gt 0) {
-            Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'conflict' -Content $merge.MergedText -Candidate $relative -Suggestion '三方合并产生冲突。请根据 .git/trellisforge-upgrade/<时间戳>-<GUID>/candidates/ 候选与 report.txt 手工解决目标文件后重新预检。' -UseCrLf $useCrlf
+            Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'conflict' -Content $merge.MergedText -Candidate $relative -Suggestion "三方合并产生冲突。$($merge.Error) 请审查 candidates/ 与 originals/ 原始文件后重新预检。" -UseCrLf $useCrlf -OriginalBytes ([System.IO.File]::ReadAllBytes($targetPath))
             continue
         }
         $merged = $merge.MergedText
@@ -268,10 +343,10 @@ function Invoke-OverlayUpgradePreflight {
             Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'already-current' -Content $null -Candidate $null -Suggestion '当前内容已等于三方合并结果，无需修改。' -UseCrLf $useCrlf
         }
         elseif ($mergedNorm -eq $dstNorm) {
-            Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'update' -Content (ConvertTo-OverlayLineEndings -Text $merged -UseCrLf $useCrlf) -Candidate $null -Suggestion "无用户差异，按 $forgeVersion 模板更新。" -UseCrLf $useCrlf
+            Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'update' -Content $merged -Bytes $merge.Bytes -Candidate $null -Suggestion "无用户差异，按 $forgeVersion 模板更新。" -UseCrLf $useCrlf
         }
         else {
-            Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'user-merged' -Content (ConvertTo-OverlayLineEndings -Text $merged -UseCrLf $useCrlf) -Candidate $null -Suggestion "已在 $forgeVersion 更新基础上保留非重叠用户定制。" -UseCrLf $useCrlf
+            Add-OverlayClassification -List $classifications -Path $relative -Action $mergeAction -Status 'user-merged' -Content $merged -Bytes $merge.Bytes -Candidate $null -Suggestion "已在 $forgeVersion 更新基础上保留非重叠用户定制。" -UseCrLf $useCrlf
         }
     }
     return @($classifications)
@@ -289,6 +364,11 @@ function Write-OverlayUpgradeReport {
     $candidatesDir = Join-Path $runDir 'candidates'
     $candidateEntries = @()
     foreach ($cl in $blocked) {
+        if ($null -ne $cl.OriginalBytes) {
+            $original = Assert-OverlaySafeRelative -Relative ('originals/' + $cl.Path) -TargetRoot $runDir
+            New-Item -ItemType Directory -Path (Split-Path -Parent $original) -Force -ErrorAction Stop | Out-Null
+            [System.IO.File]::WriteAllBytes($original, $cl.OriginalBytes)
+        }
         if ([string]::IsNullOrWhiteSpace($cl.Candidate) -or $cl.Status -eq 'unsupported') { continue }
         $candPath = Assert-OverlaySafeRelative -Relative $cl.Candidate -TargetRoot $TargetRootFull
         $newParent = Join-Path $candidatesDir $cl.Candidate
@@ -319,6 +399,7 @@ function Write-OverlayUpgradeReport {
                 action     = $cl.Action
                 status     = $cl.Status
                 candidate  = if ([string]::IsNullOrWhiteSpace($cl.Candidate)) { $null } else { 'candidates/' + $cl.Candidate.Replace('\', '/') }
+                original   = if ($null -eq $cl.OriginalBytes) { $null } else { 'originals/' + $cl.Path.Replace('\', '/') }
                 suggestion = $cl.Suggestion
             }
         })
@@ -399,21 +480,24 @@ foreach ($cl in $classifications) {
     $baselineHash = $null
     $installedHash = $null
 
-    if ($cl.Status -eq 'already-current') {
+    if ($cl.Status -in @('already-current', 'seeded-kept')) {
+        if ($cl.Status -eq 'seeded-kept' -and -not (Test-Path -LiteralPath $renderedRelative -PathType Leaf)) { continue }
         $renderedCanonical = Get-OverlayRenderContent -Content (Get-OverlayCanonicalText -Overlay $overlay -CanonicalSha256 $canonicalHash) -ProjectPrefix $resolvedPrefix -ProjectName $resolvedName
         $baselineHash = Get-OverlayTextHash -Text $renderedCanonical -NormalizeLineEndings
         $installedHash = Get-OverlayFileHash -Path $renderedRelative -NormalizeLineEndings
     }
-    else {
+    elseif ($cl.Status -in @('add', 'update', 'user-merged', 'seeded-refreshed')) {
         $renderedCanonical = Get-OverlayRenderContent -Content (Get-OverlayCanonicalText -Overlay $overlay -CanonicalSha256 $canonicalHash) -ProjectPrefix $resolvedPrefix -ProjectName $resolvedName
         $baselineHash = Get-OverlayTextHash -Text $renderedCanonical -NormalizeLineEndings
         $writes += [pscustomobject]@{
             Relative = $destinationRelative
             Content  = $cl.Content
+            Bytes    = $cl.Bytes
             Action   = $cl.Status
         }
         $installedHash = Get-OverlayTextHash -Text $cl.Content -NormalizeLineEndings
     }
+    else { throw "unsupported: 未知写入分类 $($cl.Status)" }
     $receiptEntries += [pscustomobject]@{
         Path             = $destinationRelative
         CanonicalSha256  = $canonicalHash

@@ -5,8 +5,10 @@ description: Applies the task-selected light, standard, reinforced, comprehensiv
 
 # Project Trellis Review Profiles
 
+Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
+
 Read the active task's `prd.md`. For `light`, use this project Skill by
-itself with applicable embedded C project Specs; do not load the bundled generic
+itself with applicable project Specs; do not load the bundled generic
 `trellis-check` Skill. For `standard`, `reinforced`, `comprehensive`, and
 `strict`, use this Skill as the profile contract for the independent
 `trellis-check` agent.
@@ -28,14 +30,14 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 ## Scope Definitions
 
 - `changed-scope`: the actual task diff, listed untracked task files, changed
-  files, public headers, immediate call sites, and directly applicable fast
+  files, public interfaces, immediate call sites, and directly applicable fast
   checks.
 - `affected-scope`: the complete task change set, affected modules, public
-  headers, direct call sites, one dependency hop, every acceptance criterion,
+  interfaces, direct call sites, one dependency hop, every acceptance criterion,
   and the Specs and tests proven relevant by impact evidence. Do not expand to
   unrelated modules without evidence.
 - `full-scope`: the complete task change set, all affected packages or
-  embedded C tool layers, applicable Specs, cross-layer contracts, tests,
+  project tool layers, applicable Specs, cross-layer contracts, tests,
   installer checks, and the downstream-validation records required for release
   template changes. It still excludes repository areas with no impact
   relationship to the task; full-scope is not an indiscriminate whole-repository
@@ -56,19 +58,18 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 - Run one main-session review after implementation and before commit.
 - Do not dispatch an independent `trellis-check` agent.
 - Do not load the bundled generic `trellis-check` Skill; it contains
-  cross-project Web assumptions that are not authoritative for this embedded C project.
+  cross-project Web assumptions that are not authoritative for this project.
 - Read `prd.md`, acceptance criteria, `design.md` / `implement.md` when
-  present, and the affected package plus shared embedded C project Specs.
+  present, and the affected package plus shared project Specs.
 - Use changed-scope: tracked diff, listed untracked task files, changed files,
-  public headers, immediate call sites, and directly applicable fast checks.
+  public interfaces, immediate call sites, and directly applicable fast checks.
 - Trace each acceptance criterion to implementation or validation evidence.
 - Check layering, error handling, and boundary conditions. When affected,
-  explicitly check ISR boundedness, DMA buffer ownership, shared state,
-  scheduler blocking, persistent-state restore order, fixed hardware
-  contracts, Flash layout, and protocol compatibility.
-- Run only project-defined affected fast tests, static checks, and target builds.
-  Report static checks, tests, target builds, and hardware validation separately as
-  pass/fail/not run/not applicable with reasons; never invent generic Web checks.
+  explicitly check the risk categories defined by project Specs: concurrency,
+  resource lifetimes, platform/OS contracts, and release compatibility.
+- Run only project-defined affected fast tests, static checks, and project-defined builds.
+  Report static checks, tests, project-defined builds, and target validation separately as
+  pass/fail/not run/not applicable with reasons; never invent project-undefined checks.
 - After a fix, rerun only failed or directly affected checks; do not repeat a
   complete light review unless the task scope materially changes.
 - Report the selected level, changed-scope, findings by severity, acceptance
@@ -85,7 +86,7 @@ Never rely on numeric comparison; each profile below is defined explicitly.
   and read every other relevant Spec. The manifest is a starting point, not
   proof that unlisted applicable Specs can be skipped.
 - Use affected-scope: inspect the complete task diff, affected modules, public
-  headers, direct call sites, and one dependency hop. Do not scan the entire
+  interfaces, direct call sites, and one dependency hop. Do not scan the entire
   repository or unrelated Spec tree without evidence that broader scope is
   affected.
 - Include untracked task files from `research/task-change-manifest.md` and
@@ -95,7 +96,7 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 - Trace every acceptance criterion to implementation or validation evidence.
   Check layering, error handling, boundary conditions, and test coverage.
 - Run relevant module tests, static checks, and available builds. Report checks
-  not run and keep build evidence distinct from hardware validation.
+  not run and keep build evidence distinct from target validation.
 - Fix clear in-scope findings directly. After fixes, the main session reruns
   affected checks; do not start another complete independent review unless the
   task scope materially changes.
@@ -291,7 +292,7 @@ a previous round's "fixed" note is not zero-blocking evidence for now.
 ## Common Baseline
 
 - Inspect the real tracked Git diff, listed untracked task files, and task artifacts.
-- Never report an unrun build, test, or hardware validation as passed.
+- Never report an unrun build, test, or target validation as passed.
 - Preserve unrelated user changes and stay inside task scope.
 - Treat blocking correctness, safety, or acceptance failures as blocking under
   every profile.

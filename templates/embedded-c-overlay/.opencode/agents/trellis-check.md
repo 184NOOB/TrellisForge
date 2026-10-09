@@ -157,10 +157,10 @@ After finding issues, classify each before writing:
 
 ### Step 4: Run Verification
 
-Run only the affected static checks, tests, and target builds explicitly
+Run only the affected static checks, tests, and project-defined builds explicitly
 defined by the task PRD, `AGENTS.md`, or validation Specs. Do not invent
-generic Web lint/typecheck commands. If a category has no applicable command,
-report `not applicable` or `not run` with the reason. Keep hardware validation
+commands absent from the project command inventory. If a category has no applicable command,
+report `not applicable` or `not run` with the reason. Keep target validation
 separate from executable checks.
 
 If failed, fix issues within the direct-fix boundary and re-run only the
@@ -200,11 +200,17 @@ they return: Phase 1 planning, main session, or follow-up task.)
 
 - Static checks: <pass|fail|not run|not applicable + reason>
 - Tests: <pass|fail|not run|not applicable + reason>
-- Target builds: <pass|fail|not run|not applicable + reason>
-- Hardware validation: <user-confirmed pass|fail|not run|not applicable + reason>
+- Builds: <pass|fail|not run|not applicable + reason>
+- Target validation: <user-confirmed pass|fail|not run|not applicable + reason>
 
 ### Summary
 
 Checked X files, found Y issues; Z fixed within the direct-fix boundary, the
 rest routed per the ownership rules.
 ```
+
+Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
+
+<!-- tf:slot project-rules START -->
+<!-- Add rules for this agent here; keep the START/END markers. -->
+<!-- tf:slot project-rules END -->

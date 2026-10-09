@@ -47,8 +47,11 @@ canonical 对象。三方合并的 `old` 来自 canonical 对象，且永远不�
 ```
 
 - `files[].path` 为**未渲染**的相对路径，可含 `__PROJECT_PREFIX__` token。
-- `ownership` ∈ `managed` | `adoption-baseline`。`adoption-baseline` 只在来源
+- `ownership` ∈ `managed` | `adoption-baseline` | `seeded`。`adoption-baseline` 只在来源
   manifest 出现，表示「上游 Trellis 已生成、Forge 本版本才接管」的路径。
+- `seeded` 为初次播种后归项目所有的文件；Forge 种子交付物仍参与 live 一致性
+  校验。目标首次引入时：缺失播种、已有文件保留；来源已 seeded 的后续升级只
+  允许读取审计哈希，不比对内容、不写入、不重建用户删除的文件。
 - `canonical_sha256` 指向 `objects/` 中的对象文件名。
 
 ### 安装收据（目标项目 `.trellis/trellisforge.json`，schema 1）
@@ -69,6 +72,8 @@ canonical 对象。三方合并的 `old` 来自 canonical 对象，且永远不�
 - `canonical_sha256`：渲染前对象哈希，可回指 `history/…/objects/<sha256>`。
 - `baseline_sha256`：按项目参数渲染后的基线，作为「用户是否改动」的判据源。
 - `installed_sha256`：实际落盘结果；与 baseline 不同即表示保留了用户定制。
+- 缺失的既有 seeded 文件不进入新收据 `files[]`，不伪造 installed 哈希；归属
+  始终由来源版本 manifest 判定，不要求收据包含被删除文件。schema 保持 1。
 
 ### 结构迁移步骤（`structural/<from>-to-<to>.json`）
 
@@ -87,6 +92,42 @@ from/to 与相邻对匹配、动作白名单与转换白名单；未知动作/�
 `remove` 动作只声明「来源独有路径退出目标受管集合与新收据」：执行器把它
 分类为 `structural-remove` / `already-current`，不进入合并计划、不写入，
 也不删除下游磁盘文件；是否清理工作树文件由用户自行决定。
+
+`ownership` 动作形状为 `{"action":"ownership","path":"<未渲染相对路径>",
+"to":"seeded"}`。每个所属相邻步骤使用 left/right manifest 校验：来源必须
+managed/adoption-baseline，目标必须 seeded；每条转权恰有一个动作。漏声明、
+无变更声明、重复、安全路径校验失败、seeded 反向接管均 unsupported。
+整链同路径重复声明或与 rename 组合也拒绝；首次新增 seeded 不需要转权动作。
+来源独有 seeded 路径只有显式 remove 可退出，ownership 不是退出集合的许可。
+退出校验逐相邻版本执行，不能仅比较整次来源/目标端点。整链记录曾 seeded 的
+路径，中间缺席后不得以 managed/adoption-baseline 重新接管；即使重现为 seeded，
+当前直达合并也无法确定新旧生命周期归属，因此保守报 unsupported、零写入。
+合法显式退出且不重现只退出收据集合，不删除磁盘用户文件，也不重建用户删除。
+
+交接升级以**当前磁盘实测**与**整次实际来源 canonical 渲染基线**比较，均按
+已有 LF 规范化哈希口径：未定制写新种子（seeded-refreshed），已定制原样保留
+（seeded-kept）；首次交接缺失则播种。多跳只验证相邻转权链，正文一步直达，
+不拿中间种子或旧收据 installed 哈希替代来源基线。应用写入状态白名单为
+add/update/user-merged/seeded-refreshed；already-current/seeded-kept 不进 writes。
+
+## 命名槽与字节事务
+
+受管文本支持成对 `tf:slot <name> START/END` 行。Markdown 使用完整 HTML
+注释；代码注释支持 `#` 或 `//` 且前后语法一致。UTF-8 原始字节分行并保存
+槽体切片，只规范化槽外骨架，以确定占位行替代槽体做一次 git merge-file；
+官方正文换行转换后再回填 current 原始 byte[]，通过统一事务 WriteAllBytes。
+新槽采用 new 默认，current 提前加入 old∪new 中的合法槽则保留。old 已定义槽
+不能丢失标记；new 删除槽仅当 current 严格空体或等于 old 默认（LF 比较）允许，
+否则 conflict，不能把仅有空白的自定义规则静默丢弃。
+
+old/new 自身先校验；current 未知名、重复、嵌套、损坏、缺标记均 fail closed。
+canonical 相同和同版本幂等也先校验；同版本只验证参数/manifest/live/managed
+槽位，零文件及收据写入，不调用 from=to 结构链，也不补缺失文件。
+无标记文本保留原合并行为。Codex 槽在 developer_instructions 的 TOML literal
+多行字符串内部，不在配置注释；禁止槽体含连续三个单引号或非法控制字符。
+干净合并结果再验证目标槽布局；不可靠冲突候选附 originals/ 完整原始 current
+字节，在 report.json 的 original 字段给出路径，只写 Git 元数据诊断目录。
+首次旧定制在槽外仍可能冲突；八代理同名槽不自动同步，根 AGENTS.md 不受管。
 
 ## 相邻链组合
 
@@ -133,6 +174,10 @@ from/to 与相邻对匹配、动作白名单与转换白名单；未知动作/�
 | 来源/目标无版本清单、版本倒序、相邻步骤缺失/重复、未知动作或转换 | `unsupported` |
 | 来源独有路径无聚合结构动作覆盖 | `unsupported` |
 | 任一文件三方合并冲突 | 整次 fail closed，零写入包/收据 |
+| ownership 漏声明/重复/非法/逆向接管/rename 组合 | unsupported，零写入 |
+| seeded live 种子正文漂移 | unsupported，安装与升级拒绝 |
+| 槽标记损坏/未知/缺既有标记或 TOML 载体破坏 | unsupported，零写入，保留原文诊断 |
+| 删除含项目定制的槽 | conflict，零写入，保留原文诊断 |
 
 ## 维护契约
 

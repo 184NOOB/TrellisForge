@@ -15,6 +15,14 @@
 - 写入失败时恢复本次已覆盖文件，并清理本次新写入且未备份的文件。
 - 拒绝模板中的 Python 缓存文件，避免把运行时产物发布到下游。
 - 安装前验证 live 模板与目标 manifest 一致；成功后事务内写 `.trellis/trellisforge.json`（schema 1）收据，每个受管文件记录 `canonical_sha256`/`baseline_sha256`/`installed_sha256` 三类哈希。
+- live 校验同时覆盖 managed 与 seeded；重复无 Force 安装明确拒绝，不是内容幂等。
+  Force 仍整文件覆盖并先备份，种子与槽位智能保留只属于升级器。
+- 共享事务 writes 支持可选 `Bytes: byte[]`，存在时 WriteAllBytes，不再转换整文件
+  换行。Bytes 与文本路径共享预检、备份、写入和回滚，恢复原文件/旧收据并删除
+  本次新增文件；输入既支持 PSCustomObject 也支持 Hashtable，可选 Action 正确短路。
+  空 writes 也是合法事务：只前移版本收据时仍备份旧收据并保持零文件写入。
+- seeded-kept 永不进入 writes；用户删除的既有种子既不重建也不进入收据。
+  原始槽体字节保留与 LF 规范化审计哈希是不同合同，不能用审计哈希替代字节证据。
 
 ## 占位符与兼容性
 

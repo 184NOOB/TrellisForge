@@ -744,7 +744,7 @@ Finish checklist and requirements:
    - If new pattern/convention found: read target spec file → update it → update index.md if needed
    - If infra/cross-layer change: follow the 7-section mandatory template from update-spec.md
    - If pure code fix with no new patterns: skip this step
-4. **Run final checks** - Execute only affected static checks, tests, and available target builds defined by the task or project; report unavailable categories and hardware validation separately
+4. **Run final checks** - Execute only affected static checks, tests, and available project-defined builds defined by the task or project; report unavailable categories and target validation separately; use AGENTS.md repository facts and `.trellis/spec/shared/validation.md` as the authoritative command inventory and never invent undefined commands
 5. **Confirm ready** - Ensure code is ready for PR
 
 ## Important Constraints

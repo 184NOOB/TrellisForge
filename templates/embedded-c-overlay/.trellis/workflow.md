@@ -665,7 +665,7 @@ The platform hook/plugin auto-handles:
 2. Read `{TASK_DIR}/prd.md`, then `design.md` if present, then `implement.md` if present
 3. Consult materials under `{TASK_DIR}/research/`
 4. Implement the code per reviewed artifacts
-5. Run only project-defined affected static checks, tests, and target builds; report unavailable or inapplicable categories in the final message instead of inventing commands or recording false passes
+5. Use AGENTS.md repository facts and `.trellis/spec/shared/validation.md` as the authoritative command inventory. Run only project-defined affected static checks, tests, and builds; report unavailable or inapplicable categories in the final message instead of inventing commands or recording false passes
 
 [/codex-inline]
 
@@ -763,7 +763,7 @@ Apply the selected profile:
   main-session changed-scope review over the actual diff, changed files,
   immediate call sites, acceptance criteria, and directly applicable fast
   checks. Use only `PROJECT_PREFIX-trellis-review` plus applicable task artifacts
-  and firmware Specs; do not load the bundled generic `trellis-check` Skill.
+  and project Specs; do not load the bundled generic `trellis-check` Skill.
 - `standard`: dispatch exactly one independent affected-scope `trellis-check`
   agent when the platform supports it. The task-content portion of the
   dispatch prompt must contain only: task path and role, task-specific
@@ -838,7 +838,7 @@ The check agent's job:
   fix and its verification, and report every other finding instead of
   silently rewriting it
 - Run applicable configured checks and builds; report static checks, tests,
-  target builds, and hardware validation separately as pass/fail/not run/not applicable
+  project-defined builds, and target validation separately as pass/fail/not run/not applicable
   with reasons, and never invent generic checks for the project type
 
 [/Claude Code, codex-sub-agent, OpenCode]
@@ -848,7 +848,7 @@ The check agent's job:
 Apply the selected profile:
 
 - `light`: run one main-session changed-scope review using
-  `PROJECT_PREFIX-trellis-review`, task artifacts, and applicable embedded C project
+  `PROJECT_PREFIX-trellis-review`, task artifacts, and applicable project
   Specs. Do not load the bundled generic `trellis-check` Skill.
 - `standard`: Codex inline keeps implementation in the main session but still dispatches one independent affected-scope `trellis-check` agent when supported. Platforms that cannot dispatch a reviewer must explicitly record a main-session equivalent review.
 - `reinforced`: like `standard`, but after each blocking-fix round dispatch a fresh independent affected-scope `trellis-check` agent for a new full round, repeating until the main session's Severity Adjudication shows an adjudicated count of zero blocking findings. Platforms that cannot dispatch a reviewer must explicitly record a main-session equivalent review and the missing independence.

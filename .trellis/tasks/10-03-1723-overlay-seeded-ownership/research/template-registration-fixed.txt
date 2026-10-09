@@ -1,0 +1,6 @@
+test_template_contents_registers_new_tests (test_codex_native_wait_contract.TestNativeWaitContractText.test_template_contents_registers_new_tests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

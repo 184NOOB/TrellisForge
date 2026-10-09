@@ -36,7 +36,7 @@ Before asking a question, recompute a decision inventory with four groups:
 
 Ask exactly one highest-value question only when group 4 is non-empty. Use the
 upstream `grill-me` question shape. Do not manufacture a question when groups
-1-3 already resolve the plan; proceed to the final planning summary instead.
+1-3 already resolve the plan; apply the resolved-request exception below, finish the required artifacts, and proceed to the final planning summary instead.
 Implementation approval is a phase-transition gate, not a Grill question.
 
 ## Planning Integration
@@ -57,14 +57,15 @@ Implementation approval is a phase-transition gate, not a Grill question.
    the unmodified `grill-me` question format to every unresolved user-owned
    branch. Do not bypass this merely because a task is labeled lightweight.
 3. After each user answer, summarize the resolved decision and immediately
-   persist it in `prd.md`; update `design.md` and `implement.md` when the
-   decision changes design or execution.
+   persist it in `prd.md`; only in Stage B, after the PRD lock or applicable
+   exception below, update `design.md` and `implement.md` when the decision
+   changes design or execution.
 4. Keep facts, explicit user decisions, engineering decisions, assumptions,
    and unresolved user-owned decisions distinguishable in the artifacts.
 5. Resolve every engineering branch before final review. Do not leave wording
    such as "choose during implementation", "A or B", or an unselected
    recommendation in `prd.md`, `design.md`, or `implement.md`. Research and
-   select a safe design when it is an engineering decision; ask the user only
+   select a safe design in Stage B when it is an engineering decision; ask the user only
    when the remaining choice is user-owned.
 6. Treat the review profile separately: use the user's latest explicit
    `light|standard|reinforced|comprehensive|strict` choice; otherwise persist
@@ -92,6 +93,14 @@ Implementation approval is a phase-transition gate, not a Grill question.
 9. Only after a subsequent user message explicitly approves that exact summary,
    set `plan_approved=true` and run `task.py start`. Approval given before the
    latest summary does not activate the task.
+
+## Stage A / Stage B
+
+Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+
+In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+After the decision inventory resolves the user-owned branches, follow this protocol before completing technical design and setting the final readiness markers in Planning Integration steps 7-9. Research remains optional during PRD drafting; persist useful findings in `research/`.
 
 ## Phase Boundary
 

@@ -53,7 +53,11 @@ From Step 1 you know the current task and status. Check the task directory:
   `PROJECT_PREFIX-trellis-grill-adapter`.
 - **Active task status `planning` + `prd.md` exists** → stay in Phase 1.
   Lightweight tasks can be PRD-only; complex tasks need `design.md` +
-  `implement.md`. `prd.md` must carry a `Review level` among `light`,
+  `implement.md` before start, after the PRD lock or a recorded exception.
+  Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+  In Stage A, overall readiness stays pending; the following ready requirements
+  apply at final review, after required design/implement artifacts converge.
+  `prd.md` must carry a `Review level` among `light`,
   `standard`, `reinforced`, `comprehensive`, `strict`, a `## Spec References`
   section with at least one entry, and a ready `## Planning Convergence`
   block. On sub-agent platforms `implement.jsonl` and `check.jsonl` must each

@@ -1,0 +1,175 @@
+.claude/hooks/session-start.py / no-prd PASS
+Status: PLANNING
+Task: test
+Present: (none)
+Next-Action: Load `trellis-brainstorm` and write `prd.md`. Stay in planning.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+.claude/hooks/session-start.py / prd-only PASS
+Status: PLANNING
+Task: test
+Present: prd.md
+Next-Action: Lightweight task can request start review with PRD-only; complex task must add design.md, implement.md before start. Do not enter implementation until the user confirms start.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+.claude/hooks/session-start.py / complete-artifacts PASS
+Status: PLANNING
+Task: test
+Present: prd.md, design.md, implement.md
+Next-Action: Planning artifacts are present; ask for review before `task.py start`. Do not enter implementation until the user confirms start.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+.codex/hooks/session-start.py / no-prd PASS
+Status: PLANNING
+Task: test
+Present: none
+Next: Load trellis-brainstorm and write prd.md. Stay in planning.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+.codex/hooks/session-start.py / prd-only PASS
+Status: PLANNING
+Task: test
+Present: prd.md
+Next: Lightweight task can ask for start review with PRD-only; complex task must add design.md and implement.md before `task.py start`.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+.codex/hooks/session-start.py / complete-artifacts PASS
+Status: PLANNING
+Task: test
+Present: prd.md, design.md, implement.md
+Next: Review planning artifacts with the user before `task.py start`.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+OpenCode / no-prd PASS
+Status: PLANNING
+Task: test
+Present: (none)
+Next-Action: Load `trellis-brainstorm` and write `prd.md`. Stay in planning.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+OpenCode / prd-only PASS
+Status: PLANNING
+Task: test
+Present: prd.md
+Next-Action: Lightweight task can request start review with PRD-only; complex task must add design.md, implement.md before start. Do not enter implementation until the user confirms start.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+OpenCode / complete-artifacts PASS
+Status: PLANNING
+Task: test
+Present: prd.md, design.md, implement.md
+Next-Action: Planning artifacts are present; ask for review before `task.py start`. Do not enter implementation until the user confirms start.
+Specs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+CLI 1.1 claude PASS
+#### 1.1 Requirement exploration and Grill Me `[required · repeatable]`
+
+Load `trellis-brainstorm`, the upstream `grill-me`, and `PROJECT_PREFIX-trellis-grill-adapter`. `trellis-brainstorm` owns evidence inspection, decision ownership, artifact convergence, and the rule against manufactured questions. `grill-me` supplies the one-question-at-a-time interview format for unresolved user-owned branches. The adapter persists convergence and approval markers. The project-local `task.py start` verifies those markers before changing task state.
+
+**Spec discovery (mandatory first evidence step)**: run `python ./.trellis/scripts/get_context.py --mode packages`, read each relevant spec index (`index.md` per package/layer), then the guideline files those indexes point to plus `.trellis/spec/guides/index.md`. Persist every consulted file with a one-line reason in the `## Spec References` section of `prd.md`. If no spec applies, keep the section and state explicitly that none applies and why; never leave it missing or empty.
+
+The brainstorm skill will guide you to:
+- Ask one question at a time
+- Prefer researching over asking the user
+- Prefer offering options over open-ended questions
+- Update `prd.md` immediately after each user answer
+- Split large scopes into a parent task plus child tasks when the deliverables can be verified independently
+- Keep `prd.md` focused on requirements and acceptance criteria
+- For complex tasks, produce `design.md` and `implement.md` before implementation starts, after the PRD lock or an applicable exception below
+
+The combined protocol applies to every Trellis task, including lightweight and inline tasks. Recompute this inventory before each question and before final review:
+
+- repository-confirmed facts
+- explicit user decisions already present in the request or later answers
+- engineering decisions resolved from evidence, project constraints, and safe reversible defaults
+- unresolved user-owned product, scope, compatibility, risk-tolerance, or acceptance decisions
+
+Ask exactly one highest-value Grill question only when the last group is non-empty. Do not ask the user to reconfirm facts or explicit decisions, and do not force a question when the inventory is already resolved. Conversely, do not carry an engineering alternative into implementation as "A or B", "recommended", or "decide during implementation"; research and select it during planning, or reclassify it as user-owned and ask.
+
+Two-stage planning protocol:
+
+Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+
+Research (step 1.2) is optional and repeatable during PRD drafting; persist useful findings in `research/`. Do not introduce a mandatory research-first phase.
+
+In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+Before the final summary, persist this exact convergence block in `prd.md`:
+
+```markdown
+
+
+CLI 1.1 codex PASS
+#### 1.1 Requirement exploration and Grill Me `[required · repeatable]`
+
+Load `trellis-brainstorm`, the upstream `grill-me`, and `PROJECT_PREFIX-trellis-grill-adapter`. `trellis-brainstorm` owns evidence inspection, decision ownership, artifact convergence, and the rule against manufactured questions. `grill-me` supplies the one-question-at-a-time interview format for unresolved user-owned branches. The adapter persists convergence and approval markers. The project-local `task.py start` verifies those markers before changing task state.
+
+**Spec discovery (mandatory first evidence step)**: run `python ./.trellis/scripts/get_context.py --mode packages`, read each relevant spec index (`index.md` per package/layer), then the guideline files those indexes point to plus `.trellis/spec/guides/index.md`. Persist every consulted file with a one-line reason in the `## Spec References` section of `prd.md`. If no spec applies, keep the section and state explicitly that none applies and why; never leave it missing or empty.
+
+The brainstorm skill will guide you to:
+- Ask one question at a time
+- Prefer researching over asking the user
+- Prefer offering options over open-ended questions
+- Update `prd.md` immediately after each user answer
+- Split large scopes into a parent task plus child tasks when the deliverables can be verified independently
+- Keep `prd.md` focused on requirements and acceptance criteria
+- For complex tasks, produce `design.md` and `implement.md` before implementation starts, after the PRD lock or an applicable exception below
+
+The combined protocol applies to every Trellis task, including lightweight and inline tasks. Recompute this inventory before each question and before final review:
+
+- repository-confirmed facts
+- explicit user decisions already present in the request or later answers
+- engineering decisions resolved from evidence, project constraints, and safe reversible defaults
+- unresolved user-owned product, scope, compatibility, risk-tolerance, or acceptance decisions
+
+Ask exactly one highest-value Grill question only when the last group is non-empty. Do not ask the user to reconfirm facts or explicit decisions, and do not force a question when the inventory is already resolved. Conversely, do not carry an engineering alternative into implementation as "A or B", "recommended", or "decide during implementation"; research and select it during planning, or reclassify it as user-owned and ask.
+
+Two-stage planning protocol:
+
+Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+
+Research (step 1.2) is optional and repeatable during PRD drafting; persist useful findings in `research/`. Do not introduce a mandatory research-first phase.
+
+In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+Before the final summary, persist this exact convergence block in `prd.md`:
+
+```markdown
+
+
+CLI 1.1 opencode PASS
+#### 1.1 Requirement exploration and Grill Me `[required · repeatable]`
+
+Load `trellis-brainstorm`, the upstream `grill-me`, and `PROJECT_PREFIX-trellis-grill-adapter`. `trellis-brainstorm` owns evidence inspection, decision ownership, artifact convergence, and the rule against manufactured questions. `grill-me` supplies the one-question-at-a-time interview format for unresolved user-owned branches. The adapter persists convergence and approval markers. The project-local `task.py start` verifies those markers before changing task state.
+
+**Spec discovery (mandatory first evidence step)**: run `python ./.trellis/scripts/get_context.py --mode packages`, read each relevant spec index (`index.md` per package/layer), then the guideline files those indexes point to plus `.trellis/spec/guides/index.md`. Persist every consulted file with a one-line reason in the `## Spec References` section of `prd.md`. If no spec applies, keep the section and state explicitly that none applies and why; never leave it missing or empty.
+
+The brainstorm skill will guide you to:
+- Ask one question at a time
+- Prefer researching over asking the user
+- Prefer offering options over open-ended questions
+- Update `prd.md` immediately after each user answer
+- Split large scopes into a parent task plus child tasks when the deliverables can be verified independently
+- Keep `prd.md` focused on requirements and acceptance criteria
+- For complex tasks, produce `design.md` and `implement.md` before implementation starts, after the PRD lock or an applicable exception below
+
+The combined protocol applies to every Trellis task, including lightweight and inline tasks. Recompute this inventory before each question and before final review:
+
+- repository-confirmed facts
+- explicit user decisions already present in the request or later answers
+- engineering decisions resolved from evidence, project constraints, and safe reversible defaults
+- unresolved user-owned product, scope, compatibility, risk-tolerance, or acceptance decisions
+
+Ask exactly one highest-value Grill question only when the last group is non-empty. Do not ask the user to reconfirm facts or explicit decisions, and do not force a question when the inventory is already resolved. Conversely, do not carry an engineering alternative into implementation as "A or B", "recommended", or "decide during implementation"; research and select it during planning, or reclassify it as user-owned and ask.
+
+Two-stage planning protocol:
+
+Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+
+Research (step 1.2) is optional and repeatable during PRD drafting; persist useful findings in `research/`. Do not introduce a mandatory research-first phase.
+
+In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+Before the final summary, persist this exact convergence block in `prd.md`:
+
+```markdown

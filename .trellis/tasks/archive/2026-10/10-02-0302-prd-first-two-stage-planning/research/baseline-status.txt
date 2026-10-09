@@ -1,0 +1,5 @@
+?? .trellis/tasks/10-02-0134-trellisforge-1-4-upgrade/
+?? .trellis/tasks/10-02-0135-readme-integration-guide-upgrade-patch/
+?? .trellis/tasks/10-02-0302-prd-first-two-stage-planning/
+?? .trellis/tasks/10-03-1723-overlay-seeded-ownership/
+?? .trellis/tasks/10-06-0323-tighten-task-creation-consent/

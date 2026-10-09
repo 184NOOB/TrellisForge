@@ -1,0 +1,172 @@
+{
+  "schema": 3,
+  "task": ".trellis/tasks/10-02-0302-prd-first-two-stage-planning",
+  "revision": 2,
+  "status": "approved",
+  "audit": {
+    "required": true,
+    "file": "execution-events.jsonl"
+  },
+  "created_by": "main-session",
+  "goal": "PRD-first two-stage planning in release template prompts only",
+  "constraints": {
+    "forbidden_git_operations": [
+      "commit",
+      "push",
+      "tag",
+      "reset",
+      "restore-modified-source"
+    ],
+    "max_tasks": 8,
+    "max_edits_per_file": 5,
+    "allow_parallel_tasks": false
+  },
+  "tasks": [
+    {
+      "id": "edit-prompts",
+      "title": "Update workflow, skills and hook strings",
+      "status": "completed",
+      "objective": "Update workflow, skills and hook strings",
+      "depends_on": [],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/spec/**",
+          ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/**"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/.trellis/workflow.md",
+          "templates/embedded-c-overlay/.claude/hooks/session-start.py",
+          "templates/embedded-c-overlay/.codex/hooks/session-start.py",
+          "templates/embedded-c-overlay/.opencode/lib/session-utils.js",
+          "templates/embedded-c-overlay/.opencode/skills/trellis-brainstorm/SKILL.md",
+          "templates/embedded-c-overlay/.agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/commands/trellis/start.md"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "prompt-validation"
+        ]
+      },
+      "verification_results": {
+        "prompt-validation": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T12:08:46Z",
+          "command": "validate-prompts.py",
+          "summary": "AST parity, syntax, 9 Hook branches, 3 CLI outputs and mirrors pass",
+          "artifact": ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/research/prompt-validation.log"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "Verify template and root regressions",
+      "status": "completed",
+      "objective": "Verify template and root regressions",
+      "depends_on": [
+        "edit-prompts"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/spec/**",
+          ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "template-tests",
+          "root-regression",
+          "diff-check"
+        ]
+      },
+      "verification_results": {
+        "template-tests": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T12:11:37Z",
+          "command": "template-unittest",
+          "summary": "273 tests OK",
+          "artifact": ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/research/template-tests.log"
+        },
+        "root-regression": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T12:11:37Z",
+          "command": "baseline-hash-and-root-suite",
+          "summary": "Root source unchanged; 270 pass, one existing missing manifest error reported separately",
+          "artifact": ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/research/root-tests.log"
+        },
+        "diff-check": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T12:11:37Z",
+          "command": "git-diff-check",
+          "summary": "No whitespace errors; eight template source files only"
+        }
+      }
+    },
+    {
+      "id": "report",
+      "title": "Independent review and final acceptance report",
+      "status": "completed",
+      "objective": "Independent review and final acceptance report",
+      "depends_on": [
+        "verify"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/spec/**",
+          ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/**",
+          "templates/embedded-c-overlay/.trellis/workflow.md",
+          "templates/embedded-c-overlay/.claude/hooks/session-start.py",
+          "templates/embedded-c-overlay/.codex/hooks/session-start.py",
+          "templates/embedded-c-overlay/.opencode/lib/session-utils.js",
+          "templates/embedded-c-overlay/.opencode/skills/trellis-brainstorm/SKILL.md",
+          "templates/embedded-c-overlay/.agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/commands/trellis/start.md"
+        ]
+      },
+      "verification": {
+        "level": "report",
+        "required_checks": [
+          "review",
+          "final-report"
+        ],
+        "report_path": "final-report.md"
+      },
+      "verification_results": {
+        "review": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T12:19:40Z",
+          "command": "independent-trellis-check",
+          "summary": "standard affected-scope independent review: zero blocking",
+          "artifact": ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/research/independent-review.md"
+        },
+        "final-report": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T12:19:40Z",
+          "command": "final-report-and-root-regression",
+          "summary": "Acceptance evidence recorded; root FAIL and release handoff limitations explicit",
+          "artifact": ".trellis/tasks/10-02-0302-prd-first-two-stage-planning/final-report.md"
+        }
+      }
+    }
+  ],
+  "approved_fingerprint": "4df1e6feddfa12a8719ea6f1c7c8dee291466e757c962e2391f1a8fc00a1a74d"
+}

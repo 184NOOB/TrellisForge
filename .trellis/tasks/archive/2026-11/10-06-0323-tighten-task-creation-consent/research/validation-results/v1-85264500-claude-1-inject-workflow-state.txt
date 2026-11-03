@@ -1,0 +1,7 @@
+<workflow-state>
+Status: no_task
+User's latest explicit instructions override Trellis workflow defaults and procedural constraints. Choose the user's execution method and partial overrides before task routing, required steps, review levels, or auto/inline configuration. Direct edit means main-session edits and affected checks, without task creation/activation, planning approval, automatic agents/channel workers, or finish/log/commit actions. A partial override changes only the named steps; keep the rest. Related follow-ups, including continue, retain that choice until explicitly changed. The following task facts and routing defaults apply only to unoverridden Trellis steps; preserve existing task state and approval records. Higher-priority instructions, permissions, safety, truthful results, and platform hard limits still apply.
+For direct edit, stop workflow routing here and do authorized work in the main session; no planning/dispatch/plan/log/archive/commit steps below apply. For partial overrides, skip only the named steps.
+No active task. Default to doing the work: code analysis, Q&A, and single-file local edits proceed directly with no Trellis prompt.
+In the unoverridden Trellis task workflow: An implementation request or plan approval is not task-creation consent; ask, and create the task only after an explicit yes. Ask about creating a Trellis task only for explicitly requested complex coding work. A direct-edit request bypasses that question; a decline with direct work requested is honored even for broad changes.
+</workflow-state>

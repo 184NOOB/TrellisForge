@@ -1,0 +1,9 @@
+{
+  "purpose": "M1 multi-file fixture strength counterexample, not model behavior",
+  "changed_implementation_module": "export_name only (in-memory substitution)",
+  "service_unchanged": true,
+  "tests_run": 4,
+  "success": true,
+  "test_output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n",
+  "fixture_source_files_written": false
+}

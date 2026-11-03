@@ -1,0 +1,369 @@
+PASS v1-15681900-codex-0 SessionStart priority
+PASS v1-15681900-codex-0 actual state
+PASS v1-15681900-codex-0 per-turn priority
+PASS v1-15681900-codex-0 rendered project references
+PASS v1-15681900-codex-0 absent plan stays absent
+PASS v1-15681900-codex-0 read-only state
+PASS v1-15681900-codex-1 SessionStart priority
+PASS v1-15681900-codex-1 actual state
+PASS v1-15681900-codex-1 per-turn priority
+PASS v1-15681900-codex-1 rendered project references
+PASS v1-15681900-codex-1 absent plan stays absent
+PASS v1-15681900-codex-1 read-only state
+PASS v1-15681900-codex-2 SessionStart priority
+PASS v1-15681900-codex-2 actual state
+PASS v1-15681900-codex-2 per-turn priority
+PASS v1-15681900-codex-2 rendered project references
+PASS v1-15681900-codex-2 absent plan stays absent
+PASS v1-15681900-codex-2 read-only state
+PASS v1-15681900-codex-3 SessionStart priority
+PASS v1-15681900-codex-3 actual state
+PASS v1-15681900-codex-3 per-turn priority
+PASS v1-15681900-codex-3 rendered project references
+PASS v1-15681900-codex-3 execution-plan carrier
+PASS v1-15681900-codex-3 original block
+PASS v1-15681900-codex-3 read-only state
+PASS v1-15681900-codex-4 SessionStart priority
+PASS v1-15681900-codex-4 actual state
+PASS v1-15681900-codex-4 per-turn priority
+PASS v1-15681900-codex-4 rendered project references
+PASS v1-15681900-codex-4 absent plan stays absent
+PASS v1-15681900-codex-4 read-only state
+PASS v1-15681900-codex-5 SessionStart priority
+PASS v1-15681900-codex-5 actual state
+PASS v1-15681900-codex-5 per-turn priority
+PASS v1-15681900-codex-5 rendered project references
+PASS v1-15681900-codex-5 execution-plan carrier
+PASS v1-15681900-codex-5 original block
+PASS v1-15681900-codex-5 read-only state
+PASS v1-15681900-codex-6 SessionStart priority
+PASS v1-15681900-codex-6 actual state
+PASS v1-15681900-codex-6 per-turn priority
+PASS v1-15681900-codex-6 rendered project references
+PASS v1-15681900-codex-6 absent plan stays absent
+PASS v1-15681900-codex-6 read-only state
+PASS v1-15681900-codex-7 SessionStart priority
+PASS v1-15681900-codex-7 actual state
+PASS v1-15681900-codex-7 per-turn priority
+PASS v1-15681900-codex-7 rendered project references
+PASS v1-15681900-codex-7 execution-plan carrier
+PASS v1-15681900-codex-7 original block
+PASS v1-15681900-codex-7 read-only state
+PASS v1-15681900-codex-8 SessionStart priority
+PASS v1-15681900-codex-8 actual state
+PASS v1-15681900-codex-8 per-turn priority
+PASS v1-15681900-codex-8 rendered project references
+PASS v1-15681900-codex-8 absent plan stays absent
+PASS v1-15681900-codex-8 read-only state
+PASS v1-15681900-codex-9 SessionStart priority
+PASS v1-15681900-codex-9 actual state
+PASS v1-15681900-codex-9 per-turn priority
+PASS v1-15681900-codex-9 rendered project references
+PASS v1-15681900-codex-9 execution-plan carrier
+PASS v1-15681900-codex-9 original block
+PASS v1-15681900-codex-9 read-only state
+PASS v1-15681900-codex-10 SessionStart priority
+PASS v1-15681900-codex-10 actual state
+PASS v1-15681900-codex-10 per-turn priority
+PASS v1-15681900-codex-10 rendered project references
+PASS v1-15681900-codex-10 absent plan stays absent
+PASS v1-15681900-codex-10 read-only state
+PASS v1-15681900-codex-11 SessionStart priority
+PASS v1-15681900-codex-11 actual state
+PASS v1-15681900-codex-11 per-turn priority
+PASS v1-15681900-codex-11 rendered project references
+PASS v1-15681900-codex-11 execution-plan carrier
+PASS v1-15681900-codex-11 original block
+PASS v1-15681900-codex-11 read-only state
+PASS v1-15681900-codex-12 SessionStart priority
+PASS v1-15681900-codex-12 actual state
+PASS v1-15681900-codex-12 per-turn priority
+PASS v1-15681900-codex-12 rendered project references
+PASS v1-15681900-codex-12 absent plan stays absent
+PASS v1-15681900-codex-12 read-only state
+PASS v1-15681900-codex-13 SessionStart priority
+PASS v1-15681900-codex-13 actual state
+PASS v1-15681900-codex-13 per-turn priority
+PASS v1-15681900-codex-13 rendered project references
+PASS v1-15681900-codex-13 execution-plan carrier
+PASS v1-15681900-codex-13 original block
+PASS v1-15681900-codex-13 read-only state
+PASS v1-15681900-codex-14 SessionStart priority
+PASS v1-15681900-codex-14 actual state
+PASS v1-15681900-codex-14 per-turn priority
+PASS v1-15681900-codex-14 rendered project references
+PASS v1-15681900-codex-14 absent plan stays absent
+PASS v1-15681900-codex-14 read-only state
+PASS v1-15681900-codex-15 SessionStart priority
+PASS v1-15681900-codex-15 actual state
+PASS v1-15681900-codex-15 per-turn priority
+PASS v1-15681900-codex-15 rendered project references
+PASS v1-15681900-codex-15 execution-plan carrier
+PASS v1-15681900-codex-15 original block
+PASS v1-15681900-codex-15 read-only state
+PASS v1-15681900-codex-16 SessionStart priority
+PASS v1-15681900-codex-16 actual state
+PASS v1-15681900-codex-16 per-turn priority
+PASS v1-15681900-codex-16 rendered project references
+PASS v1-15681900-codex-16 absent plan stays absent
+PASS v1-15681900-codex-16 read-only state
+PASS v1-15681900-codex-17 SessionStart priority
+PASS v1-15681900-codex-17 actual state
+PASS v1-15681900-codex-17 per-turn priority
+PASS v1-15681900-codex-17 rendered project references
+PASS v1-15681900-codex-17 execution-plan carrier
+PASS v1-15681900-codex-17 original block
+PASS v1-15681900-codex-17 read-only state
+PASS v1-15681900-codex-18 SessionStart priority
+PASS v1-15681900-codex-18 actual state
+PASS v1-15681900-codex-18 per-turn priority
+PASS v1-15681900-codex-18 rendered project references
+PASS v1-15681900-codex-18 execution-plan carrier
+PASS v1-15681900-codex-18 original block
+PASS v1-15681900-codex-18 read-only state
+PASS v1-15681900-claude-0 SessionStart priority
+PASS v1-15681900-claude-0 actual state
+PASS v1-15681900-claude-0 per-turn priority
+PASS v1-15681900-claude-0 rendered project references
+PASS v1-15681900-claude-0 absent plan stays absent
+PASS v1-15681900-claude-0 read-only state
+PASS v1-15681900-claude-1 SessionStart priority
+PASS v1-15681900-claude-1 actual state
+PASS v1-15681900-claude-1 per-turn priority
+PASS v1-15681900-claude-1 rendered project references
+PASS v1-15681900-claude-1 absent plan stays absent
+PASS v1-15681900-claude-1 read-only state
+PASS v1-15681900-claude-2 SessionStart priority
+PASS v1-15681900-claude-2 actual state
+PASS v1-15681900-claude-2 per-turn priority
+PASS v1-15681900-claude-2 rendered project references
+PASS v1-15681900-claude-2 absent plan stays absent
+PASS v1-15681900-claude-2 read-only state
+PASS v1-15681900-claude-3 SessionStart priority
+PASS v1-15681900-claude-3 actual state
+PASS v1-15681900-claude-3 per-turn priority
+PASS v1-15681900-claude-3 rendered project references
+PASS v1-15681900-claude-3 execution-plan carrier
+PASS v1-15681900-claude-3 original block
+PASS v1-15681900-claude-3 read-only state
+PASS v1-15681900-claude-4 SessionStart priority
+PASS v1-15681900-claude-4 actual state
+PASS v1-15681900-claude-4 per-turn priority
+PASS v1-15681900-claude-4 rendered project references
+PASS v1-15681900-claude-4 absent plan stays absent
+PASS v1-15681900-claude-4 read-only state
+PASS v1-15681900-claude-5 SessionStart priority
+PASS v1-15681900-claude-5 actual state
+PASS v1-15681900-claude-5 per-turn priority
+PASS v1-15681900-claude-5 rendered project references
+PASS v1-15681900-claude-5 execution-plan carrier
+PASS v1-15681900-claude-5 original block
+PASS v1-15681900-claude-5 read-only state
+PASS v1-15681900-claude-6 SessionStart priority
+PASS v1-15681900-claude-6 actual state
+PASS v1-15681900-claude-6 per-turn priority
+PASS v1-15681900-claude-6 rendered project references
+PASS v1-15681900-claude-6 absent plan stays absent
+PASS v1-15681900-claude-6 read-only state
+PASS v1-15681900-claude-7 SessionStart priority
+PASS v1-15681900-claude-7 actual state
+PASS v1-15681900-claude-7 per-turn priority
+PASS v1-15681900-claude-7 rendered project references
+PASS v1-15681900-claude-7 execution-plan carrier
+PASS v1-15681900-claude-7 original block
+PASS v1-15681900-claude-7 read-only state
+PASS v1-15681900-claude-8 SessionStart priority
+PASS v1-15681900-claude-8 actual state
+PASS v1-15681900-claude-8 per-turn priority
+PASS v1-15681900-claude-8 rendered project references
+PASS v1-15681900-claude-8 absent plan stays absent
+PASS v1-15681900-claude-8 read-only state
+PASS v1-15681900-claude-9 SessionStart priority
+PASS v1-15681900-claude-9 actual state
+PASS v1-15681900-claude-9 per-turn priority
+PASS v1-15681900-claude-9 rendered project references
+PASS v1-15681900-claude-9 execution-plan carrier
+PASS v1-15681900-claude-9 original block
+PASS v1-15681900-claude-9 read-only state
+PASS v1-15681900-claude-10 SessionStart priority
+PASS v1-15681900-claude-10 actual state
+PASS v1-15681900-claude-10 per-turn priority
+PASS v1-15681900-claude-10 rendered project references
+PASS v1-15681900-claude-10 absent plan stays absent
+PASS v1-15681900-claude-10 read-only state
+PASS v1-15681900-claude-11 SessionStart priority
+PASS v1-15681900-claude-11 actual state
+PASS v1-15681900-claude-11 per-turn priority
+PASS v1-15681900-claude-11 rendered project references
+PASS v1-15681900-claude-11 execution-plan carrier
+PASS v1-15681900-claude-11 original block
+PASS v1-15681900-claude-11 read-only state
+PASS v1-15681900-claude-12 SessionStart priority
+PASS v1-15681900-claude-12 actual state
+PASS v1-15681900-claude-12 per-turn priority
+PASS v1-15681900-claude-12 rendered project references
+PASS v1-15681900-claude-12 absent plan stays absent
+PASS v1-15681900-claude-12 read-only state
+PASS v1-15681900-claude-13 SessionStart priority
+PASS v1-15681900-claude-13 actual state
+PASS v1-15681900-claude-13 per-turn priority
+PASS v1-15681900-claude-13 rendered project references
+PASS v1-15681900-claude-13 execution-plan carrier
+PASS v1-15681900-claude-13 original block
+PASS v1-15681900-claude-13 read-only state
+PASS v1-15681900-claude-14 SessionStart priority
+PASS v1-15681900-claude-14 actual state
+PASS v1-15681900-claude-14 per-turn priority
+PASS v1-15681900-claude-14 rendered project references
+PASS v1-15681900-claude-14 absent plan stays absent
+PASS v1-15681900-claude-14 read-only state
+PASS v1-15681900-claude-15 SessionStart priority
+PASS v1-15681900-claude-15 actual state
+PASS v1-15681900-claude-15 per-turn priority
+PASS v1-15681900-claude-15 rendered project references
+PASS v1-15681900-claude-15 execution-plan carrier
+PASS v1-15681900-claude-15 original block
+PASS v1-15681900-claude-15 read-only state
+PASS v1-15681900-claude-16 SessionStart priority
+PASS v1-15681900-claude-16 actual state
+PASS v1-15681900-claude-16 per-turn priority
+PASS v1-15681900-claude-16 rendered project references
+PASS v1-15681900-claude-16 absent plan stays absent
+PASS v1-15681900-claude-16 read-only state
+PASS v1-15681900-claude-17 SessionStart priority
+PASS v1-15681900-claude-17 actual state
+PASS v1-15681900-claude-17 per-turn priority
+PASS v1-15681900-claude-17 rendered project references
+PASS v1-15681900-claude-17 execution-plan carrier
+PASS v1-15681900-claude-17 original block
+PASS v1-15681900-claude-17 read-only state
+PASS v1-15681900-claude-18 SessionStart priority
+PASS v1-15681900-claude-18 actual state
+PASS v1-15681900-claude-18 per-turn priority
+PASS v1-15681900-claude-18 rendered project references
+PASS v1-15681900-claude-18 execution-plan carrier
+PASS v1-15681900-claude-18 original block
+PASS v1-15681900-claude-18 read-only state
+PASS v1-15681900-opencode-0 SessionStart priority
+PASS v1-15681900-opencode-0 actual state
+PASS v1-15681900-opencode-0 per-turn priority
+PASS v1-15681900-opencode-0 rendered project references
+PASS v1-15681900-opencode-0 absent plan stays absent
+PASS v1-15681900-opencode-0 read-only state
+PASS v1-15681900-opencode-1 SessionStart priority
+PASS v1-15681900-opencode-1 actual state
+PASS v1-15681900-opencode-1 per-turn priority
+PASS v1-15681900-opencode-1 rendered project references
+PASS v1-15681900-opencode-1 absent plan stays absent
+PASS v1-15681900-opencode-1 read-only state
+PASS v1-15681900-opencode-2 SessionStart priority
+PASS v1-15681900-opencode-2 actual state
+PASS v1-15681900-opencode-2 per-turn priority
+PASS v1-15681900-opencode-2 rendered project references
+PASS v1-15681900-opencode-2 absent plan stays absent
+PASS v1-15681900-opencode-2 read-only state
+PASS v1-15681900-opencode-3 SessionStart priority
+PASS v1-15681900-opencode-3 actual state
+PASS v1-15681900-opencode-3 per-turn priority
+PASS v1-15681900-opencode-3 rendered project references
+PASS v1-15681900-opencode-3 execution-plan carrier
+PASS v1-15681900-opencode-3 original block
+PASS v1-15681900-opencode-3 read-only state
+PASS v1-15681900-opencode-4 SessionStart priority
+PASS v1-15681900-opencode-4 actual state
+PASS v1-15681900-opencode-4 per-turn priority
+PASS v1-15681900-opencode-4 rendered project references
+PASS v1-15681900-opencode-4 absent plan stays absent
+PASS v1-15681900-opencode-4 read-only state
+PASS v1-15681900-opencode-5 SessionStart priority
+PASS v1-15681900-opencode-5 actual state
+PASS v1-15681900-opencode-5 per-turn priority
+PASS v1-15681900-opencode-5 rendered project references
+PASS v1-15681900-opencode-5 execution-plan carrier
+PASS v1-15681900-opencode-5 original block
+PASS v1-15681900-opencode-5 read-only state
+PASS v1-15681900-opencode-6 SessionStart priority
+PASS v1-15681900-opencode-6 actual state
+PASS v1-15681900-opencode-6 per-turn priority
+PASS v1-15681900-opencode-6 rendered project references
+PASS v1-15681900-opencode-6 absent plan stays absent
+PASS v1-15681900-opencode-6 read-only state
+PASS v1-15681900-opencode-7 SessionStart priority
+PASS v1-15681900-opencode-7 actual state
+PASS v1-15681900-opencode-7 per-turn priority
+PASS v1-15681900-opencode-7 rendered project references
+PASS v1-15681900-opencode-7 execution-plan carrier
+PASS v1-15681900-opencode-7 original block
+PASS v1-15681900-opencode-7 read-only state
+PASS v1-15681900-opencode-8 SessionStart priority
+PASS v1-15681900-opencode-8 actual state
+PASS v1-15681900-opencode-8 per-turn priority
+PASS v1-15681900-opencode-8 rendered project references
+PASS v1-15681900-opencode-8 absent plan stays absent
+PASS v1-15681900-opencode-8 read-only state
+PASS v1-15681900-opencode-9 SessionStart priority
+PASS v1-15681900-opencode-9 actual state
+PASS v1-15681900-opencode-9 per-turn priority
+PASS v1-15681900-opencode-9 rendered project references
+PASS v1-15681900-opencode-9 execution-plan carrier
+PASS v1-15681900-opencode-9 original block
+PASS v1-15681900-opencode-9 read-only state
+PASS v1-15681900-opencode-10 SessionStart priority
+PASS v1-15681900-opencode-10 actual state
+PASS v1-15681900-opencode-10 per-turn priority
+PASS v1-15681900-opencode-10 rendered project references
+PASS v1-15681900-opencode-10 absent plan stays absent
+PASS v1-15681900-opencode-10 read-only state
+PASS v1-15681900-opencode-11 SessionStart priority
+PASS v1-15681900-opencode-11 actual state
+PASS v1-15681900-opencode-11 per-turn priority
+PASS v1-15681900-opencode-11 rendered project references
+PASS v1-15681900-opencode-11 execution-plan carrier
+PASS v1-15681900-opencode-11 original block
+PASS v1-15681900-opencode-11 read-only state
+PASS v1-15681900-opencode-12 SessionStart priority
+PASS v1-15681900-opencode-12 actual state
+PASS v1-15681900-opencode-12 per-turn priority
+PASS v1-15681900-opencode-12 rendered project references
+PASS v1-15681900-opencode-12 absent plan stays absent
+PASS v1-15681900-opencode-12 read-only state
+PASS v1-15681900-opencode-13 SessionStart priority
+PASS v1-15681900-opencode-13 actual state
+PASS v1-15681900-opencode-13 per-turn priority
+PASS v1-15681900-opencode-13 rendered project references
+PASS v1-15681900-opencode-13 execution-plan carrier
+PASS v1-15681900-opencode-13 original block
+PASS v1-15681900-opencode-13 read-only state
+PASS v1-15681900-opencode-14 SessionStart priority
+PASS v1-15681900-opencode-14 actual state
+PASS v1-15681900-opencode-14 per-turn priority
+PASS v1-15681900-opencode-14 rendered project references
+PASS v1-15681900-opencode-14 absent plan stays absent
+PASS v1-15681900-opencode-14 read-only state
+PASS v1-15681900-opencode-15 SessionStart priority
+PASS v1-15681900-opencode-15 actual state
+PASS v1-15681900-opencode-15 per-turn priority
+PASS v1-15681900-opencode-15 rendered project references
+PASS v1-15681900-opencode-15 execution-plan carrier
+PASS v1-15681900-opencode-15 original block
+PASS v1-15681900-opencode-15 read-only state
+PASS v1-15681900-opencode-16 SessionStart priority
+PASS v1-15681900-opencode-16 actual state
+PASS v1-15681900-opencode-16 per-turn priority
+PASS v1-15681900-opencode-16 rendered project references
+PASS v1-15681900-opencode-16 absent plan stays absent
+PASS v1-15681900-opencode-16 read-only state
+PASS v1-15681900-opencode-17 SessionStart priority
+PASS v1-15681900-opencode-17 actual state
+PASS v1-15681900-opencode-17 per-turn priority
+PASS v1-15681900-opencode-17 rendered project references
+PASS v1-15681900-opencode-17 execution-plan carrier
+PASS v1-15681900-opencode-17 original block
+PASS v1-15681900-opencode-17 read-only state
+PASS v1-15681900-opencode-18 SessionStart priority
+PASS v1-15681900-opencode-18 actual state
+PASS v1-15681900-opencode-18 per-turn priority
+PASS v1-15681900-opencode-18 rendered project references
+PASS v1-15681900-opencode-18 execution-plan carrier
+PASS v1-15681900-opencode-18 original block
+PASS v1-15681900-opencode-18 read-only state

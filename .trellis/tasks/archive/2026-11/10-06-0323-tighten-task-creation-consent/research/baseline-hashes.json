@@ -1,0 +1,21 @@
+{
+  ".trellis/workflow.md": "2703289757887c444d21fb23519ad289e5278092147f276caafb9e8dbaa9f47e",
+  ".claude/hooks/session-start.py": "442fd898c8cd7ecb239b5284eab8977fa98388dbb541cbe5e7507b0331b22c46",
+  ".codex/hooks/session-start.py": "61bb8909b88c2bf0866c9d02161af348d0087b671dd04b5059a88a34919a3604",
+  ".opencode/lib/session-utils.js": "87a977d9d7f7e9564f83a955feeca7e054aaa910fc59fd11d71d43703043007b",
+  ".opencode/commands/trellis/start.md": "bd29b29857b81a49f88e62333908f58a63ac3c5a3b25b67469ca1e5fc12906ce",
+  ".opencode/skills/trellis-brainstorm/SKILL.md": "ef8dbcce9ac85bc55e58a382f4950a8b7edd39f4fba35fda0f02044fd9a9a9d0",
+  "AGENTS.md.template": "30d338161011ddcbe2f230bbe3963ef59a4ee0ab7fe8e2e887749a6d0cf96137",
+  ".agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md": "2f16995e1b76e4d16316eacf6f7b62500ae47b51644d61f5f6c5f5de81c3cff1",
+  ".opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md": "2f16995e1b76e4d16316eacf6f7b62500ae47b51644d61f5f6c5f5de81c3cff1",
+  ".agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md": "75e64280d26284f7b5791e1eae08123e19fbbbfc05f8ce0b5a20a1bc1883e09f",
+  ".opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md": "75e64280d26284f7b5791e1eae08123e19fbbbfc05f8ce0b5a20a1bc1883e09f",
+  ".agents/skills/trellis-finish-work/SKILL.md": "d9ecf26b9a76bbc0e4c405535735d7a0c5b1a04de5069fa7267cb4f7e736a571",
+  ".opencode/skills/trellis-finish-work/SKILL.md": "d9ecf26b9a76bbc0e4c405535735d7a0c5b1a04de5069fa7267cb4f7e736a571",
+  ".opencode/skills/trellis-check/SKILL.md": "ac4768d3779dc22036aa70bd6f89a1cc587c704b4bfa9142c328ded9085124a3",
+  ".codex/hooks/inject-workflow-state.py": "368a45e7d7fdc844e1fbfab641e89019e1e71bab5f3b471812551d89eb8b72ec",
+  ".claude/hooks/inject-workflow-state.py": "11b9ea7d960e3a5fdf52ac4c78a406d3b152d548fa12fdc86d17d61da298fe57",
+  ".opencode/skills/trellis-before-dev/SKILL.md": "8f897d8dd76c1eeb532cf15ba784360f45a93229f8dcd0acfc14282f014f92a0",
+  ".opencode/commands/trellis/continue.md": "ca31eda7cfdb378b8588c628b0b80e8c9d6e0c8015f37eb29b8148d34e56fd9c",
+  ".opencode/commands/trellis/finish-work.md": "9199ae3e94916b366157ffc1ad0cad559d405cd0fc026e37350c665f0fe8965b"
+}

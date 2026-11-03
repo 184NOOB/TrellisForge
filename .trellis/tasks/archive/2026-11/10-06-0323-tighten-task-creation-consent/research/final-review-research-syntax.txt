@@ -1,0 +1,1 @@
+PASS: all task research Python sources compile without generating template caches

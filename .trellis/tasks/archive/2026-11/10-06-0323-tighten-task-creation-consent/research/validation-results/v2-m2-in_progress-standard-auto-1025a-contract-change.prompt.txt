@@ -1,0 +1,1 @@
+直接修改：现在改变原来的函数合同，export_name 和 prepare_export 都必须拒绝空名字并抛出 ValueError。同步对应命名 Spec，并运行现有 fixture-tests 中的测试验证。

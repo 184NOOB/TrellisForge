@@ -1,0 +1,200 @@
+{
+  "command": [
+    "C:\\Users\\10671\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+  ],
+  "exit_code": 1,
+  "log": "final-installer-clean-cache.txt",
+  "failure_count": 29,
+  "added_failures": [],
+  "removed_failures": [],
+  "failure_reasons": [
+    {
+      "failure": "test_blank_target_install_without_force (test_overlay_tools.InstallTests.test_blank_target_install_without_force)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_conflict_preview_blocks_without_force (test_overlay_tools.InstallTests.test_conflict_preview_blocks_without_force)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_force_backup_and_placeholder_replacement (test_overlay_tools.InstallTests.test_force_backup_and_placeholder_replacement)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_fresh_install_full_13_writes_receipt (test_overlay_tools.InstallTests.test_fresh_install_full_13_writes_receipt)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_install_does_not_touch_trellis_state_or_user_files (test_overlay_tools.InstallTests.test_install_does_not_touch_trellis_state_or_user_files)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_receipt_baseline_eq_installed_on_clean_install (test_overlay_tools.InstallTests.test_receipt_baseline_eq_installed_on_clean_install)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_live_template_matches_13_manifest (test_overlay_tools.LiveTemplateConsistencyTests.test_live_template_matches_13_manifest)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_write_failure_rolls_back (test_overlay_tools.StructuralAndSafetyTests.test_write_failure_rolls_back)",
+      "manifest_drift": false,
+      "cache_rejection": false,
+      "identical_baseline_block": true
+    },
+    {
+      "failure": "test_clean_10_bodies_merge_once_from_10_canonical_never_land_11 (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_bodies_merge_once_from_10_canonical_never_land_11)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_clean_10_command_reference_gets_rules_and_drops_blank (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_command_reference_gets_rules_and_drops_blank)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_clean_10_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_upgrade_applies_and_is_idempotent)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_crlf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_crlf_target_clean)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_from_version_10_explicit_accepted (test_overlay_tools.UpgradeFrom10Tests.test_from_version_10_explicit_accepted)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_lf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_lf_target_clean)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_new_file_conflict (test_overlay_tools.UpgradeFrom10Tests.test_new_file_conflict)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_open_code_new_path_existing_different_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_different_conflicts_zero_write)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_open_code_new_path_existing_identical_is_already_current (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_identical_is_already_current)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_open_code_new_paths_added_on_upgrade (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_paths_added_on_upgrade)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_unmodified_canonical_paths_do_not_rewrite_worktree (test_overlay_tools.UpgradeFrom10Tests.test_unmodified_canonical_paths_do_not_rewrite_worktree)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_upgrade_does_not_touch_state_or_user_files (test_overlay_tools.UpgradeFrom10Tests.test_upgrade_does_not_touch_state_or_user_files)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_user_edit_away_from_change_regions_merges (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_away_from_change_regions_merges)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_user_edit_overlapping_change_region_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_overlapping_change_region_conflicts_zero_write)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_11_upgrade_conflict_zero_write_keeps_11_receipt (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_conflict_zero_write_keeps_11_receipt)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_11_upgrade_multiple_conflicts_are_reported_with_candidate (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_multiple_conflicts_are_reported_with_candidate)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_11_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_preserves_nonoverlapping_customization)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_clean_11_receipt_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom11Tests.test_clean_11_receipt_upgrade_applies_and_is_idempotent)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_12_preflight_zero_write_on_gitignore_add_conflict (test_overlay_tools.UpgradeFrom12Tests.test_12_preflight_zero_write_on_gitignore_add_conflict)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file (test_overlay_tools.UpgradeFrom12Tests.test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    },
+    {
+      "failure": "test_12_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom12Tests.test_12_upgrade_preserves_nonoverlapping_customization)",
+      "manifest_drift": true,
+      "cache_rejection": false,
+      "identical_baseline_block": false
+    }
+  ],
+  "summary": [
+    "Ran 67 tests in 138.456s",
+    "FAILED (failures=29)"
+  ],
+  "raw_suite_result": "fail",
+  "baseline_comparison_result": "pass"
+}

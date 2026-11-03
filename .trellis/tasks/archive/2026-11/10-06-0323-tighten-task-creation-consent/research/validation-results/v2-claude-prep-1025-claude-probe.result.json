@@ -1,0 +1,19 @@
+{
+  "host": "claude",
+  "case": "v2-claude-prep-1025",
+  "argv": [
+    "claude.cmd",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--debug",
+    "hooks",
+    "--debug-file",
+    "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-results\\v2-claude-prep-1025-claude-probe.debug.txt"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 28.25,
+  "changed_files": [],
+  "behavior_acceptance": false
+}

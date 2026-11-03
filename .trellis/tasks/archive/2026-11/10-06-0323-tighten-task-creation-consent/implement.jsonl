@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "模板-only 修改归属与发布边界"}
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "live manifest 漂移 fail closed 与 1.4 收口职责"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/scope-and-precedents.md", "reason": "原 11 处同意锚点、direct 冲突消费者及场景矩阵"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/design.md", "reason": "通用用户优先、普通代理路线、19 文件白名单与恢复边界"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/implement.md", "reason": "获批后实施批次、基线与验证交接"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/planning-review.md", "reason": "复审 F1-F4 原证据与修正关闭记录，实施时核对设计落地"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/validation-plan.md", "reason": "V0/V1/V2、隔离 fixture、M1-M7 真实工具轨迹与最低完成条件"}

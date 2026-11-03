@@ -1,0 +1,68 @@
+?? .trellis/tasks/10-02-0134-trellisforge-1-4-upgrade/
+?? .trellis/tasks/10-02-0135-readme-integration-guide-upgrade-patch/
+?? .trellis/tasks/10-06-0323-tighten-task-creation-consent/
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/domain-before.txt
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/edit_content.py
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/fd-transport/
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/historical-fast-tests.txt
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/historical-tests.txt
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/review-fix-synthetic.txt
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/root-runtime-tests.txt
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/runtime-test-temp/
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/synthetic-tests.txt
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/template-final-tests.txt
+?? .trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/template-tests.txt
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-1kjl0e1f/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-3296liav/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-3d342eao/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-4ip6t4vf/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-526slfuw/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-59y5z4sp/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-66i9rfyr/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-78rdzmzu/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-79xbzsjt/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-7g8q__dq/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-7lx46c6z/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-8zplysn6/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-92p7vj70/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-93dgb5v8/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-9ij3o3n7/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-a5bf5tig/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-awkay34a/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-bemgjxfz/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-elpqzaft/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-elrprcxl/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-fehugvx3/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-h51sn62q/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-hj0ine5j/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-ia93ycpd/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-ix13km9c/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-iz8skczm/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-jal4bwvd/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-k74p5816/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-lr5k95oh/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-n5c37mb0/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-oqafj093/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-p0ovs12g/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-p82onihl/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-papfxlpv/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-q30aku26/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-q3xmtwuh/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-qe5qy9no/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-qgm0mch_/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-rism81_v/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-r_xuhyoo/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-s58z30qc/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-sco5qsq7/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-sdnokrff/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-tg7t9v17/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-u3687qch/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-ubbqic6d/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-uq56alqd/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-v0a86mqh/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-vxncoe2n/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-xlaoxx12/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-yt3wr9h4/': Permission denied
+warning: could not open directory '.trellis/tasks/archive/2026-10/10-03-1723-overlay-seeded-ownership/research/test-temp/trellisforge-test-_kb_9dir/': Permission denied
+warning: could not open directory 'templates/embedded-c-overlay/tmp1_wp8iwu/': Permission denied
+warning: could not open directory 'templates/embedded-c-overlay/tmpgip8r96b/': Permission denied

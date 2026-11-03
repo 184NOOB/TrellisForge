@@ -1,0 +1,34 @@
+[
+  {
+    "path": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\templates\\embedded-c-overlay\\.claude\\hooks\\__pycache__\\session-start.cpython-313.pyc",
+    "sha256": "92F753AD37AF8E672E9100CADADB2F301650B7CF6119230ACAE6CB581A578965",
+    "created_utc": "2026-10-24T18:01:25.9728367Z",
+    "syntax_log_created_utc": "2026-10-24T18:01:26.0074421Z",
+    "backup": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\generated-hook-cache-evidence\\claude-session-start.bin",
+    "ownership": "verify_after_fixes.py explicit py_compile targets; creation within 2 seconds of fixed-python.txt"
+  },
+  {
+    "path": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\templates\\embedded-c-overlay\\.claude\\hooks\\__pycache__\\inject-workflow-state.cpython-313.pyc",
+    "sha256": "074F3ACBDE42B02996FD7BFFBE3D65F71F4B5BA6DDD2426558514B2B81EC9032",
+    "created_utc": "2026-10-24T18:01:25.9796686Z",
+    "syntax_log_created_utc": "2026-10-24T18:01:26.0074421Z",
+    "backup": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\generated-hook-cache-evidence\\claude-inject-workflow-state.bin",
+    "ownership": "verify_after_fixes.py explicit py_compile targets; creation within 2 seconds of fixed-python.txt"
+  },
+  {
+    "path": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\templates\\embedded-c-overlay\\.codex\\hooks\\__pycache__\\session-start.cpython-313.pyc",
+    "sha256": "77071352D26CE419D53CBA416DF3E2855B3A01CC3241B1BFB9FF4F3BBC6D0400",
+    "created_utc": "2026-10-24T18:01:25.9879240Z",
+    "syntax_log_created_utc": "2026-10-24T18:01:26.0074421Z",
+    "backup": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\generated-hook-cache-evidence\\codex-session-start.bin",
+    "ownership": "verify_after_fixes.py explicit py_compile targets; creation within 2 seconds of fixed-python.txt"
+  },
+  {
+    "path": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\templates\\embedded-c-overlay\\.codex\\hooks\\__pycache__\\inject-workflow-state.cpython-313.pyc",
+    "sha256": "D279DD9CAF2039E6962A4116344EDEE0E8994A44C7154ABDECB6B5F317BE4E11",
+    "created_utc": "2026-10-24T18:01:25.9964449Z",
+    "syntax_log_created_utc": "2026-10-24T18:01:26.0074421Z",
+    "backup": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\generated-hook-cache-evidence\\codex-inject-workflow-state.bin",
+    "ownership": "verify_after_fixes.py explicit py_compile targets; creation within 2 seconds of fixed-python.txt"
+  }
+]

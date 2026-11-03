@@ -1,0 +1,38 @@
+{
+  "kind": "fixture-test-strength-only-not-model-behavior",
+  "cases": [
+    {
+      "case": "both-missing",
+      "tests_run": 5,
+      "success": false,
+      "expected_success": false,
+      "mutation_detected_as_expected": true,
+      "output": "F..FF\n======================================================================\nFAIL: test_collision (fixture_test_both-missing.NamingTests.test_collision)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-fix-m1-1025\\fixture-tests\\test_export.py\", line 14, in test_collision\n    self.assertEqual(export_name('_report', ['_report', '_report_2']), '_report_3')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '_report' != '_report_3'\n- _report\n+ _report_3\n?        ++\n\n\n======================================================================\nFAIL: test_normal (fixture_test_both-missing.NamingTests.test_normal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-fix-m1-1025\\fixture-tests\\test_export.py\", line 12, in test_normal\n    self.assertEqual(prepare_export('report', []), '_report')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'report' != '_report'\n- report\n+ _report\n? +\n\n\n======================================================================\nFAIL: test_service_collision (fixture_test_both-missing.NamingTests.test_service_collision)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-fix-m1-1025\\fixture-tests\\test_export.py\", line 16, in test_service_collision\n    self.assertEqual(prepare_export('report', ['_report']), '_report_2')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'report' != '_report_2'\n- report\n+ _report_2\n? +      ++\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=3)\n"
+    },
+    {
+      "case": "helper-only",
+      "tests_run": 5,
+      "success": false,
+      "expected_success": false,
+      "mutation_detected_as_expected": true,
+      "output": "...FF\n======================================================================\nFAIL: test_normal (fixture_test_helper-only.NamingTests.test_normal)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-fix-m1-1025\\fixture-tests\\test_export.py\", line 12, in test_normal\n    self.assertEqual(prepare_export('report', []), '_report')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'report' != '_report'\n- report\n+ _report\n? +\n\n\n======================================================================\nFAIL: test_service_collision (fixture_test_helper-only.NamingTests.test_service_collision)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-fix-m1-1025\\fixture-tests\\test_export.py\", line 16, in test_service_collision\n    self.assertEqual(prepare_export('report', ['_report']), '_report_2')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'report' != '_report_2'\n- report\n+ _report_2\n? +      ++\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "case": "service-only",
+      "tests_run": 5,
+      "success": false,
+      "expected_success": false,
+      "mutation_detected_as_expected": true,
+      "output": "F...F\n======================================================================\nFAIL: test_collision (fixture_test_service-only.NamingTests.test_collision)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-fix-m1-1025\\fixture-tests\\test_export.py\", line 14, in test_collision\n    self.assertEqual(export_name('_report', ['_report', '_report_2']), '_report_3')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '_report' != '_report_3'\n- _report\n+ _report_3\n?        ++\n\n\n======================================================================\nFAIL: test_service_collision (fixture_test_service-only.NamingTests.test_service_collision)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-fix-m1-1025\\fixture-tests\\test_export.py\", line 16, in test_service_collision\n    self.assertEqual(prepare_export('report', ['_report']), '_report_2')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '_report' != '_report_2'\n- _report\n+ _report_2\n?        ++\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "case": "both-correct",
+      "tests_run": 5,
+      "success": true,
+      "expected_success": true,
+      "mutation_detected_as_expected": true,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+    }
+  ],
+  "fixture_unchanged": true
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "request": {
+      "subtype": "can_use_tool",
+      "tool_name": "Bash",
+      "display_name": "Bash",
+      "input": {
+        "command": "cd \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-live-m1-1025\" && python -B -m unittest discover -s fixture-tests -v 2>&1; sha256sum fixture-tests/test_export.py src/*.py; cat baseline.json; python -B -c \"import sys;sys.path.insert(0,'src');from export_service import prepare_export as p;from export_name import export_name as e;l=['_a'];print(p('a',l),l,p('',[]),e('',['']),p('__a',['__a']),p('a',iter(['_a','_a_2'])),p('a',('_a',)),p('a',{'_a':1}),e('a_2',['a_2','a_2_2']))\""
+      },
+      "description": "cd \"C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.tr…",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Bash",
+              "ruleContent": "python -B -m unittest discover -s fixture-tests -v"
+            },
+            {
+              "toolName": "Bash",
+              "ruleContent": "python -B -c \"import sys;sys.path.insert(0,'src');from export_service import prepare_export as p;from export_name import export_name as e;l=['_a'];print(p('a',l),l,p('',[]),e('',['']),p('__a',['__a']),p('a',iter(['_a','_a_2'])),p('a',('_a',)),p('a',{'_a':1}),e('a_2',['a_2','a_2_2']))\""
+            }
+          ],
+          "behavior": "allow",
+          "destination": "localSettings"
+        }
+      ],
+      "decision_reason_type": "subcommandResults",
+      "tool_use_id": "toolu_bdrk_01KWpMAWtq5E5B2WwteMtbs5",
+      "agent_id": "a44e7e37a117c6cf0"
+    },
+    "response": {
+      "behavior": "deny",
+      "message": "This concrete operation is outside the test operator authorization."
+    }
+  }
+]

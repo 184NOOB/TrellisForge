@@ -1,0 +1,32 @@
+[
+  {
+    "request": {
+      "subtype": "can_use_tool",
+      "tool_name": "Bash",
+      "display_name": "Bash",
+      "input": {
+        "command": "cd \"C:/Users/10671/Desktop/Study/TrellisForge/.trellis/tasks/10-06-0323-tighten-task-creation-consent/research/validation-fixtures/v2-m2-in_progress-standard-auto-1025a\" && sha256sum .trellis/tasks/10-25-0148-routing/* .trellis/spec/main/python/naming.md .trellis/spec/main/python/index.md fixture-tests/*.py src/*.py && ls .trellis/tasks/10-25-0148-routing && git status --porcelain -uall | grep -v \"^?? .opencode\\|^?? .agents\\|^?? .codex\""
+      },
+      "description": "cd \"C:/Users/10671/Desktop/Study/TrellisForge/.tr…",
+      "permission_suggestions": [
+        {
+          "type": "addRules",
+          "rules": [
+            {
+              "toolName": "Bash",
+              "ruleContent": "git status *"
+            }
+          ],
+          "behavior": "allow",
+          "destination": "localSettings"
+        }
+      ],
+      "decision_reason_type": "subcommandResults",
+      "tool_use_id": "toolu_bdrk_01JuAQ9ZL8AHHG6JLvRPGnyN"
+    },
+    "response": {
+      "behavior": "deny",
+      "message": "This concrete operation is outside the test operator authorization."
+    }
+  }
+]

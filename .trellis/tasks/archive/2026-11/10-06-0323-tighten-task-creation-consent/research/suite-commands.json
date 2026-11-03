@@ -1,0 +1,35 @@
+{
+  "template": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "templates/embedded-c-overlay/.trellis/scripts/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "root": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    ".trellis/scripts/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "installer": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+  ]
+}

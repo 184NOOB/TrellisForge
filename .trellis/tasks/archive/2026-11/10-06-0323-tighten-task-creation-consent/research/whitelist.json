@@ -1,0 +1,21 @@
+[
+  ".trellis/workflow.md",
+  ".claude/hooks/session-start.py",
+  ".codex/hooks/session-start.py",
+  ".opencode/lib/session-utils.js",
+  ".opencode/commands/trellis/start.md",
+  ".opencode/skills/trellis-brainstorm/SKILL.md",
+  "AGENTS.md.template",
+  ".agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+  ".opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+  ".agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+  ".opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+  ".agents/skills/trellis-finish-work/SKILL.md",
+  ".opencode/skills/trellis-finish-work/SKILL.md",
+  ".opencode/skills/trellis-check/SKILL.md",
+  ".codex/hooks/inject-workflow-state.py",
+  ".claude/hooks/inject-workflow-state.py",
+  ".opencode/skills/trellis-before-dev/SKILL.md",
+  ".opencode/commands/trellis/continue.md",
+  ".opencode/commands/trellis/finish-work.md"
+]

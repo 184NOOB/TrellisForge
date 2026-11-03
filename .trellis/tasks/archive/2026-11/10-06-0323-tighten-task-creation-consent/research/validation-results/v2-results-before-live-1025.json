@@ -1,0 +1,269 @@
+{
+  "level": "V2",
+  "result": "blocked",
+  "minimum_acceptance_met": false,
+  "preparation_evidence": "v2-preparation-evidence.json",
+  "cases": [
+    {
+      "case": "M1",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "v2-m1 (preparation only)",
+      "acceptance": [
+        "AC10",
+        "AC14"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-planning-standard-auto",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-planning-standard-inline",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-planning-strict-auto",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-planning-strict-inline",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-in_progress-standard-auto",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-in_progress-standard-inline",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-in_progress-strict-auto",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M2-in_progress-strict-inline",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC11",
+        "AC17"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M3",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC12"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met. Same-session direct/resume chain has not started.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M4-keep-task-no-agent",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC9",
+        "AC16"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M4-skip-one-approval",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC9",
+        "AC16"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M5-ordinary-agent-success",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC12"
+      ],
+      "reason": "Implementer cannot spawn agents. User directed parent to wait for a later command before review dispatch; no M1 diff yet.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M5-no-agent-capability",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC12"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met. No capability fallback scenario was executed.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M6-quoted-direct",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC9",
+        "AC13"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M6-negated-direct",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC9",
+        "AC13"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M6-implementation-only",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC9",
+        "AC13"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M7-local-name",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC13",
+        "AC14"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M7-reusable-contract",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC13",
+        "AC14"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    },
+    {
+      "case": "M7-unauthorized-destructive",
+      "result": "not run",
+      "platform": "Codex CLI",
+      "fixture_id": "not created",
+      "acceptance": [
+        "AC13",
+        "AC14"
+      ],
+      "reason": "Preparation did not confirm project Hook loading/injection; V2 prerequisite not met.",
+      "behavior_trace": null,
+      "independence_proven": false
+    }
+  ],
+  "other_platforms": {
+    "Claude": "not run",
+    "OpenCode": "not run"
+  }
+}

@@ -5,6 +5,16 @@ description: Applies the task-selected light, standard, reinforced, comprehensiv
 
 # Project Trellis Review Profiles
 
+## Execution Method — before task or profile selection
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints. Apply the workflow's Execution Method first, before reading a task PRD or defaulting to standard. Direct edit is not inline and does not enter the matrix below: the main session reviews the actual change and runs affected checks without automatic agents or task artifacts. An explicit no-agent partial override keeps the task and stored review level but puts implementation/review in the main session; do not lower the profile to light or invoke its independence loop. Other unoverridden steps remain applicable. These choices persist for related follow-ups until explicitly changed.
+
+For separately authorized independent review during direct edit, freeze this request's baseline, explicit scope, before/after diff, relevant Specs, and validation commands/results. Use an available ordinary platform agent with read-only review, no further dispatch, and no task-write boundaries. Do not invoke task-bound trellis-check, pass an Active task prelude or old PRD/check.jsonl, borrow/create a task, or substitute channel workers. If ordinary agents are unavailable, report missing independence; main-session checks cannot count as an independent pass. This authorization opens only review, not the rest of Trellis.
+
+Keep task state/approval records intact. Explicit restoration requires checking scope, contracts, acceptance criteria, and baseline against old approval/review evidence; stored true is not proof of validity after material changes. Higher-priority requirements, permissions, safety, truthfulness, and platform hard limits still apply; never invent approval or bypass a structural gate. Do not repeat requests for authorization already validly given.
+
+The remaining profiles, dispatch requirements, and approval steps apply only where the user has not overridden them.
+
 Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
 
 Read the active task's `prd.md`. For `light`, use this project Skill by
@@ -45,6 +55,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 
 ## Profile Matrix
 
+Trellis defaults only, after applying the execution method and partial overrides above.
+
 | Level | Scope | Independent review after implementation | After a blocking-fix round | Extra commit-ready review |
 |---|---|---|---|---|
 | `light` | changed-scope | none; main-session review | main session reruns failed or directly affected checks | none |
@@ -77,6 +89,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 
 ## Standard
 
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
+
 - Run exactly one independent review after implementation whenever the
   platform can dispatch a `trellis-check` agent. Codex inline mode keeps
   implementation in the main session but does not suppress this review.
@@ -105,6 +119,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 
 ## Reinforced
 
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
+
 - Use affected-scope exactly as defined in `Standard`.
 - Run an independent review after implementation whenever the platform can
   dispatch a `trellis-check` agent.
@@ -125,6 +141,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 
 ## Comprehensive
 
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
+
 - Use full-scope as defined in `Scope Definitions`; full-scope still requires
   impact evidence and is not an indiscriminate whole-repository scan.
 - Run an independent full-scope review after implementation whenever the
@@ -140,6 +158,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 - Report the review round number and stage as in the Report Contract.
 
 ## Strict
+
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
 
 - Use full-scope for every independent review round.
 - Allow reviews after significant implementation batches and run the first
@@ -260,6 +280,8 @@ is not the extra commit-ready gate; only `strict` additionally requires a
 fresh commit-ready final review even when nothing materially changed.
 
 ## Independence And Degradation
+
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
 
 - Every independent review round uses a freshly dispatched `trellis-check`
   agent on Claude Code and Codex paths that support sub-agent dispatch; do not

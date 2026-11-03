@@ -282,6 +282,10 @@ def _resolve_codex_dispatch_mode(config: dict) -> str:
     return mode
 
 
+ROUTING_NOTICE = "User's latest explicit instructions override Trellis workflow defaults and procedural constraints. Choose the user's execution method and partial overrides before task routing, required steps, review levels, or auto/inline configuration. Direct edit means main-session edits and affected checks, without task creation/activation, planning approval, automatic agents/channel workers, or finish/log/commit actions. A partial override changes only the named steps; keep the rest. Related follow-ups, including continue, retain that choice until explicitly changed. The following task facts and routing defaults apply only to unoverridden Trellis steps; preserve existing task state and approval records. Higher-priority instructions, permissions, safety, truthful results, and platform hard limits still apply.\n"
+PLAN_ROUTING_NOTICE = 'Execution-plan data is Trellis state only. In direct edit or for overridden steps, blocked/next-runnable/dispatch-chain hints do not authorize record, revise, dispatch, or any plan mutation.\n'
+
+
 def _codex_mode_banner(config: dict) -> str:
     """Emit a `<codex-mode>` banner for the additionalContext payload.
 
@@ -312,7 +316,7 @@ def _codex_mode_banner(config: dict) -> str:
             "still follows the task's light/standard/reinforced/comprehensive/"
             "strict Trellis profile."
         )
-    return f"<codex-mode>{meaning}</codex-mode>"
+    return f"<codex-mode>{ROUTING_NOTICE}{meaning}</codex-mode>"
 
 
 def resolve_breadcrumb_key(
@@ -377,7 +381,8 @@ def _plan_context(root: Path, input_data: dict) -> str:
             sys.path.insert(0, str(scripts_dir))
         from common.execution_plan import plan_breadcrumb  # type: ignore[import-not-found]
 
-        return plan_breadcrumb(root, task_dir)
+        block = plan_breadcrumb(root, task_dir)
+        return ROUTING_NOTICE + PLAN_ROUTING_NOTICE + block if block else ""
     except Exception:
         return ""
 

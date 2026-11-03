@@ -5,6 +5,12 @@ description: "Wrap up the current session: verify quality gate passed, remind us
 
 # Finish Work
 
+## Execution Method — before wrap-up
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints. Direct edit ends with main-session affected checks and an accurate result report; do not automatically archive, write a journal, commit, dispatch a reviewer, or restore Trellis because this Skill was loaded. Update a relevant Spec only for a new reusable convention, changed contract, or prevention rule. Existing task state and approval records stay intact.
+
+Execute only wrap-up actions the user actually authorized. A standalone request for a report, Spec update, or journal opens that part only; continue does not reset the conversation's execution method or partial overrides. The steps below apply only to unoverridden Trellis wrap-up. Never archive an incomplete task or treat this command as commit authorization; preserve higher-priority requirements, permissions, safety, truthful checks, and platform limits. Do not repeat permission questions already answered.
+
 Wrap up the current session: archive the active task (and any other completed-but-unarchived tasks the user wants to clean up) and record the session journal. Code commits are NOT done here — those happen in workflow Phase 3.4 before you invoke this command.
 
 ## Step 1: Survey current state
@@ -19,7 +25,7 @@ This prints:
 - **Git status** — quick visual on what's dirty.
 - **Recent commits** — you'll need their hashes in Step 4 for `--commit`.
 
-If `--mode record` surfaces other completed tasks not tied to the current session, surface them to the user with a one-shot confirmation: "These N tasks look done — archive them too in this round? [y/N]". Default is no; the current active task is always archived in Step 3 regardless.
+If `--mode record` surfaces other completed tasks not tied to the current session, surface them to the user with a one-shot confirmation: "These N tasks look done — archive them too in this round? [y/N]". Default is no; only a completed current task within the authorized Trellis wrap-up is archived in Step 3.
 
 ## Step 2: Sanity check — classify dirty paths
 
@@ -53,7 +59,7 @@ Then route:
 python ./.trellis/scripts/task.py archive <task-name>
 ```
 
-At minimum: the current active task (if any). Plus any extra tasks the user confirmed in Step 1. Archiving moves task files and updates task metadata; with `session_auto_commit: false`, it does not stage or commit them.
+Archive the current active task only if complete and covered by the authorized Trellis wrap-up. Plus any extra tasks the user confirmed in Step 1. Archiving moves task files and updates task metadata; with `session_auto_commit: false`, it does not stage or commit them.
 
 If there is no active task and the user did not confirm any cleanup archives, skip this step.
 

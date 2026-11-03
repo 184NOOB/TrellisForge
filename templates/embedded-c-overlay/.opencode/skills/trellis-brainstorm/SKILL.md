@@ -5,7 +5,15 @@ description: "Guides collaborative requirements discovery before implementation.
 
 # Trellis Brainstorm
 
+## Execution Method — before planning
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints. Apply Execution Method in workflow.md before resolving a task or invoking this adapter. Direct edit returns to main-session work with relevant conventions and affected checks; no task artifacts, brainstorm/Grill, approval, or agents are required. An old planning pointer does not activate this protocol. A partial override (including skipping a confirmation or agents while retaining a task) changes only that step; the remaining rules below are Trellis defaults. Retain the choice for related continue requests until explicitly changed.
+
+Preserve task state and approval records. A skipped approval does not authorize fabricating plan_approved or running task.py start through an unmet structural gate; do authorized direct work instead. Higher-priority requirements, permissions, safety, truthfulness, and platform limits still apply. Ask only for authorization that is actually missing; restoration requires checking scope/contracts/acceptance/baseline and invalidating stale approval or review evidence.
+
 ## Non-Negotiable Planning Contract
+
+For unoverridden Trellis planning only: An implementation request or plan approval is not task-creation consent; ask, and create the task only after an explicit yes. Direct edit skips this contract; explicit partial overrides change only the specified steps.
 
 A request to build, implement, fix, refactor, or "go ahead" is not approval to leave planning. Task-creation consent is also not implementation approval.
 
@@ -30,6 +38,8 @@ Repository evidence establishes current behavior and technical constraints. The 
 Use this skill during Phase 1 planning to turn the user's request into clear requirements and planning artifacts.
 
 ## Preconditions
+
+First check the execution method; direct edit never creates a task or enters this planning flow, regardless of an existing planning pointer.
 
 Use this skill only after task-creation consent has been given and the user is ready to enter Trellis planning.
 

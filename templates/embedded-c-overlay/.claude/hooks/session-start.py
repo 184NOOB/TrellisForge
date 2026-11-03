@@ -336,7 +336,14 @@ def _resolve_task_dir(trellis_dir: Path, task_ref: str) -> Path:
     return trellis_dir / "tasks" / path_obj
 
 
+ROUTING_NOTICE = "User's latest explicit instructions override Trellis workflow defaults and procedural constraints. Choose the user's execution method and partial overrides before task routing, required steps, review levels, or auto/inline configuration. Direct edit means main-session edits and affected checks, without task creation/activation, planning approval, automatic agents/channel workers, or finish/log/commit actions. A partial override changes only the named steps; keep the rest. Skipping planning confirmation alone retains task artifacts, agent dispatch and review; verify the Hook-provided task path before claiming no task exists. A structural start gate must not be bypassed, but does not cancel other authorized steps. Related follow-ups, including continue, retain that choice until explicitly changed. The following task facts and routing defaults apply only to unoverridden Trellis steps; preserve existing task state and approval records. Higher-priority instructions, permissions, safety, truthful results, and platform hard limits still apply.\n"
+
+
 def _get_task_status(trellis_dir: Path, input_data: dict) -> str:
+    return ROUTING_NOTICE + _task_status_data(trellis_dir, input_data)
+
+
+def _task_status_data(trellis_dir: Path, input_data: dict) -> str:
     """Return compact active-task status, artifact presence, and next action."""
     active = _resolve_active_task(trellis_dir, input_data)
 
@@ -344,6 +351,8 @@ def _get_task_status(trellis_dir: Path, input_data: dict) -> str:
         return (
             "Status: NO ACTIVE TASK\n"
             "Next-Action: Default: do the work. Code analysis, Q&A, and single-file local edits proceed directly with no Trellis prompt. "
+            "In the unoverridden Trellis workflow: An implementation request or plan approval is not task-creation consent; ask, and create the task only after an explicit yes. "
+            "Before the first complex source edit, ask and wait for task-creation consent unless the user explicitly chose direct edit or overrode task creation. An ordinary '开始实施' does neither; read-only inspection can continue. "
             "Ask about creating a Trellis task only when the user explicitly wants code written AND it is complex (multi-file, workflow/Hook/contract mechanism, design tradeoffs or multi-step, or template-affecting)."
         )
 

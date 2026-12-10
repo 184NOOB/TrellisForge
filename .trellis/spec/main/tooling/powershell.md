@@ -4,14 +4,15 @@
 
 发布工具为 `tools/install-embedded-c-overlay.ps1`（首次安装）与
 `tools/update-embedded-c-overlay.ps1`（升级），共享 `tools/lib/TrellisForgeOverlay.psm1`。
-安装器把 `templates/embedded-c-overlay/` 的清单文件安装到已运行 `trellis init`
-的下游 Git 仓库；升级器见 [覆盖层升级架构](overlay-upgrade.md)。
+完整发布包可直接安装到下游 Git 根目录。清单中的 `trellis_version` 指定上游基线，
+`bootstrap_files` 登记首次初始化路径。旧覆盖层发布包要求目标已初始化 Trellis。
+升级器见 [覆盖层升级架构](overlay-upgrade.md)。
 
 ## 安全契约
 
-- 先解析模板根和目标 Git 工作树根，拒绝不存在、非 Git 根目录或未执行 `trellis init` 的目标。
+- 先解析模板根和目标 Git 工作树根。完整发布包从本地清单、对象及配套运行时完成安装。
 - 默认只预览冲突并拒绝覆盖；`-Force` 前将实际覆盖的文件复制到 `.git/trellisforge-backup/<时间戳>-<GUID>/`，同时写入带 SHA-256 的 `backup-manifest.json`。
-- 只覆盖模板清单中的文件，不删除目标仓库其他文件；根 `AGENTS.md` 通过 `AGENTS.md.trellisforge-template` 供人工合并。
+- 完整包在根规则缺失时生成 `AGENTS.md`，已有规则通过 `AGENTS.md.trellisforge-template` 人工合并。缺失的基线版本和新开发者的身份、初始日志、索引由安装事务生成。初始化路径仅在缺失时写入，归目标工程所有，排除在升级收据之外。
 - 写入失败时恢复本次已覆盖文件，并清理本次新写入且未备份的文件。
 - 拒绝模板中的 Python 缓存文件，避免把运行时产物发布到下游。
 - 安装前验证 live 模板与目标 manifest 一致；成功后事务内写 `.trellis/trellisforge.json`（schema 1）收据，每个受管文件记录 `canonical_sha256`/`baseline_sha256`/`installed_sha256` 三类哈希。

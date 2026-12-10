@@ -15,7 +15,7 @@ The user is asking "how did we (or I) solve this before". Past dialogue holds th
 - "之前是怎么搞定 X 的?"
 - "我记得以前修过类似的"
 
-Reach: `trellis mem search "<symptom keyword>" --global --limit 10`, then `context` into the hit that looks closest.
+Reach: `python .trellis/bin/trellis mem search "<symptom keyword>" --global --limit 10`, then `context` into the hit that looks closest.
 
 ## Decision retrieval
 
@@ -28,7 +28,7 @@ The user is referencing a decision that lives in old dialogue, not in any commit
 - "关于 X 我们之前是怎么定的?"
 - "之前讨论过 X 的方案吗?"
 
-Reach: `trellis mem search "<decision keyword>"` to find the session, then `extract <id> --phase brainstorm` to recover the discussion.
+Reach: `python .trellis/bin/trellis mem search "<decision keyword>"` to find the session, then `extract <id> --phase brainstorm` to recover the discussion.
 
 ## Cross-session continuation
 
@@ -41,7 +41,7 @@ The user resumed work after a gap and the context is implicit.
 - "我们上次做到哪了"
 - "接着昨天那个任务"
 
-Reach: `trellis mem list --task <current-task-dir>` to find the most recent sessions tied to the active task, then `extract` the last one.
+Reach: `python .trellis/bin/trellis mem list --task <current-task-dir>` to find the most recent sessions tied to the active task, then `extract` the last one.
 
 ## Familiar-bug debugging
 
@@ -54,7 +54,7 @@ The current bug feels like one already seen. Past sessions probably hold the res
 - "这个 bug 是不是上次那个?"
 - "怎么又是这个 error?"
 
-Reach: `trellis mem search "<error message fragment>" --global`. Anchor on a short, distinctive token from the actual error string.
+Reach: `python .trellis/bin/trellis mem search "<error message fragment>" --global`. Anchor on a short, distinctive token from the actual error string.
 
 ## Self-pattern spotting
 
@@ -67,7 +67,7 @@ The user is asking whether they keep repeating the same kind of mistake or decis
 - "我老犯这个错?"
 - "这类问题之前出现过几次?"
 
-Reach: `trellis mem search "<topic>" --global --limit 50` and scan the dates / projects in the listing. Optionally `extract` two or three for comparison.
+Reach: `python .trellis/bin/trellis mem search "<topic>" --global --limit 50` and scan the dates / projects in the listing. Optionally `extract` two or three for comparison.
 
 ## Finish-work retrospective (on demand)
 

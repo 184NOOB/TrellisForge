@@ -87,6 +87,7 @@ function Assert-OverlaySafeRelative {
         throw "路径逃逸目标仓库根目录: $Relative"
     }
     $segments = $Relative.Split(@('/', '\'), [System.StringSplitOptions]::RemoveEmptyEntries)
+    $ancestor = $rootFull
     foreach ($segment in $segments) {
         if ($segment -eq '..') {
             throw "路径包含上级目录引用: $Relative"
@@ -96,6 +97,11 @@ function Assert-OverlaySafeRelative {
         }
         if ($segment.IndexOfAny([char[]]@('*', '?', '[')) -ge 0) {
             throw "路径包含目录/文件名通配符: $Relative"
+        }
+        $ancestor = [System.IO.Path]::Combine($ancestor, $segment)
+        $attributes = ([System.IO.FileInfo]::new($ancestor)).Attributes
+        if ([int]$attributes -ne -1 -and ($attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+            throw "目标路径经过文件系统链接: $ancestor"
         }
     }
     return $full
@@ -192,15 +198,16 @@ function Get-OverlayStructuralDir {
 
 function Assert-OverlayTargetRoot {
     # Requires TargetRoot to be an existing container, a Git work-tree root,
-    # and to have run `trellis init` (a .trellis directory exists).
+    # Upgrade callers also require existing project state.
     param(
-        [Parameter(Mandatory = $true)][string]$TargetRoot
+        [Parameter(Mandatory = $true)][string]$TargetRoot,
+        [switch]$AllowNewProject
     )
     $targetFull = [System.IO.Path]::GetFullPath($TargetRoot)
     if (-not (Test-Path -LiteralPath $targetFull -PathType Container)) {
         throw "目标目录不存在: $targetFull"
     }
-    if (-not (Test-Path -LiteralPath (Join-Path $targetFull '.trellis') -PathType Container)) {
+    if (-not $AllowNewProject -and -not (Test-Path -LiteralPath (Join-Path $targetFull '.trellis') -PathType Container)) {
         throw "请先在目标仓库运行 trellis init: $targetFull"
     }
     & git -C $targetFull rev-parse --show-toplevel 2>$null | Out-Null
@@ -970,6 +977,7 @@ function Invoke-OverlayApply {
         if ((Test-OverlayHasProperty -Object $item -Name 'Action') -and -not [string]::IsNullOrWhiteSpace([string]$item.Action)) {
             $action = [string]$item.Action
         }
+        if ($action -eq 'create' -and $existed) { throw "初始化文件已存在: $target" }
         $plan += [pscustomobject]@{
             Relative = $relative
             Target   = $target
@@ -977,6 +985,7 @@ function Invoke-OverlayApply {
             Bytes    = $(if (Test-OverlayHasProperty -Object $item -Name 'Bytes') { $item.Bytes } else { $null })
             Action   = $action
             Existed  = $existed
+            Created  = $false
         }
     }
 
@@ -1035,7 +1044,15 @@ function Invoke-OverlayApply {
         foreach ($item in $plan) {
             $parent = Split-Path -Parent $item.Target
             New-Item -ItemType Directory -Path $parent -Force -ErrorAction Stop | Out-Null
-            if ($null -ne $item.Bytes) {
+            if ($item.Action -eq 'create') {
+                $stream = [System.IO.File]::Open($item.Target, [System.IO.FileMode]::CreateNew)
+                try {
+                    $item.Created = $true
+                    $buffer = (Get-OverlayUtf8NoBom).GetBytes($item.Content)
+                    $stream.Write($buffer, 0, $buffer.Length)
+                } finally { $stream.Dispose() }
+            }
+            elseif ($null -ne $item.Bytes) {
                 [System.IO.File]::WriteAllBytes($item.Target, [byte[]]$item.Bytes)
             }
             else {
@@ -1059,7 +1076,7 @@ function Invoke-OverlayApply {
                         Copy-Item -LiteralPath $backupFile -Destination $item.Target -Force -ErrorAction Stop
                     }
                 }
-                elseif (-not $item.Existed) {
+                elseif (-not $item.Existed -and ($item.Action -ne 'create' -or $item.Created)) {
                     if (Test-Path -LiteralPath $item.Target -PathType Leaf) {
                         Remove-Item -LiteralPath $item.Target -Force -ErrorAction SilentlyContinue
                     }

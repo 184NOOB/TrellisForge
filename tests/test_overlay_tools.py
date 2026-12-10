@@ -306,6 +306,161 @@ class OverlayTestCase(unittest.TestCase):
         return r, r.stdout + r.stderr
 
 
+class StandaloneInstallTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix="tf-test-")
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.release = Path(cls.temp.name) / "release"
+        subprocess.run([sys.executable, "-B", str(TOOLS / "standalone-runtime/assemble.py"),
+                        str(cls.release)], check=True)
+
+    def setUp(self):
+        case = tempfile.TemporaryDirectory(dir=self.temp.name)
+        self.addCleanup(case.cleanup)
+        self.root = Path(case.name) / "project"
+        if os.name == "nt":
+            # Cache members may exceed MAX_PATH even though the project root does not.
+            cache = self.root / ".trellis" / ".runtime" / "cli"
+            long_cache = Path('\\\\?\\' + str(cache.resolve()))
+            self.addCleanup(lambda: shutil.rmtree(long_cache) if long_cache.exists() else None)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        profile = Path(case.name) / "profile"
+        profile.mkdir()
+        path = os.pathsep.join(p for p in os.get_exec_path() if p and not shutil.which("trellis", path=p))
+        self.env = dict(os.environ, PATH=path, HOME=str(profile), USERPROFILE=str(profile),
+                        npm_config_offline="true", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+        self.assertIsNone(shutil.which("trellis", path=path))
+
+    def command(self, args, *, stdin=None, success=True):
+        result = subprocess.run(args, cwd=self.root, env=self.env, text=True, input=stdin,
+                                capture_output=True, encoding="utf-8", errors="replace", timeout=120)
+        output = result.stdout + result.stderr
+        if success:
+            self.assertEqual(result.returncode, 0, output)
+        else:
+            self.assertNotEqual(result.returncode, 0, output)
+        return result.stdout if success else output
+
+    def tool(self, script, *args, success=True):
+        return self.command([ps_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                             str(self.release / "tools" / script), "-TargetRoot", str(self.root),
+                             *args], success=success)
+
+    def install(self, *args, success=True):
+        return self.tool(INSTALLER.name, "-ProjectPrefix", PREFIX, "-ProjectName", PROJECT_NAME,
+                         *args, success=success)
+
+    def test_fresh_install_runs_local_cli_tasks_and_platform_hooks(self):
+        self.assertFalse((self.root / ".trellis").exists())
+        guard = self.root.parent / "guard"
+        guard.mkdir()
+        marker = guard / "invoked"
+        for program in ("npm", "npx", "node"):
+            script = guard / (program + ".cmd" if os.name == "nt" else program)
+            script.write_text('@echo off\necho called>"%~dp0invoked"\nexit /b 93\n'
+                              if os.name == "nt" else '#!/bin/sh\ntouch "$(dirname "$0")/invoked"\nexit 93\n')
+            script.chmod(0o755)
+        original_path = self.env["PATH"]
+        self.env["PATH"] = str(guard) + os.pathsep + original_path
+        self.install()
+        self.assertFalse(marker.exists(), "installer invoked Node.js or a package manager")
+        self.env["PATH"] = original_path
+        cli = [sys.executable, "-B", ".trellis/bin/trellis"]
+        self.assertEqual(self.command(cli + ["--version"]).strip(), "0.6.10")
+        self.command(cli + ["channel", "list"])
+        self.command(cli + ["mem", "projects"])
+        self.assertIn(PROJECT_NAME, (self.root / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertFalse((self.root / ".trellis/tasks").exists())
+        task = [sys.executable, "-B", ".trellis/scripts/task.py"]
+        self.command(task + ["create", "Local smoke", "--no-start"])
+        self.assertIn("local-smoke", self.command(task + ["list"]))
+        self.assertIn("SESSION CONTEXT", self.command([sys.executable, "-B", ".trellis/scripts/get_context.py"]))
+        self.command([sys.executable, "-B", ".trellis/scripts/add_session.py",
+                      "--title", "First local session", "--no-commit"])
+        workspace = self.root / ".trellis/workspace"
+        index, = workspace.glob("*/index.md")
+        self.assertIn("**Total Sessions**: 1", index.read_text(encoding="utf-8"))
+        self.assertIn("First local session", index.with_name("journal-1.md").read_text(encoding="utf-8"))
+        for config, event in ((".claude/settings.json", "SessionStart"),
+                              (".codex/hooks.json", "UserPromptSubmit")):
+            hooks = json.loads((self.root / config).read_bytes())["hooks"]
+            command = hooks[event][0]["hooks"][0]["command"].split()
+            command[0] = sys.executable
+            reply = self.command(command, stdin=json.dumps({"cwd": str(self.root), "session_id": "smoke"}))
+            self.assertIn("hookSpecificOutput", json.loads(reply))
+        js = """for (const name of ['session-start','inject-workflow-state','inject-subagent-context']) {
+          const {default: plugin} = await import('./.opencode/plugins/' + name + '.js');
+          const hooks = await plugin({directory: process.cwd(), client: {}});
+          if (!Object.values(hooks).some(h => typeof h === 'function')) process.exit(1);
+        }"""
+        self.command(["node", "--input-type=module", "-e", js])
+
+    def test_existing_project_conflict_backup_rollback_and_retry(self):
+        originals = {"AGENTS.md": b"user rules\n", ".trellis/.version": b"prior-version\n",
+                     ".trellis/.developer": b"name=previous\n", ".codex/config.toml": b"# user config\n",
+                      ".trellis/tasks/keep/note.md": b"history\n",
+                      ".trellis/workspace/previous/index.md": b"existing index\n",
+                      ".trellis/workspace/previous/journal-1.md": b"existing journal\n"}
+        for name, data in originals.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        self.install(success=False)
+        self.assertEqual((self.root / ".codex/config.toml").read_bytes(), originals[".codex/config.toml"])
+        # A directory at the receipt path forces the final write to fail.
+        receipt = self.root / ".trellis/trellisforge.json"
+        receipt.mkdir()
+        output = self.install("-Force", success=False)
+        self.assertIn("回滚", output)
+        for name, data in originals.items():
+            self.assertEqual((self.root / name).read_bytes(), data)
+        self.assertFalse((self.root / ".trellis/bin/trellis").exists())
+        receipt.rmdir()
+        self.install("-Force")
+        for name in originals.keys() - {".codex/config.toml"}:
+            self.assertEqual((self.root / name).read_bytes(), originals[name])
+        backups = (self.root / ".git/trellisforge-backup").glob("*/.codex/config.toml")
+        self.assertTrue(any(p.read_bytes() == originals[".codex/config.toml"] for p in backups))
+        self.install(success=False)
+
+    def test_existing_forge_uses_upgrade_path(self):
+        build_rendered_target(self.root, "1.3", with_receipt=True)
+        receipt = self.root / ".trellis/trellisforge.json"
+        before = receipt.read_bytes()
+        self.install("-Force", success=False)
+        self.assertEqual(receipt.read_bytes(), before)
+        self.tool(UPDATER.name)
+        self.assertEqual(receipt.read_bytes(), before)
+        self.tool(UPDATER.name, "-Apply")
+        self.assertEqual(json.loads(receipt.read_bytes())["trellisforge_version"], "1.4")
+        self.assertEqual(self.command([sys.executable, "-B", ".trellis/bin/trellis", "--version"]).strip(), "0.6.10")
+
+    def test_fresh_install_rejects_link_and_rolls_back_initial_workspace(self):
+        target = self.root / ".trellis"
+        outside = self.root.parent / "outside"
+        outside.mkdir()
+        if os.name == "nt":
+            self.command(["cmd", "/d", "/c", "mklink", "/J", str(target), str(outside)])
+        else:
+            target.symlink_to(outside, target_is_directory=True)
+        self.install("-Force", success=False)
+        self.assertEqual(list(outside.iterdir()), [])
+        if os.name == "nt":
+            target.rmdir()
+        else:
+            target.unlink()
+        receipt = target / "trellisforge.json"
+        receipt.mkdir(parents=True)
+        self.assertIn("回滚", self.install(success=False))
+        self.assertFalse((self.root / "AGENTS.md").exists())
+        self.assertFalse((target / ".developer").exists())
+        self.assertFalse(any((target / "workspace").rglob("*.md")))
+        receipt.rmdir()
+        self.install()
+        self.assertTrue(receipt.is_file())
+
+
 class InstallTests(OverlayTestCase):
     def test_fresh_install_full_13_writes_receipt(self):
         self.make_10_project()

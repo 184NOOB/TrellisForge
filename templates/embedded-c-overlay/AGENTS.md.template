@@ -31,6 +31,7 @@
 - `.trellis/config.yaml` 保持 `session_auto_commit: false`。
 
 <!-- TRELLIS:START -->
+本工程随 Forge 交付项目内 Trellis CLI。在项目根通过 `python .trellis/bin/trellis` 执行工作流命令，例如 `python .trellis/bin/trellis channel list` 和 `python .trellis/bin/trellis mem projects`。Skill 中的 `trellis` 命令均使用此入口。
 # Trellis Instructions
 
 本项目使用 Trellis。工作流、Spec、任务和会话记录位于 `.trellis/`；项目级

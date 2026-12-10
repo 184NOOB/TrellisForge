@@ -5,6 +5,8 @@ description: "Reach into past AI conversation history through the `trellis mem` 
 
 # Trellis Session Insight
 
+Run CLI examples from the project root using `python .trellis/bin/trellis` in place of the bare `trellis` command.
+
 This skill teaches an AI **how to call `trellis mem`** — the project's cross-session memory feedstock — and **when reaching for it is the right move**.
 
 It is intentionally a **capability skill, not a workflow**. There is no fixed output file, no required write-back step, no "always run after finish-work" rule. What to do with what `mem` returns is a judgement call made in the moment of the conversation. The skill exists so the AI knows the capability is there and can decide.
@@ -54,18 +56,18 @@ Full CLI reference is in `references/cli-quick-reference.md`. The 80% case is on
 ```bash
 # Find sessions whose contents mention a keyword (project-scope is default;
 # add --global to search every project on this machine).
-trellis mem search "<keyword>"
+python .trellis/bin/trellis mem search "<keyword>"
 
 # Dump dialogue from one session, optionally filtered by phase or keyword.
-trellis mem extract <session-id> --phase brainstorm
-trellis mem extract <session-id> --grep "<keyword>"
+python .trellis/bin/trellis mem extract <session-id> --phase brainstorm
+python .trellis/bin/trellis mem extract <session-id> --grep "<keyword>"
 
 # Drill into a session: top-N hit turns + surrounding context.
-trellis mem context <session-id> --turns 3 --around 2
+python .trellis/bin/trellis mem context <session-id> --turns 3 --around 2
 
 # When you do not know the session id yet, start with list + filter.
-trellis mem list --cwd <project-path>
-trellis mem projects   # → list active project cwds, then narrow
+python .trellis/bin/trellis mem list --cwd <project-path>
+python .trellis/bin/trellis mem projects   # → list active project cwds, then narrow
 ```
 
 Phase slicing (`--phase brainstorm|implement|all`) cuts the session at `task.py create` and `task.py start` boundaries. For a finish-work review of the current task, `--phase brainstorm` recovers the planning discussion and `--phase implement` recovers the execution loop. Default is `all`.

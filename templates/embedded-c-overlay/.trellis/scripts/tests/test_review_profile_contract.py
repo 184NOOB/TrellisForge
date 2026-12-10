@@ -354,8 +354,10 @@ class GenericAgentAndSlotContractTests(unittest.TestCase):
             with self.subTest(path=path):
                 source = _read(path)
                 prompt = tomllib.loads(source)['developer_instructions'] if path.suffix == '.toml' else source
-                self.assertEqual(prompt.count('<!-- tf:slot project-rules START -->'), 1)
-                self.assertEqual(prompt.count('<!-- tf:slot project-rules END -->'), 1)
+                # Keep fixture literals distinct from live, line-oriented slot markers.
+                slot = 'tf:' + 'slot project-rules'
+                self.assertEqual(prompt.count('<!-- ' + slot + ' START -->'), 1)
+                self.assertEqual(prompt.count('<!-- ' + slot + ' END -->'), 1)
                 self.assertIn('AGENTS.md repository facts', prompt)
                 self.assertIn('.trellis/spec/shared/validation.md', prompt)
                 self.assertIn('Never invent commands this project has not defined', prompt)

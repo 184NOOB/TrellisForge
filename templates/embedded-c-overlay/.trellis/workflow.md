@@ -152,6 +152,8 @@ Phase 2: Execute → implement only after task status is in_progress
 Phase 3: Finish  → verify, update spec, commit, and wrap up
 ```
 
+Run Trellis CLI examples from the project root with `python .trellis/bin/trellis`. The launcher uses this project's bundled runtime and passes the local command path to workers.
+
 ### Execution Method — before workflow routing
 
 The user's latest explicit instructions override Trellis workflow defaults and procedural constraints, including required steps, planning confirmations, task routing, agent dispatch, review levels, execution plans, logs, and wrap-up. First determine the execution method and any partial overrides, then apply only the remaining workflow. A partial override such as “保留任务，但不要派子代理，由主会话实施和审查” changes dispatch only; “跳过这次规划确认” changes only that confirmation. Do not force a full exit, lower the profile to light, or use an unmodified step to veto the override. Explain a real tradeoff once only if needed; do not seek permission already granted.
@@ -731,13 +733,13 @@ wait 终端 session，整段等待期间只处理这一个进程：
 - 每个 worker 工作单元创建一个用途明确的 channel，只执行一次 `spawn`
   （明确的 `--agent implement|check`、`--provider`、`--as` 和按预计耗时设置的
   `--timeout`；示例中的 30 分钟只是可调整值），随后只启动一个
-  `trellis channel wait`（`--as main`、`--from <worker>`、`--kind done,error`）。
+  `python .trellis/bin/trellis channel wait`（`--as main`、`--from <worker>`、`--kind done,error`）。
 - Channel CLI `--timeout` 是 wait 进程自身的总等待上限（超时退出码 124）；
   Codex 工具调用中的 `yield_time_ms` 只约束单次读取窗口，两者不是同一上限。
 
 终端 session 编排（Codex 主会话专属，不是 Claude Code 的必需流程）：
 
-1. 用 `exec_command` 在 PowerShell 启动唯一的 `trellis channel wait`，首次只用
+1. 用 `exec_command` 在 PowerShell 启动唯一的 `python .trellis/bin/trellis channel wait`，首次只用
    短 `yield_time_ms` 取得即时终态或仍在运行的 `session_id`。
 2. 若返回 `session_id`，正常等待路径的后续每次工具动作只对该 ID 调用 `write_stdin`
    （不发送输入字符），并固定 `yield_time_ms=300000`、复用同一 ID；wait 进程
@@ -750,7 +752,7 @@ wait 终端 session，整段等待期间只处理这一个进程：
    原因的诊断或交互场景才允许使用短窗口，且不得以周期播报“仍在运行”为由
    缩短窗口。
 5. 该 wait session 存活期间，不运行新的 wait、额外同类 channel、
-   `trellis channel list --all`、`messages --kind progress` /
+   `python .trellis/bin/trellis channel list --all`、`messages --kind progress` /
    `--include-progress`、`plan.py status` 等观察命令，也不继续其他任务处理。
    用户在等待期间发来的新指令属于交互中断：先遵循最新用户指令，不算后台
    轮询。

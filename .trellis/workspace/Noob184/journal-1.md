@@ -546,3 +546,33 @@ trellis-implement(sonnet) 8/8 阶段交付 templates/embedded-c-overlay/.opencod
 ### Next Steps
 
 - 1.4发布收尾任务仍待完成；安装器29项既有失败及manifest/live漂移按验收报告交由该任务处理。
+
+
+## Session 19: 直接修改的独立审查授权
+
+**Date**: 2026-12-10
+**Task**: 直接修改的独立审查授权
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+直接修改由主会话检查，独立审查须由用户明确要求。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3dbd347` | (see git log) |
+
+### Testing
+
+- [OK] 模板单测 278 项通过，根仓库单测 270 项通过、1 项跳过，渲染后审查合同 40 项通过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 1.4 发布清单更新后复验真实安装。

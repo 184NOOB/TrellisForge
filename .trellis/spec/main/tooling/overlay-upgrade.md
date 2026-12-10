@@ -153,7 +153,7 @@ canonical 相同和同版本幂等也先校验；同版本只验证参数/manife
    - canonical 变化 → `old`（来源对象，渲染后）+ `current`（目标文件）+
      `new`（live 模板渲染后）三方合并；
    - `adoption-baseline` → 接管合并（old 取自来源对象）；
-   - 目标新增且无 adoption baseline → `add`/`already-current`/`conflict`；
+   - 目标新增且无来源清单项 → `add`/`already-current`/`conflict`。升级至 1.4 时，对两处 Skill 目录下的 8 个已知路径按 LF 规范化 SHA-256 核对 Trellis 0.6.10 原文。命中对应路径的摘要才分类为 `update (adopt)`，走常规备份和写入事务；
    - 来源独有路径 → 必须由聚合结构动作显式覆盖，否则 `unsupported`；被
      `remove` 覆盖的路径在应用阶段分类为 `structural-remove` /
      `already-current`：不写入、不删除下游文件，也不进入新收据。

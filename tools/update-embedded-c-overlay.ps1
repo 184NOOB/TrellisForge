@@ -202,6 +202,20 @@ function Invoke-OverlayUpgradePreflight {
         [Parameter(Mandatory = $true)][string]$Name
     )
     $classifications = [System.Collections.ArrayList]::new()
+    # SHA-256 of LF-normalized Trellis 0.6.10 bundled-skills text. Its
+    # Windows init renders python3 as python in workspace-memory.md.
+    $upstreamHashes = @{}
+    if ($Destination.Version -eq '1.4' -and $Source.Version -in @('1.0', '1.1', '1.2', '1.3')) {
+        foreach ($dir in @('.agents/skills', '.claude/skills')) {
+            $upstreamHashes["$dir/trellis-session-insight/SKILL.md"] = 'd20f1d20c6946e26ba6f848b9a016d9a16c803d87501462e5b11a2ced6f56643'
+            $upstreamHashes["$dir/trellis-session-insight/references/cli-quick-reference.md"] = 'c520353fe3fc00b9702ed4f780647c8fbd6d342e66527a03647f533a9fe09779'
+            $upstreamHashes["$dir/trellis-session-insight/references/triggering-patterns.md"] = '121ecd23be83d1567e8ce15c366a81073d7a2b1d3ad616fce235c07ca1f1cc20'
+            $upstreamHashes["$dir/trellis-meta/references/local-architecture/workspace-memory.md"] = @(
+                'e6427b46aba744563c2444b30df4043cd856561b7709ec2dece26095416421fd'
+                '79786a1ca2980b1785a36aba8142f9d879459c47dc000c999f638e5c864d04d3'
+            )
+        }
+    }
     foreach ($relative in $AllPaths) {
         $srcEntry = $null
         $dstEntry = $null
@@ -286,9 +300,15 @@ function Invoke-OverlayUpgradePreflight {
             # add：目标版本新增且没有来源 canonical old
             if (-not $currentExists) {
                 Add-OverlayClassification -List $classifications -Path $relative -Action 'add' -Status 'add' -Content $dstRendered -Candidate $null -Suggestion "$forgeVersion 新增文件，写入模板内容。" -UseCrLf $false
+                continue
             }
-            elseif ((Get-OverlayStatusText -Text $currentText) -eq (Get-OverlayStatusText -Text $dstRendered)) {
+            $currentHash = Get-OverlayTextHash -Text $currentText -NormalizeLineEndings
+            if ($currentHash -eq $dstRenderedHash) {
                 Add-OverlayClassification -List $classifications -Path $relative -Action 'add' -Status 'already-current' -Content $null -Candidate $null -Suggestion "新增文件内容已等于 $forgeVersion 模板，视为已满足。" -UseCrLf $useCrlf
+            }
+            elseif ($upstreamHashes.ContainsKey($relative) -and $upstreamHashes[$relative] -contains $currentHash) {
+                $updated = ConvertTo-OverlayLineEndings -Text $dstRendered -UseCrLf $useCrlf
+                Add-OverlayClassification -List $classifications -Path $relative -Action 'adopt' -Status 'update' -Content $updated -Candidate $null -Suggestion '匹配 Trellis 0.6.10 原文，应用时备份并更新。' -UseCrLf $useCrlf
             }
             else {
                 Add-OverlayClassification -List $classifications -Path $relative -Action 'add' -Status 'conflict' -Content $dstRendered -Candidate $relative -Suggestion "新增路径已存在且内容与 $forgeVersion 模板不同；保留 $forgeVersion 候选到 candidates/ 供人工处理，不静默覆盖。" -UseCrLf $false

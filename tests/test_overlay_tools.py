@@ -1,12 +1,15 @@
 # -*- coding: utf-8 -*-
 """Exercise the formal Forge 1.4 installer and direct upgrades from immutable 1.0–1.3 fixtures."""
 
+import base64
 import hashlib
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -400,6 +403,63 @@ class StandaloneInstallTests(unittest.TestCase):
         backups = (self.root / ".git/trellisforge-backup").glob("*/.codex/config.toml")
         self.assertTrue(any(p.read_bytes() == originals[".codex/config.toml"] for p in backups))
         self.install(success=False)
+
+    def test_13_upgrade_adopts_only_pristine_upstream_skills(self):
+        build_rendered_target(self.root, "1.3", with_receipt=True)
+        receipt = self.root / ".trellis/trellisforge.json"
+        old_receipt = receipt.read_bytes()
+        skills = (
+            "trellis-meta/references/local-architecture/workspace-memory.md",
+            "trellis-session-insight/SKILL.md",
+            "trellis-session-insight/references/cli-quick-reference.md",
+            "trellis-session-insight/references/triggering-patterns.md",
+        )
+        # Source the originals from Forge's frozen copy of the 0.6.10 npm package.
+        bundle = canonical_body("1.4", ".trellis/vendor/trellis-runtime.b64")
+        payload = base64.b64decode(bundle.split("\n", 1)[1])
+        originals = {}
+        with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as archive:
+            for skill in skills:
+                member = "node_modules/@mindfoldhq/trellis/dist/templates/common/bundled-skills/" + skill
+                body = archive.extractfile(member).read()
+                for platform in (".agents", ".claude"):
+                    rel = f"{platform}/skills/{skill}"
+                    target = self.root / rel
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    # Exercise upstream package text and Windows init text with CRLF.
+                    original = body if platform == ".agents" else body.replace(
+                        b"python3 ./.trellis/", b"python ./.trellis/").replace(b"\n", b"\r\n")
+                    target.write_bytes(original)
+                    originals[rel] = original
+
+        edited = ".agents/skills/trellis-session-insight/SKILL.md"
+        target = self.root / edited
+        customized = rendered_body("1.4", edited).swapcase().encode()
+        target.write_bytes(customized)
+        output = self.tool(UPDATER.name, "-Apply", success=False)
+        self.assertIn(f"[CONFLICT] {edited}", output)
+        self.assertEqual(receipt.read_bytes(), old_receipt)
+        self.assertEqual(target.read_bytes(), customized)
+        for rel, original in originals.items():
+            if rel != edited:
+                self.assertEqual((self.root / rel).read_bytes(), original)
+
+        target.write_bytes(originals[edited])
+        plan = self.tool(UPDATER.name)
+        self.assertEqual(receipt.read_bytes(), old_receipt)
+        for rel, original in originals.items():
+            self.assertIn(f"[UPDATE] {rel} (adopt)", plan)
+            self.assertEqual((self.root / rel).read_bytes(), original)
+        self.tool(UPDATER.name, "-Apply")
+        backup, = (self.root / ".git/trellisforge-backup").iterdir()
+        for rel, original in originals.items():
+            self.assertEqual((backup / rel).read_bytes(), original)
+            expected = rendered_body("1.4", rel).encode()
+            if b"\r\n" in original:
+                expected = expected.replace(b"\n", b"\r\n")
+            self.assertEqual((self.root / rel).read_bytes(), expected)
+        self.assertEqual(json.loads(receipt.read_bytes())["trellisforge_version"], "1.4")
+        self.assertIn("already-current", self.tool(UPDATER.name))
 
     def test_existing_forge_uses_upgrade_path(self):
         build_rendered_target(self.root, "1.3", with_receipt=True)

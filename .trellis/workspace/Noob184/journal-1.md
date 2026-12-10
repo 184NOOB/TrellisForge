@@ -576,3 +576,37 @@ trellis-implement(sonnet) 8/8 阶段交付 templates/embedded-c-overlay/.opencod
 ### Next Steps
 
 - 1.4 发布清单更新后复验真实安装。
+
+
+## Session 20: TrellisForge 完整工作流独立安装
+
+**Date**: 2026-12-11
+**Task**: TrellisForge 完整工作流独立安装
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+完成 1.4 候选包独立首装与归档，上游开发基线为 Trellis 0.6.10。
+
+### Main Changes
+
+- 安装器支持全新 Git 工程，并随包提供项目本地 CLI、平台配置和初始工作区。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3d6297b` | (see git log) |
+
+### Testing
+
+- [OK] 提交前复跑 4 项真实安装验收和 278 项模板测试，全部通过。仓库工具套件原有 29 项失败与改动前一致。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 由 1.4 发布收尾任务更新正式版本清单、README 和接入指南。

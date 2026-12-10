@@ -1,0 +1,22 @@
+undeclared-exit exit= 1 seed= seed 9.0
+ unchanged= True
+Ԥ����Դ�汾: 9.0 -> Ŀ��汾 9.2��overlay=embedded-c��
+
+unsupported: seeded ·���˳�ȱ�� remove ����: .trellis/spec/shared/validation.md (9.0->9.1)
+At C:\Users\10671\AppData\Local\Temp\forge-synthetic-hryyvv4b\forge\tools\lib\TrellisForgeOverlay.psm1:583 char:25
++ ...             throw "unsupported: seeded ·���˳�ȱ�� remove ����: $path ($step ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (unsupported: se...n.md (9.0->9.1):String) [], RuntimeException
+    + FullyQualifiedErrorId : unsupported: seeded ·���˳�ȱ�� remove ����: .trellis/spec/shared/validation.md (9.0->9.1)
+
+
+retake exit= 1 seed= seed 9.0
+ unchanged= True
+Ԥ����Դ�汾: 9.0 -> Ŀ��汾 9.2��overlay=embedded-c��
+
+unsupported: seeded ·���������½ӹ�: .trellis/spec/shared/validation.md (9.1->9.2)
+At C:\Users\10671\AppData\Local\Temp\forge-synthetic-yjbeo6kv\forge\tools\lib\TrellisForgeOverlay.psm1:571 char:17
++ ...                throw "unsupported: seeded ·���������½ӹ�: $path ($stepKey)"
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (unsupported: se...n.md (9.1->9.2):String) [], RuntimeException
+    + FullyQualifiedErrorId : unsupported: seeded ·���������½ӹ�: .trellis/spec/shared/validation.md (9.1->9.2)

@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/main/tooling/python.md", "reason": "文本同步义务合同(:150)、hook 禁词 validate_planning_gate、真实 CLI 验证要求(:171)、默认口径+用户显式指令先例(:237)"}
+{"file": ".trellis/spec/guides/index.md", "reason": "跨层改动思考触发条件（本变更横跨 workflow/SKILL/hook/command 多层文本合同）与修改前先搜索消费者规则"}
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "根/模板分叉声明：模板改动不回同步根目录（Q2 仅模板侧的 spec 依据）"}
+{"file": ".trellis/spec/shared/trellis-maintenance.md", "reason": "planning_gate.py 命名保护与模板优先维护口径，约束本任务零代码改动边界"}
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "维护契约(:139-144)：模板正文变化对应的 VERSION/manifest/migrations 归发布收尾任务，本任务不碰"}

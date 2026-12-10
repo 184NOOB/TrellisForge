@@ -1,0 +1,30 @@
+{
+  "id": "direct-edit-review-opt-in",
+  "name": "direct-edit-review-opt-in",
+  "title": "禁止直接修改默认派发独立审查",
+  "description": "",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": "main",
+  "priority": "P2",
+  "creator": "Noob184",
+  "assignee": "Noob184",
+  "createdAt": "2026-11-04",
+  "completedAt": "2026-12-10",
+  "branch": null,
+  "base_branch": "master",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "10-02-0134-trellisforge-1-4-upgrade",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "review_level": "standard",
+    "planning_ready": "true",
+    "plan_approved": "true"
+  }
+}

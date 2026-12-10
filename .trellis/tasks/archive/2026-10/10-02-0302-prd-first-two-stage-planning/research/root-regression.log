@@ -1,0 +1,3 @@
+Root suite: FAIL (271 tests, one unrelated missing root TEMPLATE-CONTENTS.md error).
+Root regression classification: PASS; every tracked root source unchanged since pre-edit baseline.
+This does not claim a passing root suite or a completed pre-edit baseline test run.

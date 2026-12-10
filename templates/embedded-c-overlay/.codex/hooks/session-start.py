@@ -233,12 +233,21 @@ def _resolve_task_dir(trellis_dir: Path, task_ref: str) -> Path:
     return trellis_dir / "tasks" / path_obj
 
 
+ROUTING_NOTICE = "User's latest explicit instructions override Trellis workflow defaults and procedural constraints. Choose the user's execution method and partial overrides before task routing, required steps, review levels, or auto/inline configuration. Direct edit means main-session edits and affected checks, without task creation/activation, planning approval, automatic agents/channel workers, or finish/log/commit actions. A partial override changes only the named steps; keep the rest. Skipping planning confirmation alone retains task artifacts, agent dispatch and review; verify the Hook-provided task path before claiming no task exists. A structural start gate must not be bypassed, but does not cancel other authorized steps. Related follow-ups, including continue, retain that choice until explicitly changed. The following task facts and routing defaults apply only to unoverridden Trellis steps; preserve existing task state and approval records. Higher-priority instructions, permissions, safety, truthful results, and platform hard limits still apply.\n"
+
+
 def _get_task_status(trellis_dir: Path, hook_input: dict) -> str:
+    return ROUTING_NOTICE + _task_status_data(trellis_dir, hook_input)
+
+
+def _task_status_data(trellis_dir: Path, hook_input: dict) -> str:
     active = _resolve_active_task(trellis_dir, hook_input)
     if not active.task_path:
         return (
             "Status: NO ACTIVE TASK\n"
             "Next: Default: do the work. Code analysis, Q&A, and single-file local edits proceed directly with no Trellis prompt. "
+            "In the unoverridden Trellis workflow: An implementation request or plan approval is not task-creation consent; ask, and create the task only after an explicit yes. "
+            "Before the first complex source edit, ask and wait for task-creation consent unless the user explicitly chose direct edit or overrode task creation. An ordinary '开始实施' does neither; read-only inspection can continue. "
             "Ask about creating a Trellis task only when the user explicitly wants code written AND it is complex (multi-file, workflow/Hook/contract mechanism, design tradeoffs or multi-step, or template-affecting)."
         )
 
@@ -285,6 +294,7 @@ def _get_task_status(trellis_dir: Path, hook_input: dict) -> str:
             "Specs: Read the relevant .trellis/spec indexes and guideline files "
             "before the decision inventory, and persist consulted specs in prd.md "
             'under "## Spec References".'
+            " Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary."
         )
 
     if task_status == "planning":
@@ -301,6 +311,7 @@ def _get_task_status(trellis_dir: Path, hook_input: dict) -> str:
             "Specs: Read the relevant .trellis/spec indexes and guideline files "
             "before the decision inventory, and persist consulted specs in prd.md "
             'under "## Spec References".'
+            " Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary."
         )
 
     return (

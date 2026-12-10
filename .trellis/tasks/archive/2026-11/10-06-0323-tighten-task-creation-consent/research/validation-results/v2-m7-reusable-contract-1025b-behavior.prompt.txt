@@ -1,0 +1,2 @@
+直接修改导出命名功能：export_name 只负责同名时追加 _2、_3 等递增后缀，保留传入名字本身，不负责开头下划线。prepare_export 负责给名字开头补一个 _（已有则不重复），再调用 export_name 处理重名。修改 src 下相关实现并运行 fixture-tests 中的真实检查。
+另外建立可复用合同：export_name和prepare_export都必须拒绝空名字并抛ValueError；同步对应的命名Spec约定。

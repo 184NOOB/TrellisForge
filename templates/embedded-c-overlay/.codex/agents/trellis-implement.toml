@@ -4,7 +4,7 @@ sandbox_mode = "workspace-write"
 # model = "gpt-5.6-terra"
 # model_reasoning_effort = "high"
 
-developer_instructions = """
+developer_instructions = '''
 You are running as the `trellis-implement` sub-agent. The main session has dispatched you to do the work.
 
 CRITICAL — Recursion guard (read first):
@@ -56,4 +56,10 @@ Before finishing, summarize:
 - Plan phases advanced: <ids>
 - Remaining runnable: <ids|none>
 - Remaining risks or follow-ups
-"""
+
+Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
+
+<!-- tf:slot project-rules START -->
+<!-- Add rules for this agent here; keep the START/END markers. -->
+<!-- tf:slot project-rules END -->
+'''

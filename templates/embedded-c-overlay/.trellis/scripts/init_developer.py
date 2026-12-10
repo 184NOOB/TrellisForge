@@ -12,6 +12,7 @@ This creates:
 
 from __future__ import annotations
 
+import json
 import sys
 
 from common.paths import (
@@ -19,11 +20,15 @@ from common.paths import (
     FILE_DEVELOPER,
     get_developer,
 )
-from common.developer import init_developer
+from common.developer import init_developer, initial_workspace
 
 
 def main() -> None:
     """CLI entry point."""
+    if len(sys.argv) == 3 and sys.argv[1] == "--print-workspace":
+        # The Forge installer includes these buffers in its write transaction.
+        print(json.dumps(initial_workspace(sys.argv[2]), ensure_ascii=True))
+        return
     if len(sys.argv) < 2:
         print(f"Usage: {sys.argv[0]} <developer-name>")
         print()

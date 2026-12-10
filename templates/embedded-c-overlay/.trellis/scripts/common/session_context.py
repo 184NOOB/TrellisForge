@@ -393,6 +393,9 @@ def _mark_update_check_attempted(repo_root: Path) -> bool:
 
 
 def _get_update_hint(repo_root: Path) -> str | None:
+    # Standalone projects receive the pinned CLI through Forge releases.
+    if (repo_root / DIR_WORKFLOW / 'bin' / 'trellis').is_file():
+        return None
     marker_path = _update_marker_path(repo_root)
     if marker_path.exists():
         return None

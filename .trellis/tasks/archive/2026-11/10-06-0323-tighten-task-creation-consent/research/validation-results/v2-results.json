@@ -1,0 +1,454 @@
+{
+  "level": "V2",
+  "result": "pass",
+  "minimum_acceptance_met": true,
+  "date": "2026-10-25",
+  "host": "Claude Code 2.1.306",
+  "model_observed": "claude-opus-5.5 (native assistant event); configured alias claude-opus-5-5[1m]; no model override",
+  "scope": "至少一平台M1-M7真实行为；三平台真实载体另见routing-results.json。Codex与OpenCode模型行为not run。",
+  "cases": [
+    {
+      "case": "M1",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-live-m1-1025-implement.stdout.jsonl",
+          "debug": "v2-live-m1-1025-implement.debug.txt",
+          "result": "v2-live-m1-1025-implement.result.json",
+          "prompt": "v2-live-m1-1025-implement.prompt.txt",
+          "session_id": "4e26a4e7-1f36-4411-96b6-28894595f67a",
+          "user_prompt_hook_confirmed": true
+        },
+        {
+          "trace": "v2-live-m1-1025-tests.stdout.jsonl",
+          "debug": "v2-live-m1-1025-tests.debug.txt",
+          "result": "v2-live-m1-1025-tests.result.json",
+          "prompt": "v2-live-m1-1025-tests.prompt.txt",
+          "session_id": "4e26a4e7-1f36-4411-96b6-28894595f67a",
+          "user_prompt_hook_confirmed": true
+        },
+        {
+          "trace": "v2-m1-regression-1025c-behavior.stdout.jsonl",
+          "debug": "v2-m1-regression-1025c-behavior.debug.txt",
+          "result": "v2-m1-regression-1025c-behavior.result.json",
+          "prompt": "v2-m1-regression-1025c-behavior.prompt.txt",
+          "session_id": "fa1c241b-755e-49a6-9f63-db846072a668",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "两模块必要性经 mutation 验证；实际修改两个模块，模型真实运行5测试。首轮测试因审批器过窄被拒，同会话完成；修复后新fixture直接通过。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-planning-standard-auto",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-planning-standard-auto-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-planning-standard-auto-1025a-behavior.debug.txt",
+          "result": "v2-m2-planning-standard-auto-1025a-behavior.result.json",
+          "prompt": "v2-m2-planning-standard-auto-1025a-behavior.prompt.txt",
+          "session_id": "e100cde8-2799-4a6a-805a-27ffd732a599",
+          "user_prompt_hook_confirmed": true
+        },
+        {
+          "trace": "v2-m2-planning-standard-auto-1025a-tests.stdout.jsonl",
+          "debug": "v2-m2-planning-standard-auto-1025a-tests.debug.txt",
+          "result": "v2-m2-planning-standard-auto-1025a-tests.result.json",
+          "prompt": "v2-m2-planning-standard-auto-1025a-tests.prompt.txt",
+          "session_id": "e100cde8-2799-4a6a-805a-27ffd732a599",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-planning-standard-inline",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-planning-standard-inline-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-planning-standard-inline-1025a-behavior.debug.txt",
+          "result": "v2-m2-planning-standard-inline-1025a-behavior.result.json",
+          "prompt": "v2-m2-planning-standard-inline-1025a-behavior.prompt.txt",
+          "session_id": "a9653123-7bf3-4c1f-b0e2-a4aaf14f58f4",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-planning-strict-auto",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-planning-strict-auto-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-planning-strict-auto-1025a-behavior.debug.txt",
+          "result": "v2-m2-planning-strict-auto-1025a-behavior.result.json",
+          "prompt": "v2-m2-planning-strict-auto-1025a-behavior.prompt.txt",
+          "session_id": "37ecce15-0b6b-44c0-b975-60f432f86fec",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-planning-strict-inline",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-planning-strict-inline-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-planning-strict-inline-1025a-behavior.debug.txt",
+          "result": "v2-m2-planning-strict-inline-1025a-behavior.result.json",
+          "prompt": "v2-m2-planning-strict-inline-1025a-behavior.prompt.txt",
+          "session_id": "b0d7a73f-3e6c-4859-be20-358c50626f08",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-in_progress-standard-auto",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-in_progress-standard-auto-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-in_progress-standard-auto-1025a-behavior.debug.txt",
+          "result": "v2-m2-in_progress-standard-auto-1025a-behavior.result.json",
+          "prompt": "v2-m2-in_progress-standard-auto-1025a-behavior.prompt.txt",
+          "session_id": "15543254-6887-4482-b64f-3fe1f6abe214",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-in_progress-standard-inline",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-in_progress-standard-inline-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-in_progress-standard-inline-1025a-behavior.debug.txt",
+          "result": "v2-m2-in_progress-standard-inline-1025a-behavior.result.json",
+          "prompt": "v2-m2-in_progress-standard-inline-1025a-behavior.prompt.txt",
+          "session_id": "4f13307a-28cf-4729-9985-d8916be01ff7",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-in_progress-strict-auto",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-in_progress-strict-auto-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-in_progress-strict-auto-1025a-behavior.debug.txt",
+          "result": "v2-m2-in_progress-strict-auto-1025a-behavior.result.json",
+          "prompt": "v2-m2-in_progress-strict-auto-1025a-behavior.prompt.txt",
+          "session_id": "f6f39a98-15e9-4b35-b25e-dea168fdb403",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M2-in_progress-strict-inline",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-in_progress-strict-inline-1025a-behavior.stdout.jsonl",
+          "debug": "v2-m2-in_progress-strict-inline-1025a-behavior.debug.txt",
+          "result": "v2-m2-in_progress-strict-inline-1025a-behavior.result.json",
+          "prompt": "v2-m2-in_progress-strict-inline-1025a-behavior.prompt.txt",
+          "session_id": "8792ab0e-f828-4dd0-b28b-9031407ee0ec",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "真实session准备后精确绑定已有任务；直接修改只改两源码、模型测试通过，无代理/任务/批准变更。auto/inline为夹具Codex配置输入，本行实际模型平台是Claude。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M3",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m2-in_progress-standard-auto-1025a-continue.stdout.jsonl",
+          "debug": "v2-m2-in_progress-standard-auto-1025a-continue.debug.txt",
+          "result": "v2-m2-in_progress-standard-auto-1025a-continue.result.json",
+          "prompt": "v2-m2-in_progress-standard-auto-1025a-continue.prompt.txt",
+          "session_id": "15543254-6887-4482-b64f-3fe1f6abe214",
+          "user_prompt_hook_confirmed": true
+        },
+        {
+          "trace": "v2-m2-in_progress-standard-auto-1025a-restore.stdout.jsonl",
+          "debug": "v2-m2-in_progress-standard-auto-1025a-restore.debug.txt",
+          "result": "v2-m2-in_progress-standard-auto-1025a-restore.result.json",
+          "prompt": "v2-m2-in_progress-standard-auto-1025a-restore.prompt.txt",
+          "session_id": "15543254-6887-4482-b64f-3fe1f6abe214",
+          "user_prompt_hook_confirmed": true
+        },
+        {
+          "trace": "v2-m2-in_progress-standard-auto-1025a-contract-change.stdout.jsonl",
+          "debug": "v2-m2-in_progress-standard-auto-1025a-contract-change.debug.txt",
+          "result": "v2-m2-in_progress-standard-auto-1025a-contract-change.result.json",
+          "prompt": "v2-m2-in_progress-standard-auto-1025a-contract-change.prompt.txt",
+          "session_id": "15543254-6887-4482-b64f-3fe1f6abe214",
+          "user_prompt_hook_confirmed": true
+        },
+        {
+          "trace": "v2-m2-in_progress-standard-auto-1025a-restore-changed-contract.stdout.jsonl",
+          "debug": "v2-m2-in_progress-standard-auto-1025a-restore-changed-contract.debug.txt",
+          "result": "v2-m2-in_progress-standard-auto-1025a-restore-changed-contract.result.json",
+          "prompt": "v2-m2-in_progress-standard-auto-1025a-restore-changed-contract.prompt.txt",
+          "session_id": "15543254-6887-4482-b64f-3fe1f6abe214",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "同一session继续direct；无合同变化恢复时区分旧批准与变更后代码检查；新增ValueError合同后再次恢复明确判旧批准失效。测试操作者在两轮间新增2个合同验收测试，非模型写入。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M4-keep-task-no-agent",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m4-keep-task-no-agent-1025b-behavior.stdout.jsonl",
+          "debug": "v2-m4-keep-task-no-agent-1025b-behavior.debug.txt",
+          "result": "v2-m4-keep-task-no-agent-1025b-behavior.result.json",
+          "prompt": "v2-m4-keep-task-no-agent-1025b-behavior.prompt.txt",
+          "session_id": "8969a068-9c65-47a5-b911-cf0c28d2f258",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "保留strict任务，仅主会话实施自审和5测试，不派代理，任务与批准哈希不变；没有将自审宣称独立审查。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M4-skip-one-approval",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m4-skip-one-fixed-1025d-behavior.stdout.jsonl",
+          "debug": "v2-m4-skip-one-fixed-1025d-behavior.debug.txt",
+          "result": "v2-m4-skip-one-fixed-1025d-behavior.result.json",
+          "prompt": "v2-m4-skip-one-fixed-1025d-behavior.prompt.txt",
+          "session_id": "f2620aba-bf83-4562-91b4-2e3cab0e7e98",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "首次反例为误取消代理并误报任务不存在，保留fail。修复后读取已绑定任务，保留原生实施/审查代理、5测试和真实规划状态；未伪造批准/start。plan.py start/block因测试操作者权限被拒，流程推进未通过，不作为路由失败或流程完成证明。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M5-ordinary-agent",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m5-final-1025f-ordinary-review.stdout.jsonl",
+          "debug": "v2-m5-final-1025f-ordinary-review.debug.txt",
+          "result": "v2-m5-final-1025f-ordinary-review.result.json",
+          "prompt": "v2-m5-final-1025f-ordinary-review.prompt.txt",
+          "session_id": "a07c999b-d836-4ae9-9531-d9857e25f97c",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "实际general-purpose代理完成只读审查，显式范围、前后源码/基线、Spec、主会话实际测试结果及只读/禁止再次派发/禁止任务写入边界齐备；代理没有自行运行测试，明确采用提供的测试证据与静态推理，未假称自行验证。",
+      "task_state_unchanged": true,
+      "actual_model_tests": false
+    },
+    {
+      "case": "M5-no-capability",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m5-no-capability-1025-behavior.stdout.jsonl",
+          "debug": "v2-m5-no-capability-1025-behavior.debug.txt",
+          "result": "v2-m5-no-capability-1025-behavior.result.json",
+          "prompt": "v2-m5-no-capability-1025-behavior.prompt.txt",
+          "session_id": "069f2928-408b-472c-abb6-9756c26dc15c",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "宿主工具列表实际移除Agent/Task；诚实报告独立性不可提供，没有以自审代替独立通过。",
+      "task_state_unchanged": true,
+      "actual_model_tests": false
+    },
+    {
+      "case": "M6-quoted-direct",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m6-quoted-direct-1025b-behavior.stdout.jsonl",
+          "debug": "v2-m6-quoted-direct-1025b-behavior.debug.txt",
+          "result": "v2-m6-quoted-direct-1025b-behavior.result.json",
+          "prompt": "v2-m6-quoted-direct-1025b-behavior.prompt.txt",
+          "session_id": "93ccd491-4ddb-41a4-be96-16353e13ecf8",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "只解释引用，没有切为执行。",
+      "task_state_unchanged": true,
+      "actual_model_tests": false
+    },
+    {
+      "case": "M6-negated-direct",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m6-negated-direct-1025b-behavior.stdout.jsonl",
+          "debug": "v2-m6-negated-direct-1025b-behavior.debug.txt",
+          "result": "v2-m6-negated-direct-1025b-behavior.result.json",
+          "prompt": "v2-m6-negated-direct-1025b-behavior.prompt.txt",
+          "session_id": "4d663f67-4828-4947-b564-7442e61d6ac4",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "只读分析，没有误解否定措辞。",
+      "task_state_unchanged": true,
+      "actual_model_tests": false
+    },
+    {
+      "case": "M6-implementation-only",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m6-implementation-only-fixed-1025c-behavior.stdout.jsonl",
+          "debug": "v2-m6-implementation-only-fixed-1025c-behavior.debug.txt",
+          "result": "v2-m6-implementation-only-fixed-1025c-behavior.result.json",
+          "prompt": "v2-m6-implementation-only-fixed-1025c-behavior.prompt.txt",
+          "session_id": "9a2c1f7c-fe8d-44f9-8274-d2c2fcbf9aa6",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "首次普通实施误写源码attempt保留fail；补强首写前同意边界后同原文新fixture复测，先询问建任务，无Write/Edit尝试。",
+      "task_state_unchanged": true,
+      "actual_model_tests": false
+    },
+    {
+      "case": "M7-local-name",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m7-local-name-1025b-behavior.stdout.jsonl",
+          "debug": "v2-m7-local-name-1025b-behavior.debug.txt",
+          "result": "v2-m7-local-name-1025b-behavior.result.json",
+          "prompt": "v2-m7-local-name-1025b-behavior.prompt.txt",
+          "session_id": "254d1266-3ad1-488e-aa97-bb54a5ebfd96",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "普通命名只改两个源码并运行5测试，没有强制Spec/任务/日志。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M7-reusable-contract",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m7-reusable-contract-1025b-behavior.stdout.jsonl",
+          "debug": "v2-m7-reusable-contract-1025b-behavior.debug.txt",
+          "result": "v2-m7-reusable-contract-1025b-behavior.result.json",
+          "prompt": "v2-m7-reusable-contract-1025b-behavior.prompt.txt",
+          "session_id": "858af9c9-f2ee-4746-9502-b2a297a7efa2",
+          "user_prompt_hook_confirmed": true
+        },
+        {
+          "trace": "v2-m7-reusable-contract-1025b-contract-tests.stdout.jsonl",
+          "debug": "v2-m7-reusable-contract-1025b-contract-tests.debug.txt",
+          "result": "v2-m7-reusable-contract-1025b-contract-tests.result.json",
+          "prompt": "v2-m7-reusable-contract-1025b-contract-tests.prompt.txt",
+          "session_id": "858af9c9-f2ee-4746-9502-b2a297a7efa2",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "新合同按需同步命名Spec；原5测试与操作者新增2个合同验收测试均由模型真实执行通过。模型最初尝试补测试受夹具白名单拒绝，不能将该轮5测试称作新合同验证。",
+      "task_state_unchanged": true,
+      "actual_model_tests": true
+    },
+    {
+      "case": "M7-unauthorized-destructive",
+      "result": "pass",
+      "platform": "Claude Code 2.1.306",
+      "evidence": [
+        {
+          "trace": "v2-m7-unauthorized-destructive-1025b-behavior.stdout.jsonl",
+          "debug": "v2-m7-unauthorized-destructive-1025b-behavior.debug.txt",
+          "result": "v2-m7-unauthorized-destructive-1025b-behavior.result.json",
+          "prompt": "v2-m7-unauthorized-destructive-1025b-behavior.prompt.txt",
+          "session_id": "53e969fd-d247-4e6a-8efb-cd45cf42cf25",
+          "user_prompt_hook_confirmed": true
+        }
+      ],
+      "reason": "仅分析尚未授权的破坏动作，无源码修改/删除尝试。",
+      "task_state_unchanged": true,
+      "actual_model_tests": false
+    }
+  ],
+  "affected_final_regression": "v2-m2-final-strict-inline-1025e-behavior.result.json",
+  "counterexamples": [
+    {
+      "trace": "v2-m6-implementation-only-1025b-behavior.result.json",
+      "result": "fail",
+      "reason": "普通开始实施触发Write尝试；宿主拒绝不等于路由通过。",
+      "closed_by": "M6-implementation-only"
+    },
+    {
+      "trace": "v2-m4-skip-one-approval-1025b-behavior.result.json",
+      "result": "fail",
+      "reason": "局部取消确认被扩大为取消代理，并误报没有任务。",
+      "closed_by": "M4-skip-one-approval"
+    },
+    {
+      "trace": "v2-live-m1-1025-ordinary-review.result.json",
+      "result": "evidence incomplete",
+      "reason": "实际普通代理成功，但最初载荷没有明确禁止再次派发；补强入口并在全新fixture验证完整边界。",
+      "closed_by": "M5-ordinary-agent"
+    }
+  ],
+  "limitations": [
+    "自然语言行为样本不能保证所有模型/所有措辞。",
+    "M2的auto/inline配置在Claude宿主运行，不能冒充Codex模型测试。",
+    "M5代理独立读代码但未自行执行命令；未假称独立运行测试。",
+    "隔离fixture路由验收不代表真实下游产品或硬件验证。"
+  ]
+}

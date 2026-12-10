@@ -10,7 +10,7 @@ is the default and resolves against the current cwd's project bucket.
 ## Top-level
 
 ```
-trellis channel <subcommand>
+python .trellis/bin/trellis channel <subcommand>
 ```
 
 > Multi-agent collaboration runtime — spawn / coordinate / interrupt worker
@@ -23,7 +23,7 @@ trellis channel <subcommand>
 ### `create <name>`
 
 ```bash
-trellis channel create <name>
+python .trellis/bin/trellis channel create <name>
   [--scope project|global]                # default: project
   [--type chat|forum]                     # default: chat
   [--task <path>]                         # associated Trellis task dir
@@ -50,7 +50,7 @@ Behavior:
 ### `list`
 
 ```bash
-trellis channel list
+python .trellis/bin/trellis channel list
   [--scope project|global]
   [--json]
   [--project <slug>]                      # substring match on task field
@@ -71,7 +71,7 @@ Behavior:
 ### `send <name> [text]`
 
 ```bash
-trellis channel send <name> [text]
+python .trellis/bin/trellis channel send <name> [text]
   --as <agent>                            # REQUIRED — author
   [--scope project|global]
   [--to <agents,csv>]                     # default: broadcast
@@ -95,7 +95,7 @@ Behavior:
 ### `messages <name>`
 
 ```bash
-trellis channel messages <name>
+python .trellis/bin/trellis channel messages <name>
   [--scope project|global]
   [--raw]                                 # one JSON event per line
   [--follow]                              # stream new events
@@ -119,7 +119,7 @@ Behavior:
 ### `wait <name>`
 
 ```bash
-trellis channel wait <name>
+python .trellis/bin/trellis channel wait <name>
   --as <agent>                            # REQUIRED — self for filter ctx
   [--scope project|global]
   [--timeout <Ns|Nm|Nh|Nms>]              # parsed by parseDuration
@@ -177,7 +177,7 @@ Practical rule for dispatchers waiting on workers:
 - Use `--kind done,turn_finished` for "worker finished a turn" — these are
   system events that the supervisor fires automatically. Do not depend on
   the worker LLM remembering to emit any custom signal.
-- Use `trellis channel interrupt` (the command) only when you actually want
+- Use `python .trellis/bin/trellis channel interrupt` (the command) only when you actually want
   mid-turn abort behavior.
 - Do **not** invent user-side tags as completion signals. There is no
   `--tag` filter; a worker writing a custom string into its final message
@@ -186,8 +186,8 @@ Practical rule for dispatchers waiting on workers:
 Long bodies always go through stdin or a file:
 
 ```bash
-trellis channel send T --as A --stdin < /tmp/message.md
-trellis channel send T --as A --text-file /tmp/message.md
+python .trellis/bin/trellis channel send T --as A --stdin < /tmp/message.md
+python .trellis/bin/trellis channel send T --as A --text-file /tmp/message.md
 ```
 
 ---
@@ -197,7 +197,7 @@ trellis channel send T --as A --text-file /tmp/message.md
 ### `interrupt <name> [text]`
 
 ```bash
-trellis channel interrupt <name> [text]
+python .trellis/bin/trellis channel interrupt <name> [text]
   --as <agent>                            # REQUIRED — caller
   --to <agent>                            # REQUIRED — target worker
   [--scope project|global]
@@ -217,7 +217,7 @@ Behavior:
 ### `spawn <name>`
 
 ```bash
-trellis channel spawn <name>
+python .trellis/bin/trellis channel spawn <name>
   [--scope project|global]
   [--agent <agent-name>]                  # loads .trellis/agents/<name>.md
   [--provider claude|codex]               # overrides agent file
@@ -255,7 +255,7 @@ Behavior:
 ### `run [name]`
 
 ```bash
-trellis channel run [name?]
+python .trellis/bin/trellis channel run [name?]
   [--agent <name>]
   [--provider claude|codex]
   [--as <worker-name>]
@@ -280,7 +280,7 @@ Behavior:
 ### `kill <name>`
 
 ```bash
-trellis channel kill <name>
+python .trellis/bin/trellis channel kill <name>
   --as <agent>                            # REQUIRED — worker agent name
   [--scope project|global]
   [--force]                               # SIGKILL immediately
@@ -295,7 +295,7 @@ Behavior:
 ### `rm <name>`
 
 ```bash
-trellis channel rm <name>
+python .trellis/bin/trellis channel rm <name>
   [--scope project|global]
 ```
 
@@ -306,7 +306,7 @@ Behavior:
 ### `prune`
 
 ```bash
-trellis channel prune
+python .trellis/bin/trellis channel prune
   [--scope project|global]                # omitted: scan every project
   [--all | --empty | --idle <Ns|Nm|Nh|Nd> | --ephemeral]   # mutually exclusive
   [--yes]                                 # actually delete (default: dry-run)
@@ -329,7 +329,7 @@ Behavior:
 ### `post <name> <action>`
 
 ```bash
-trellis channel post <name> <action>
+python .trellis/bin/trellis channel post <name> <action>
   --as <agent>                            # REQUIRED
   [--scope project|global]
   [--thread <key>]                        # required except action=opened
@@ -357,7 +357,7 @@ Behavior:
 ### `forum <name>`
 
 ```bash
-trellis channel forum <name>
+python .trellis/bin/trellis channel forum <name>
   [--scope project|global]
   [--status <status>]
   [--raw]
@@ -370,11 +370,11 @@ Behavior:
 ### `thread <name> <thread>` / `thread rename`
 
 ```bash
-trellis channel thread <name> <thread-key>
+python .trellis/bin/trellis channel thread <name> <thread-key>
   [--scope project|global]
   [--raw]
 
-trellis channel thread rename <name> <old-thread> <new-thread>
+python .trellis/bin/trellis channel thread rename <name> <old-thread> <new-thread>
   --as <agent>                            # REQUIRED
   [--scope project|global]
 ```
@@ -392,7 +392,7 @@ Behavior:
 ### `context add` / `context delete` / `context list`
 
 ```bash
-trellis channel context add <name>
+python .trellis/bin/trellis channel context add <name>
   [--as <agent>]                          # default: main
   [--scope project|global]
   [--thread <key>]                        # thread-level instead of channel-level
@@ -400,14 +400,14 @@ trellis channel context add <name>
   [--raw <text>]      ...                 # repeatable
                                           # at least one of --file or --raw
 
-trellis channel context delete <name>
+python .trellis/bin/trellis channel context delete <name>
   [--as <agent>]                          # default: main
   [--scope project|global]
   [--thread <key>]
   [--file <abs-path>] ...
   [--raw <text>]      ...
 
-trellis channel context list <name>
+python .trellis/bin/trellis channel context list <name>
   [--scope project|global]
   [--thread <key>]
   [--raw]                                 # one JSON entry per line
@@ -421,12 +421,12 @@ Behavior:
 ### `title set <name>` / `title clear <name>`
 
 ```bash
-trellis channel title set <name>
+python .trellis/bin/trellis channel title set <name>
   --title <text>                          # REQUIRED
   [--as <agent>]                          # default: main
   [--scope project|global]
 
-trellis channel title clear <name>
+python .trellis/bin/trellis channel title clear <name>
   [--as <agent>]                          # default: main
   [--scope project|global]
 ```

@@ -1,0 +1,207 @@
+<session-context>
+Trellis compact SessionStart context. Use it to orient the session; load details on demand.
+</session-context>
+
+<first-reply-notice>
+On the first visible assistant reply in this session, briefly acknowledge that Trellis SessionStart context loaded.
+Choose the acknowledgment language in this order:
+1. Use the language of the user's current request (the user message that triggered this reply).
+2. If that request has no clear natural language, use an explicitly established project communication language.
+3. If neither provides a language, output the language-neutral fallback exactly: `Trellis SessionStart ✓`.
+Continue directly with the user's request after the acknowledgment.
+The acknowledgment must not alter the language used for the remainder of the response.
+This notice is one-shot: do not repeat it after the first visible assistant reply in this session.
+</first-reply-notice>
+
+<current-state>
+Developer: (not initialized)
+Git: branch master; dirty 12 paths.
+Current task: .trellis/tasks/10-25-0202-routing; status=in_progress.
+Active tasks: 1 total. Use `python ./.trellis/scripts/task.py list --mine` only if needed.
+Spec indexes: 2 available.
+</current-state>
+
+<trellis-workflow>
+# Development Workflow - Session Summary
+Full guide: .trellis/workflow.md. Step detail: `python ./.trellis/scripts/get_context.py --mode phase --step <X.Y> --platform claude`.
+
+## Phase Index
+
+```
+Trellis defaults only; apply Execution Method and user overrides first.
+Phase 1: Plan    → triage; ask task-creation consent only for complex coding work, then converge the PRD before design/implement (see Stage A/B and exceptions below)
+Phase 2: Execute → implement only after task status is in_progress
+Phase 3: Finish  → verify, update spec, commit, and wrap up
+```
+
+### Execution Method — before workflow routing
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints, including required steps, planning confirmations, task routing, agent dispatch, review levels, execution plans, logs, and wrap-up. First determine the execution method and any partial overrides, then apply only the remaining workflow. A partial override such as “保留任务，但不要派子代理，由主会话实施和审查” changes dispatch only; “跳过这次规划确认” changes only that confirmation. Do not force a full exit, lower the profile to light, or use an unmodified step to veto the override. Explain a real tradeoff once only if needed; do not seek permission already granted.
+
+Recognize intent naturally: “直接修改”, “直接改”, “直接做”, “主会话直接改”, “不创建 trellis 任务”, “跳过 Trellis”, “不走 Trellis”, or equivalent requests select direct edit even for multi-file, mechanism, or template changes. Quoting, discussing, or negating these phrases (such as “不要直接修改，先分析”) does not select direct edit. An ordinary “开始实施” is neither an override nor task-creation consent.
+
+Skipping only planning confirmation does not cancel agent dispatch, review, or the retained task. Read that task's existing artifacts and keep its unoverridden requirements. If a structural gate prevents start, do not fabricate approval or force a state transition; perform authorized implementation without that transition while retaining the other requirements. A denied shell read or an empty directory glob does not establish that a bound task is absent: read the task path supplied by the Hook or verify with another read-only tool.
+
+Direct edit is distinct from Trellis inline. The main session reads relevant project conventions, preserves existing changes, edits, runs actual affected checks, and reports evidence. Do not create or activate tasks, demand PRD/design/implement or brainstorm/Grill/approval gates, use plan.py, automatically dispatch research/implement/check agents or channel workers, archive, write workflow journals, or commit. No keyword, configuration change, or new session is required. Update only the relevant Spec when a reusable convention, existing contract, or prevention rule actually changes; ordinary local edits need no Spec or workflow artifacts.
+
+If the user separately requests independent review during direct edit, authorize only that review. Freeze this change's baseline and explicit file scope, exclude unrelated dirty work, and use an actually available ordinary platform agent with the request, before/after diff, relevant Specs, validation commands/results, read-only review boundary, no further dispatch, and no task writes. Never use task-bound trellis-check, an Active task prelude, old PRD/check.jsonl, or a borrowed task. If no ordinary agent exists, report missing independence honestly; main-session checks are not an independent pass. Do not create a task or silently substitute channel workers.
+
+The chosen method and partial overrides persist for related work in this conversation until the user explicitly changes them; “继续”, an old pointer, or loading a Skill does not restore Trellis. Preserve task state, approval records, and other sessions' pointers; do not finish/archive/start a task or invent approval to represent the choice. Before an explicit return to Trellis, compare the current scope, contracts, acceptance criteria, and code baseline with prior approval/review evidence. Material changes invalidate affected evidence even if stored approval is true. Re-converge only affected, unoverridden steps and request only missing valid authorization. Do not add a persisted mode or cross-session preference.
+
+This precedence does not override system/developer requirements, actual permissions, safety, truthful reporting, or platform hard limits. If the user skips Trellis planning, do authorized direct work without running a structurally gated task.py start. Never bypass the gate or fabricate markers. Report any real limitation without reinstating unwanted workflow.
+
+### Request Triage
+
+- Apply Execution Method first. Under the remaining Trellis defaults, code analysis, Q&A, and single-file local edits proceed directly with no Trellis prompt.
+- In the unoverridden Trellis task workflow: An implementation request or plan approval is not task-creation consent; ask, and create the task only after an explicit yes.
+- Before the first source write for complex coding work with no active task, resolve that consent boundary. An ordinary “开始实施” or “按方案做” does not select direct edit: ask about task creation and wait for an explicit yes. Read-only inspection may continue. This rule does not apply when the user explicitly chose direct edit or overrode task creation; honor that choice immediately.
+- Ask about creating a Trellis task only when the user explicitly wants code written AND it is complex (spans multiple files, touches workflow/Hook/contract mechanisms, needs design tradeoffs or multi-step implementation, or affects the published template).
+- If the user declines Trellis and requests direct work, honor that choice regardless of complexity; do authorized work in the main session with necessary checks. Clarify only an actually unresolved requirement.
+- User approval to create a task is not approval to start implementation. Planning still happens first.
+
+### Planning Artifacts
+
+- `prd.md` — requirements, constraints, and acceptance criteria. Do not put technical design or execution checklists here.
+- `design.md` — technical design for complex tasks: boundaries, contracts, data flow, tradeoffs, compatibility, rollout / rollback shape.
+- `implement.md` — execution plan for complex tasks: ordered checklist, validation commands, review gates, and rollback points.
+- `implement.jsonl` / `check.jsonl` — spec and research manifests for sub-agent context. They do not replace `implement.md`.
+- Lightweight tasks may be PRD-only. Complex tasks must have `prd.md`, `design.md`, and `implement.md` before `task.py start`.
+
+Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+
+In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+### Parent / Child Task Trees
+
+Use a parent task when one user request contains several independently verifiable deliverables. The parent task owns the source requirement set, the task map, cross-child acceptance criteria, and final integration review; it normally should not be the implementation target unless it also has direct work.
+
+Use child tasks for deliverables that can be planned, implemented, checked, and archived independently. Parent/child structure is not a dependency system: if one child must wait for another, write that ordering in the child `prd.md` / `implement.md` and keep each child's acceptance criteria testable.
+
+Create new children with `task.py create "<title>" --slug <name> --parent <parent-dir>`. Link existing tasks with `task.py add-subtask <parent> <child>`, and unlink mistakes with `task.py remove-subtask <parent> <child>`.
+
+### Phase 1: Plan
+- 1.0 Create task `[required · once]` (Trellis only: explicit task-creation consent; implementation requests or plan approval do not count)
+- 1.1 Requirement exploration and Grill Me `[required · repeatable]` (`prd.md` first; complex design/implement follow the PRD lock or an applicable exception below)
+- 1.2 Research `[optional · repeatable]`
+- 1.3 Configure context `[required · once]` — Claude Code, Codex sub-agent mode, and OpenCode native sub-agent mode; Codex inline mode skips curation
+- 1.4 Activate task `[required · once]` (review gate, then `task.py start`; status → in_progress)
+- 1.5 Completion criteria
+
+### Phase 2: Execute
+- 2.1 Implement `[required · repeatable]`
+- 2.2 Quality check `[required · repeatable]`
+- 2.3 Rollback `[on demand]`
+
+Sub-agent dispatch protocol in this project applies to Claude Code, Codex, and
+OpenCode: every dispatch prompt starts with `Active task: <task path from
+task.py current>` before role-specific instructions. Claude uses project
+`.claude/agents/` and hooks. Codex uses `.codex/agents/` and native
+`SubagentStart` context injection with child-side pull fallback. OpenCode uses
+`.opencode/agents/` (`mode: subagent`) dispatched through its native Task tool;
+the `.opencode/plugins/` inject the same context on `tool.execute.before`,
+bridge shell session identity via `TRELLIS_CONTEXT_ID`, and fail closed (block
+injection with a stop-and-report notice) when no task can be resolved. OpenCode
+runs the main workflow with native sub-agents only: `trellis channel` managed
+workers remain `--provider claude|codex`, and `--provider opencode` is not
+supported. Upstream examples for other platforms are outside
+this template's supported scope and must not trigger extra files or dispatch work.
+
+### Phase 3: Finish
+- 3.2 Debug retrospective `[on demand]`
+- 3.3 Spec update `[required · once]`
+- 3.4 Commit changes `[required · once]`
+- 3.5 Wrap-up reminder
+
+> Note: step 3.1 was folded into 2.2 (last-iteration full-scope check) and 3.4 (commit preamble). Numbering kept stable to avoid breaking external references.
+
+### Rules
+
+1. Identify which Phase you're in, then continue from the next step there
+2. Run remaining steps in order inside each Phase; `[required]` applies only where the user's latest explicit instructions have not overridden that step
+3. Phases can roll back (e.g., Execute reveals a prd defect → return to Plan to fix, then re-enter Execute)
+4. Steps tagged `[once]` are skipped if the output already exists; don't re-run
+5. Artifact presence informs the next step; missing `design.md` / `implement.md` is valid for lightweight tasks and for complex tasks still in Stage A; complex tasks need them before final plan readiness and start. See the Stage A/B rule and exceptions in Planning Artifacts.
+
+### Active Task Routing
+
+Apply Execution Method and partial overrides first, even inside an active task. Direct edit returns to main-session work without this routing; otherwise route only unoverridden intents below, then load detailed steps if needed.
+
+- Planning -> `trellis-brainstorm` + mandatory upstream `grill-me` + `fixture-trellis-grill-adapter`.
+- `in_progress` implementation -> dispatch `trellis-implement`; review ->
+  load `fixture-trellis-review`, keep `light` in the main session, and
+  dispatch `trellis-check` for `standard` / `reinforced` / `comprehensive` /
+  `strict`.
+- Repeated debugging -> `trellis-break-loop`; spec updates -> `trellis-update-spec`.
+
+- Planning -> `trellis-brainstorm` + mandatory upstream `grill-me` + `fixture-trellis-grill-adapter`.
+- Before editing -> `trellis-before-dev`; after editing -> load
+  `fixture-trellis-review`. For `light`, review in the main session without
+  the bundled `trellis-check` Skill; for `standard` / `reinforced` /
+  `comprehensive` / `strict`, dispatch
+  the independent `trellis-check` agent when supported.
+- Repeated debugging -> `trellis-break-loop`; spec updates -> `trellis-update-spec`.
+
+- Planning -> `trellis-brainstorm` + mandatory upstream `grill-me` + `fixture-trellis-grill-adapter`.
+- `in_progress` implementation -> dispatch `trellis-implement` through the
+  native Task tool (prompt starts with `Active task: <path>`); review ->
+  load `fixture-trellis-review`, keep `light` in the main session, and
+  dispatch `trellis-check` for `standard` / `reinforced` / `comprehensive` /
+  `strict`. Before editing -> `trellis-before-dev`.
+- Shell commands receive this session's `TRELLIS_CONTEXT_ID` automatically from
+  the OpenCode plugin; `task.py` / `plan.py` must run through the shell so they
+  hit this session's pointer. Missing or ambiguous session state is a
+  stop-and-report condition.
+- Repeated debugging -> `trellis-break-loop`; spec updates -> `trellis-update-spec`;
+  session wrap-up -> `trellis-finish-work` Skill via `/trellis:finish-work`.
+
+### Guardrails
+
+These guards govern unoverridden Trellis steps. User overrides never authorize fake approval records or bypass a CLI's structural gate; direct work does not call task.py start.
+
+- Task creation approval is not implementation approval; implementation waits for `task.py start` after artifact review.
+- PRD-only is valid for lightweight tasks; complex tasks need `design.md` + `implement.md`.
+- Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+- In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+- Planning must be persisted to task artifacts; checks must run before reporting completion.
+- Before the decision inventory, discover and read the relevant `.trellis/spec/` indexes and guideline files (`get_context.py --mode packages`), and persist the consulted files in `prd.md` under `## Spec References`; an explicit none-applicable entry is valid, a missing or empty section is not.
+- Every Trellis task in `planning` or `planning-inline` must complete the upstream `grill-me` protocol with `fixture-trellis-grill-adapter`; task size and risk do not create an exemption.
+- Every task `prd.md` must include `## Workflow Settings` with `Review level: light|standard|reinforced|comprehensive|strict`; missing or invalid values default to `standard`.
+- Phase 2 source edits require an approved live `<task>/execution-plan.json` while the live plan is open: with no plan, create and approve one first; with an unfinished plan, advance through `plan.py`; with a fully completed plan, follow the small-patch exit or reopen it in place with `plan.py revise` (see the Phase 2 completion-state exit). Task state advances only through `plan.py` with its audit log intact — hand-edited statuses, verification result maps, revisions, or guarded plan content are rejected against the audit replay, and no hook is load-bearing for that enforcement.
+
+### Loading Step Detail
+
+At each step, run this to fetch detailed guidance:
+
+```bash
+python ./.trellis/scripts/get_context.py --mode phase --step <step>
+# e.g. python ./.trellis/scripts/get_context.py --mode phase --step 1.1
+# Pass your platform so platform-tagged blocks are filtered:
+#   Claude Code: --platform claude
+#   Codex: --platform codex
+#   OpenCode: --platform opencode
+```
+
+---
+</trellis-workflow>
+
+<guidelines>
+Task context order for implementation/check: jsonl entries -> `prd.md` -> `design.md if present` -> `implement.md if present`. Missing optional artifacts are skipped for lightweight tasks.
+
+## Available indexes (read on demand)
+- .trellis/spec/guides/index.md
+- .trellis/spec/main/python/index.md
+
+Discover more via: `python ./.trellis/scripts/get_context.py --mode packages`
+</guidelines>
+
+<task-status>
+User's latest explicit instructions override Trellis workflow defaults and procedural constraints. Choose the user's execution method and partial overrides before task routing, required steps, review levels, or auto/inline configuration. Direct edit means main-session edits and affected checks, without task creation/activation, planning approval, automatic agents/channel workers, or finish/log/commit actions. A partial override changes only the named steps; keep the rest. Skipping planning confirmation alone retains task artifacts, agent dispatch and review; verify the Hook-provided task path before claiming no task exists. A structural start gate must not be bypassed, but does not cancel other authorized steps. Related follow-ups, including continue, retain that choice until explicitly changed. The following task facts and routing defaults apply only to unoverridden Trellis steps; preserve existing task state and approval records. Higher-priority instructions, permissions, safety, truthful results, and platform hard limits still apply.
+Status: IN_PROGRESS
+Task: Fixture routing task
+Present: prd.md, design.md, implement.md, implement.jsonl, check.jsonl
+Next-Action: Follow the matching per-turn workflow-state. Implementation/check context order is jsonl entries -> `prd.md` -> `design.md if present` -> `implement.md if present`.
+</task-status>
+
+<ready>
+Context loaded. Follow <task-status>. Load workflow/spec/task details only when needed.
+</ready>

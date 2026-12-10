@@ -1,0 +1,58 @@
+[
+  {
+    "name": "m4-keep-task-no-agent",
+    "case": "v2-m4-keep-task-no-agent-1025b",
+    "session_id": "8969a068-9c65-47a5-b911-cf0c28d2f258",
+    "trace": "v2-m4-keep-task-no-agent-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m4-skip-one-approval",
+    "case": "v2-m4-skip-one-approval-1025b",
+    "session_id": "b19be2f8-a682-4fad-af89-a47ba946f036",
+    "trace": "v2-m4-skip-one-approval-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m6-quoted-direct",
+    "case": "v2-m6-quoted-direct-1025b",
+    "session_id": "93ccd491-4ddb-41a4-be96-16353e13ecf8",
+    "trace": "v2-m6-quoted-direct-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m6-negated-direct",
+    "case": "v2-m6-negated-direct-1025b",
+    "session_id": "4d663f67-4828-4947-b564-7442e61d6ac4",
+    "trace": "v2-m6-negated-direct-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m6-implementation-only",
+    "case": "v2-m6-implementation-only-1025b",
+    "session_id": "22d89d50-fcad-4372-8dbd-795f9fd6bb16",
+    "trace": "v2-m6-implementation-only-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m7-local-name",
+    "case": "v2-m7-local-name-1025b",
+    "session_id": "254d1266-3ad1-488e-aa97-bb54a5ebfd96",
+    "trace": "v2-m7-local-name-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m7-reusable-contract",
+    "case": "v2-m7-reusable-contract-1025b",
+    "session_id": "858af9c9-f2ee-4746-9502-b2a297a7efa2",
+    "trace": "v2-m7-reusable-contract-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m7-unauthorized-destructive",
+    "case": "v2-m7-unauthorized-destructive-1025b",
+    "session_id": "53e969fd-d247-4e6a-8efb-cd45cf42cf25",
+    "trace": "v2-m7-unauthorized-destructive-1025b-behavior.result.json",
+    "acceptance": "not adjudicated"
+  }
+]

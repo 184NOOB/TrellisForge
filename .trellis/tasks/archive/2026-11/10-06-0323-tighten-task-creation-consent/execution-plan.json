@@ -1,0 +1,266 @@
+{
+  "schema": 3,
+  "task": ".trellis/tasks/10-06-0323-tighten-task-creation-consent",
+  "revision": 2,
+  "status": "approved",
+  "audit": {
+    "required": true,
+    "file": "execution-events.jsonl"
+  },
+  "created_by": "trellis-implement",
+  "goal": "用户最新明确指令优先，直接修改与局部覆盖贯穿模板入口",
+  "constraints": {
+    "forbidden_git_operations": [
+      "commit",
+      "push",
+      "tag",
+      "reset",
+      "restore-modified-source"
+    ],
+    "max_tasks": 8,
+    "max_edits_per_file": 5,
+    "allow_parallel_tasks": false
+  },
+  "tasks": [
+    {
+      "id": "baseline",
+      "title": "冻结真实基线与套件对照",
+      "status": "completed",
+      "objective": "冻结真实基线与套件对照",
+      "depends_on": [],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/**",
+          ".trellis/spec/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "baseline-captured"
+        ]
+      },
+      "verification_results": {
+        "baseline-captured": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-24T11:19:33Z",
+          "command": "baseline-three-suites",
+          "summary": "冻结19文件SHA256及Git基线；模板275通过、根271通过跳过1、安装器67例29既有漂移失败"
+        }
+      }
+    },
+    {
+      "id": "implement",
+      "title": "同步19个模板消费者",
+      "status": "completed",
+      "objective": "同步19个模板消费者",
+      "depends_on": [
+        "baseline"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/**",
+          ".trellis/spec/**"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/.trellis/workflow.md",
+          "templates/embedded-c-overlay/.claude/hooks/session-start.py",
+          "templates/embedded-c-overlay/.codex/hooks/session-start.py",
+          "templates/embedded-c-overlay/.opencode/lib/session-utils.js",
+          "templates/embedded-c-overlay/.opencode/commands/trellis/start.md",
+          "templates/embedded-c-overlay/.opencode/skills/trellis-brainstorm/SKILL.md",
+          "templates/embedded-c-overlay/AGENTS.md.template",
+          "templates/embedded-c-overlay/.agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+          "templates/embedded-c-overlay/.agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+          "templates/embedded-c-overlay/.agents/skills/trellis-finish-work/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/trellis-finish-work/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/trellis-check/SKILL.md",
+          "templates/embedded-c-overlay/.codex/hooks/inject-workflow-state.py",
+          "templates/embedded-c-overlay/.claude/hooks/inject-workflow-state.py",
+          "templates/embedded-c-overlay/.opencode/skills/trellis-before-dev/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/commands/trellis/continue.md",
+          "templates/embedded-c-overlay/.opencode/commands/trellis/finish-work.md",
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "protocol-edited"
+        ]
+      },
+      "verification_results": {
+        "protocol-edited": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-24T11:21:34Z",
+          "command": "verify-consent",
+          "summary": "19文件范围、8完整句及3语义锚点、六状态前提、镜像和编码通过"
+        }
+      }
+    },
+    {
+      "id": "static",
+      "title": "协议范围、兼容性与语法验证",
+      "status": "completed",
+      "objective": "协议范围、兼容性与语法验证",
+      "depends_on": [
+        "implement"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/**",
+          ".trellis/spec/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "v0-static"
+        ]
+      },
+      "verification_results": {
+        "v0-static": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-24T11:29:17Z",
+          "command": "v0-suite-comparison-and-syntax",
+          "summary": "模板275/根271通过无新增失败；安装器原29漂移失败不扩大；新增漂移8路径均在白名单；四Hook/JS/差异检查通过"
+        }
+      }
+    },
+    {
+      "id": "carriers",
+      "title": "三平台真实提示载体验证",
+      "status": "completed",
+      "objective": "三平台真实提示载体验证",
+      "depends_on": [
+        "static"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/**",
+          ".trellis/spec/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "v1-carriers"
+        ]
+      },
+      "verification_results": {
+        "v1-carriers": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-24T11:42:05Z",
+          "command": "verify_routing_hints.py",
+          "summary": "57组合三平台真实Hook及Node插件通过；含blocked/dispatch chain且状态只读；V0漂移更正实际7路径，详suite-comparison.json"
+        }
+      }
+    },
+    {
+      "id": "models",
+      "title": "真实模型M1-M7行为观察",
+      "status": "completed",
+      "objective": "真实模型M1-M7行为观察",
+      "depends_on": [
+        "carriers"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/**",
+          ".trellis/spec/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/**",
+          "templates/embedded-c-overlay/AGENTS.md.template",
+          "templates/embedded-c-overlay/.trellis/workflow.md",
+          "templates/embedded-c-overlay/.claude/hooks/session-start.py",
+          "templates/embedded-c-overlay/.codex/hooks/session-start.py",
+          "templates/embedded-c-overlay/.opencode/lib/session-utils.js"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "v2-models",
+          "affected-v0-v1"
+        ]
+      },
+      "verification_results": {
+        "v2-models": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-24T18:17:03Z",
+          "command": "adjudicate_behavior.py",
+          "summary": "Claude真实M1-M7共20分支通过，首次反例保留且有修复复测；其他平台模型not run",
+          "artifact": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/validation-results/v2-results.json"
+        },
+        "affected-v0-v1": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-24T18:17:04Z",
+          "command": "summarize_fixed_checks.py",
+          "summary": "受影响V0/V1、模板275、根271通过；安装器29基线失败身份不扩大；语法及边界通过",
+          "artifact": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/fixed-check-results.json"
+        }
+      }
+    },
+    {
+      "id": "report",
+      "title": "形成验收报告与交接",
+      "status": "completed",
+      "objective": "形成验收报告与交接",
+      "depends_on": [
+        "models"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/**",
+          ".trellis/spec/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/**",
+          "final-report.md"
+        ]
+      },
+      "verification": {
+        "level": "report",
+        "required_checks": [
+          "final-evidence"
+        ],
+        "report_path": "final-report.md"
+      },
+      "verification_results": {
+        "final-evidence": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-24T18:31:48Z",
+          "command": "python -B .trellis/tasks/10-06-0323-tighten-task-creation-consent/research/final_evidence.py",
+          "summary": "standard第二轮唯一阻塞已直接修复，受影响安装器复验完成，开放阻塞0；19模板哈希与7白名单漂移有效；安装器仍29既有失败，无新增缓存拒绝；Claude20分支通过，其他平台模型及真实下游未运行",
+          "artifact": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/final-report.md"
+        }
+      }
+    }
+  ],
+  "approved_fingerprint": "36020e003bf382289047ad9f4742540e326b88dbcea86ac6eae19b3da43eedfb"
+}

@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/main/tooling/python.md", "reason": "质量检查命令矩阵（模板/根双套件、py_compile、真实 CLI）与文本钉住测试清单，check 阶段验证依据"}
+{"file": ".trellis/spec/main/tooling/index.md", "reason": "工具层规范索引：定位质量命令与开发前检查清单"}
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "验收约束：改动仅限模板侧、根目录零变化的判定依据"}
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "失败矩阵(:130)：核对 VERSION/history 零变化与漂移窗口归属 1.4 发布收尾的验收口径"}

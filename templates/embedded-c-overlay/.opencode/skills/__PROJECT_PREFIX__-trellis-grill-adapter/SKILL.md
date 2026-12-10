@@ -5,6 +5,12 @@ description: Connects Trellis brainstorm decision ownership and the upstream gri
 
 # PROJECT_NAME Trellis Grill Adapter
 
+## Execution Method — before planning
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints. Apply Execution Method in workflow.md before resolving a task or invoking this adapter. Direct edit returns to main-session work with relevant conventions and affected checks; no task artifacts, brainstorm/Grill, approval, or agents are required. An old planning pointer does not activate this protocol. A partial override (including skipping a confirmation or agents while retaining a task) changes only that step; the remaining rules below are Trellis defaults. Retain the choice for related continue requests until explicitly changed.
+
+Preserve task state and approval records. A skipped approval does not authorize fabricating plan_approved or running task.py start through an unmet structural gate; do authorized direct work instead. Higher-priority requirements, permissions, safety, truthfulness, and platform limits still apply. Ask only for authorization that is actually missing; restoration requires checking scope/contracts/acceptance/baseline and invalidating stale approval or review evidence.
+
 Keep responsibilities separate: `trellis-brainstorm` owns evidence inspection,
 decision ownership, whether a clarification is needed, convergence, and
 planning-artifact structure. `grill-me` supplies the one-question-at-a-time
@@ -36,10 +42,12 @@ Before asking a question, recompute a decision inventory with four groups:
 
 Ask exactly one highest-value question only when group 4 is non-empty. Use the
 upstream `grill-me` question shape. Do not manufacture a question when groups
-1-3 already resolve the plan; proceed to the final planning summary instead.
+1-3 already resolve the plan; apply the resolved-request exception below, finish the required artifacts, and proceed to the final planning summary instead.
 Implementation approval is a phase-transition gate, not a Grill question.
 
 ## Planning Integration
+
+Only the unoverridden Trellis planning requirements below apply; the user's execution method and partial overrides take priority.
 
 1. Resolve the active task with `task.py current --source`. A main session may
    continue only when the source is its exact `session:*` pointer. Treat
@@ -57,14 +65,15 @@ Implementation approval is a phase-transition gate, not a Grill question.
    the unmodified `grill-me` question format to every unresolved user-owned
    branch. Do not bypass this merely because a task is labeled lightweight.
 3. After each user answer, summarize the resolved decision and immediately
-   persist it in `prd.md`; update `design.md` and `implement.md` when the
-   decision changes design or execution.
+   persist it in `prd.md`; only in Stage B, after the PRD lock or applicable
+   exception below, update `design.md` and `implement.md` when the decision
+   changes design or execution.
 4. Keep facts, explicit user decisions, engineering decisions, assumptions,
    and unresolved user-owned decisions distinguishable in the artifacts.
 5. Resolve every engineering branch before final review. Do not leave wording
    such as "choose during implementation", "A or B", or an unselected
    recommendation in `prd.md`, `design.md`, or `implement.md`. Research and
-   select a safe design when it is an engineering decision; ask the user only
+   select a safe design in Stage B when it is an engineering decision; ask the user only
    when the remaining choice is user-owned.
 6. Treat the review profile separately: use the user's latest explicit
    `light|standard|reinforced|comprehensive|strict` choice; otherwise persist
@@ -93,7 +102,19 @@ Implementation approval is a phase-transition gate, not a Grill question.
    set `plan_approved=true` and run `task.py start`. Approval given before the
    latest summary does not activate the task.
 
+## Stage A / Stage B
+
+Only the unoverridden Trellis planning requirements below apply; the user's execution method and partial overrides take priority.
+
+Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+
+In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+After the decision inventory resolves the user-owned branches, follow this protocol before completing technical design and setting the final readiness markers in Planning Integration steps 7-9. Research remains optional during PRD drafting; persist useful findings in `research/`.
+
 ## Phase Boundary
+
+Only the unoverridden Trellis planning requirements below apply; the user's execution method and partial overrides take priority.
 
 Stay in `planning` or `planning-inline` throughout the interview. Do not edit
 product code, dispatch implementation, or run `task.py start` until the user

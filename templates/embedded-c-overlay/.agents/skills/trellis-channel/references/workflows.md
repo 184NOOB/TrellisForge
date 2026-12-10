@@ -9,19 +9,19 @@ Use when the user says "和 codex/claude 讨论一下", "brainstorm", or "拉一
 进来一起看".
 
 ```bash
-trellis channel create brainstorm-storage-layer --by main \
+python .trellis/bin/trellis channel create brainstorm-storage-layer --by main \
   --task .trellis/tasks/05-XX-storage-adapter
 
-trellis channel spawn brainstorm-storage-layer \
+python .trellis/bin/trellis channel spawn brainstorm-storage-layer \
   --agent architect --provider codex \
   --file .trellis/tasks/05-XX-storage-adapter/prd.md \
   --file .trellis/tasks/05-XX-storage-adapter/design.md \
   --as cx-arch --timeout 30m
 
-trellis channel send brainstorm-storage-layer \
+python .trellis/bin/trellis channel send brainstorm-storage-layer \
   --as main --to cx-arch --text-file /tmp/brainstorm-r1.md
 
-trellis channel wait brainstorm-storage-layer \
+python .trellis/bin/trellis channel wait brainstorm-storage-layer \
   --as main --kind done --from cx-arch --timeout 10m
 ```
 
@@ -60,8 +60,8 @@ not fixed limits.
 
 ```powershell
 $TASK = ".trellis/tasks/05-12-foo"
-trellis channel create impl-foo --task $TASK --by main
-trellis channel spawn impl-foo --agent implement --provider codex --as impl-cx `
+python .trellis/bin/trellis channel create impl-foo --task $TASK --by main
+python .trellis/bin/trellis channel spawn impl-foo --agent implement --provider codex --as impl-cx `
   --cwd (Get-Location) --timeout 30m
 @"
 Active task: $TASK
@@ -70,8 +70,8 @@ Context manifest: implement.jsonl
 验证命令: <任务或工程已经规定的命令>。
 先完成上下文预检: 读取 implement.jsonl 全部有效条目与 prd.md、design.md、implement.md,
 失败则报告 error 并停止,成功后才可写入交付文件。
-"@ | trellis channel send impl-foo --as main --to impl-cx --stdin
-trellis channel wait impl-foo --as main --from impl-cx --kind done,error --timeout 30m
+"@ | python .trellis/bin/trellis channel send impl-foo --as main --to impl-cx --stdin
+python .trellis/bin/trellis channel wait impl-foo --as main --from impl-cx --kind done,error --timeout 30m
 ```
 
 Task PRD, design, execution-plan, Spec, and research bodies are **not**
@@ -87,8 +87,8 @@ Injection".
 
 ```powershell
 $TASK = ".trellis/tasks/05-12-foo"
-trellis channel create check-foo --task $TASK --by main
-trellis channel spawn check-foo --agent check --provider claude --as check-claude `
+python .trellis/bin/trellis channel create check-foo --task $TASK --by main
+python .trellis/bin/trellis channel spawn check-foo --agent check --provider claude --as check-claude `
   --cwd (Get-Location) --timeout 30m
 @"
 Active task: $TASK
@@ -97,8 +97,8 @@ Context manifest: check.jsonl
 已运行的验证与验收项: <任务或工程已经规定的命令/验收>。
 先完成上下文预检: 读取 check.jsonl 全部有效条目与 prd.md、design.md、implement.md,
 失败则报告 error 并停止,成功后才可查看 diff、审查或自修复。
-"@ | trellis channel send check-foo --as main --to check-claude --stdin
-trellis channel wait check-foo --as main --from check-claude --kind done,error --timeout 30m
+"@ | python .trellis/bin/trellis channel send check-foo --as main --to check-claude --stdin
+python .trellis/bin/trellis channel wait check-foo --as main --from check-claude --kind done,error --timeout 30m
 ```
 
 The check worker pulls `check.jsonl` and the required task docs from the
@@ -120,12 +120,12 @@ brief locates the active task and manifest.
 
 ```bash
 TASK=.trellis/tasks/05-12-foo
-trellis channel create cr-feature --by main --ephemeral
+python .trellis/bin/trellis channel create cr-feature --by main --ephemeral
 
-trellis channel spawn cr-feature --agent check \
+python .trellis/bin/trellis channel spawn cr-feature --agent check \
   --cwd "$PWD" --timeout 15m
 
-trellis channel spawn cr-feature --agent check --provider codex --as check-cx \
+python .trellis/bin/trellis channel spawn cr-feature --agent check --provider codex --as check-cx \
   --cwd "$PWD" --timeout 15m
 
 cat > /tmp/cr-brief.md <<EOF
@@ -137,9 +137,9 @@ Context manifest: check.jsonl
 失败则报告 error 并停止,成功后才可查看 diff、审查或自修复。
 EOF
 
-trellis channel send cr-feature --as main --to check --text-file /tmp/cr-brief.md
-trellis channel send cr-feature --as main --to check-cx --text-file /tmp/cr-brief.md
-trellis channel wait cr-feature --as main --kind done --from check,check-cx --all --timeout 15m
+python .trellis/bin/trellis channel send cr-feature --as main --to check --text-file /tmp/cr-brief.md
+python .trellis/bin/trellis channel send cr-feature --as main --to check-cx --text-file /tmp/cr-brief.md
+python .trellis/bin/trellis channel wait cr-feature --as main --kind done --from check,check-cx --all --timeout 15m
 ```
 
 `--all` means every listed worker must emit a matching event.
@@ -147,8 +147,8 @@ trellis channel wait cr-feature --as main --kind done --from check,check-cx --al
 ## Pattern D: One-shot Worker
 
 ```bash
-trellis channel run --provider codex --message "say hi in 3 words" --timeout 1m
-trellis channel run --agent plan --message-file /tmp/plan-question.md --timeout 10m
+python .trellis/bin/trellis channel run --provider codex --message "say hi in 3 words" --timeout 1m
+python .trellis/bin/trellis channel run --agent plan --message-file /tmp/plan-question.md --timeout 10m
 ```
 
 On success, `run` removes the ephemeral channel. On error/timeout/killed, it
@@ -164,10 +164,10 @@ internal changelogs. Read `forum.md` for the full model.
 If the user gives a forum/thread name, restore context yourself:
 
 ```bash
-trellis channel forum <board> --scope global
-trellis channel thread <board> <thread> --scope global --raw
-trellis channel context list <board> --scope global --thread <thread>
-trellis channel messages <board> --scope global --raw --thread <thread>
+python .trellis/bin/trellis channel forum <board> --scope global
+python .trellis/bin/trellis channel thread <board> <thread> --scope global --raw
+python .trellis/bin/trellis channel context list <board> --scope global --thread <thread>
+python .trellis/bin/trellis channel messages <board> --scope global --raw --thread <thread>
 ```
 
 Output a constraint summary, not a transcript dump:

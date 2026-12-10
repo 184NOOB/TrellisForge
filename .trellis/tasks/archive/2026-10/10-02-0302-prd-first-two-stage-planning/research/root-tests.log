@@ -1,0 +1,50 @@
+..............E..............................................................usage: plan.py record [-h] [--task TASK] --check CHECK --result {pass,fail}
+                      --command COMMAND --exit-code EXIT_CODE
+                      --summary SUMMARY [--artifact ARTIFACT]
+                      task_id
+plan.py record: error: the following arguments are required: --summary
+execution plan: revision=1 status=approved tasks=0/2 completed | audit OK (3 events)
+goal: demo goal
+in_progress: discover
+dispatch chain: discover -> edit
+  [ in_progress] discover
+  [     pending] edit  (missing checks: app-build)
+verification recorded: edit/app-build → pass
+plan revision 2 is proposed; reopened terminal report: verify-final
+edit execution-plan.json if needed, then run plan.py validate
+plan 1 frozen under plans/1/; live plan is now 2 (proposed) at .trellis/tasks/demo/plans/2/execution-plan.json
+edit it into the new plan, then run plan.py validate before any further source edit
+execution plan: revision=1 status=approved tasks=0/2 completed | audit OK (2 events)
+goal: demo goal
+next runnable: discover
+dispatch chain: discover -> edit
+  [     pending] discover
+  [     pending] edit  (missing checks: app-build)
+execution plan: revision=1 status=approved tasks=0/2 completed | audit OK (2 events)
+goal: demo goal
+next runnable: discover
+dispatch chain: discover -> edit
+  [     pending] discover
+  [     pending] edit  (missing checks: app-build)
+..................................................................................................................................................................................................
+======================================================================
+ERROR: test_template_contents_registers_new_tests (test_codex_native_wait_contract.TestNativeWaitContractText.test_template_contents_registers_new_tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\.trellis\scripts\tests\test_codex_native_wait_contract.py", line 307, in test_template_contents_registers_new_tests
+    text = TEMPLATE_CONTENTS.read_text(encoding="utf-8")
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\TEMPLATE-CONTENTS.md'
+
+----------------------------------------------------------------------
+Ran 271 tests in 16.593s
+
+FAILED (errors=1)

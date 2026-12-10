@@ -1,0 +1,27 @@
+[
+  {
+    "path": "AGENTS.md.template",
+    "location": "project facts before TRELLIS:START",
+    "reason": "embedded project examples retained"
+  },
+  {
+    "path": ".trellis/spec/shared/{validation,hardware-contracts,repository-layout,index}.md",
+    "location": "seeded facts",
+    "reason": "embedded initial facts and examples retained"
+  },
+  {
+    "path": ".trellis/scripts/common/task_context.py",
+    "location": "line 51 .h extension",
+    "reason": "source file extension recognizer, not a domain instruction"
+  },
+  {
+    "path": ".opencode/agents/trellis-research.md",
+    "location": "line 124 src/include/xxx.h",
+    "reason": "example path, not a hardware/C verification command"
+  },
+  {
+    "path": ".trellis/scripts/tests/",
+    "location": "fixtures and historical negative anchors",
+    "reason": "test evidence, not an injected domain instruction"
+  }
+]

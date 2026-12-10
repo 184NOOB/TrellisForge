@@ -1,0 +1,128 @@
+{
+  "template": {
+    "baseline": [
+      "Ran 275 tests in 8.285s",
+      "OK"
+    ],
+    "review": [
+      "Ran 275 tests in 11.580s",
+      "OK"
+    ],
+    "added": [],
+    "removed": [],
+    "failure_count": 0
+  },
+  "root": {
+    "baseline": [
+      "Ran 271 tests in 8.421s",
+      "OK (skipped=1)"
+    ],
+    "review": [
+      "Ran 271 tests in 9.520s",
+      "OK (skipped=1)"
+    ],
+    "added": [],
+    "removed": [],
+    "failure_count": 0
+  },
+  "installer": {
+    "baseline": [
+      "Ran 67 tests in 90.147s",
+      "FAILED (failures=29)"
+    ],
+    "review": [
+      "Ran 67 tests in 111.810s",
+      "FAILED (failures=29)"
+    ],
+    "added": [],
+    "removed": [],
+    "failure_count": 29,
+    "all_failure_blocks_mention_live_drift": false
+  },
+  "baseline_matches_head": [
+    {
+      "file": ".trellis/workflow.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".claude/hooks/session-start.py",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".codex/hooks/session-start.py",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/lib/session-utils.js",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/commands/trellis/start.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/skills/trellis-brainstorm/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": "AGENTS.md.template",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".agents/skills/trellis-finish-work/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/skills/trellis-finish-work/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/skills/trellis-check/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".codex/hooks/inject-workflow-state.py",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".claude/hooks/inject-workflow-state.py",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/skills/trellis-before-dev/SKILL.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/commands/trellis/continue.md",
+      "baseline_equals_HEAD": true
+    },
+    {
+      "file": ".opencode/commands/trellis/finish-work.md",
+      "baseline_equals_HEAD": true
+    }
+  ],
+  "V1": {
+    "case_count": 57,
+    "checks": 369,
+    "failed": [],
+    "case_stamp": "84928500",
+    "log": "review-routing-rendered-normal.txt",
+    "fixture_rendering_fix_verified": true
+  }
+}

@@ -5,8 +5,22 @@ description: Applies the task-selected light, standard, reinforced, comprehensiv
 
 # Project Trellis Review Profiles
 
+## Execution Method — before task or profile selection
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints. Apply the workflow's Execution Method first, before reading a task PRD or defaulting to standard. Direct edit is not inline and does not enter the matrix below: the main session reviews the actual change and runs affected checks without automatic agents or task artifacts. An explicit no-agent partial override keeps the task and stored review level but puts implementation/review in the main session; do not lower the profile to light or invoke its independence loop. Other unoverridden steps remain applicable. These choices persist for related follow-ups until explicitly changed.
+
+Dispatch a reviewer only when the user explicitly requests independent review of this change. Quality requirements (layering, reliability, maintainability, extensibility), requests to check or test, an old task pointer or review level, auto/inline settings, and loading a Skill give no such authorization. Without that request, report the main session's checks and finish without offering independent review. If the user cancels review, keep subsequent patches, continuation, and wrap-up in the main session. Existing authorization covers only the requested scope.
+
+For separately authorized independent review during direct edit, freeze this request's baseline, explicit scope, before/after diff, relevant Specs, and validation commands/results. Use an available ordinary platform agent with read-only review, no further dispatch, and no task-write boundaries. Do not invoke task-bound trellis-check, pass an Active task prelude or old PRD/check.jsonl, borrow/create a task, or substitute channel workers. If ordinary agents are unavailable, report missing independence; main-session checks cannot count as an independent pass. This authorization opens only review, not the rest of Trellis.
+
+Keep task state/approval records intact. Explicit restoration requires checking scope, contracts, acceptance criteria, and baseline against old approval/review evidence; stored true is not proof of validity after material changes. Higher-priority requirements, permissions, safety, truthfulness, and platform hard limits still apply; never invent approval or bypass a structural gate. Do not repeat requests for authorization already validly given.
+
+The remaining profiles, dispatch requirements, and approval steps apply only where the user has not overridden them.
+
+Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
+
 Read the active task's `prd.md`. For `light`, use this project Skill by
-itself with applicable embedded C project Specs; do not load the bundled generic
+itself with applicable project Specs; do not load the bundled generic
 `trellis-check` Skill. For `standard`, `reinforced`, `comprehensive`, and
 `strict`, use this Skill as the profile contract for the independent
 `trellis-check` agent.
@@ -28,20 +42,22 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 ## Scope Definitions
 
 - `changed-scope`: the actual task diff, listed untracked task files, changed
-  files, public headers, immediate call sites, and directly applicable fast
+  files, public interfaces, immediate call sites, and directly applicable fast
   checks.
 - `affected-scope`: the complete task change set, affected modules, public
-  headers, direct call sites, one dependency hop, every acceptance criterion,
+  interfaces, direct call sites, one dependency hop, every acceptance criterion,
   and the Specs and tests proven relevant by impact evidence. Do not expand to
   unrelated modules without evidence.
 - `full-scope`: the complete task change set, all affected packages or
-  embedded C tool layers, applicable Specs, cross-layer contracts, tests,
+  project tool layers, applicable Specs, cross-layer contracts, tests,
   installer checks, and the downstream-validation records required for release
   template changes. It still excludes repository areas with no impact
   relationship to the task; full-scope is not an indiscriminate whole-repository
   scan.
 
 ## Profile Matrix
+
+Trellis defaults only, after applying the execution method and partial overrides above.
 
 | Level | Scope | Independent review after implementation | After a blocking-fix round | Extra commit-ready review |
 |---|---|---|---|---|
@@ -56,25 +72,26 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 - Run one main-session review after implementation and before commit.
 - Do not dispatch an independent `trellis-check` agent.
 - Do not load the bundled generic `trellis-check` Skill; it contains
-  cross-project Web assumptions that are not authoritative for this embedded C project.
+  cross-project Web assumptions that are not authoritative for this project.
 - Read `prd.md`, acceptance criteria, `design.md` / `implement.md` when
-  present, and the affected package plus shared embedded C project Specs.
+  present, and the affected package plus shared project Specs.
 - Use changed-scope: tracked diff, listed untracked task files, changed files,
-  public headers, immediate call sites, and directly applicable fast checks.
+  public interfaces, immediate call sites, and directly applicable fast checks.
 - Trace each acceptance criterion to implementation or validation evidence.
 - Check layering, error handling, and boundary conditions. When affected,
-  explicitly check ISR boundedness, DMA buffer ownership, shared state,
-  scheduler blocking, persistent-state restore order, fixed hardware
-  contracts, Flash layout, and protocol compatibility.
-- Run only project-defined affected fast tests, static checks, and target builds.
-  Report static checks, tests, target builds, and hardware validation separately as
-  pass/fail/not run/not applicable with reasons; never invent generic Web checks.
+  explicitly check the risk categories defined by project Specs: concurrency,
+  resource lifetimes, platform/OS contracts, and release compatibility.
+- Run only project-defined affected fast tests, static checks, and project-defined builds.
+  Report static checks, tests, project-defined builds, and target validation separately as
+  pass/fail/not run/not applicable with reasons; never invent project-undefined checks.
 - After a fix, rerun only failed or directly affected checks; do not repeat a
   complete light review unless the task scope materially changes.
 - Report the selected level, changed-scope, findings by severity, acceptance
   evidence, checks not run, and residual risks.
 
 ## Standard
+
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
 
 - Run exactly one independent review after implementation whenever the
   platform can dispatch a `trellis-check` agent. Codex inline mode keeps
@@ -85,7 +102,7 @@ Never rely on numeric comparison; each profile below is defined explicitly.
   and read every other relevant Spec. The manifest is a starting point, not
   proof that unlisted applicable Specs can be skipped.
 - Use affected-scope: inspect the complete task diff, affected modules, public
-  headers, direct call sites, and one dependency hop. Do not scan the entire
+  interfaces, direct call sites, and one dependency hop. Do not scan the entire
   repository or unrelated Spec tree without evidence that broader scope is
   affected.
 - Include untracked task files from `research/task-change-manifest.md` and
@@ -95,7 +112,7 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 - Trace every acceptance criterion to implementation or validation evidence.
   Check layering, error handling, boundary conditions, and test coverage.
 - Run relevant module tests, static checks, and available builds. Report checks
-  not run and keep build evidence distinct from hardware validation.
+  not run and keep build evidence distinct from target validation.
 - Fix clear in-scope findings directly. After fixes, the main session reruns
   affected checks; do not start another complete independent review unless the
   task scope materially changes.
@@ -103,6 +120,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
   residual risks.
 
 ## Reinforced
+
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
 
 - Use affected-scope exactly as defined in `Standard`.
 - Run an independent review after implementation whenever the platform can
@@ -124,6 +143,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 
 ## Comprehensive
 
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
+
 - Use full-scope as defined in `Scope Definitions`; full-scope still requires
   impact evidence and is not an indiscriminate whole-repository scan.
 - Run an independent full-scope review after implementation whenever the
@@ -139,6 +160,8 @@ Never rely on numeric comparison; each profile below is defined explicitly.
 - Report the review round number and stage as in the Report Contract.
 
 ## Strict
+
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
 
 - Use full-scope for every independent review round.
 - Allow reviews after significant implementation batches and run the first
@@ -260,6 +283,8 @@ fresh commit-ready final review even when nothing materially changed.
 
 ## Independence And Degradation
 
+Apply only unoverridden Trellis review steps; direct edit and explicit no-agent choices use the main session as described above.
+
 - Every independent review round uses a freshly dispatched `trellis-check`
   agent on Claude Code and Codex paths that support sub-agent dispatch; do not
   resume a previous reviewer's session.
@@ -291,7 +316,7 @@ a previous round's "fixed" note is not zero-blocking evidence for now.
 ## Common Baseline
 
 - Inspect the real tracked Git diff, listed untracked task files, and task artifacts.
-- Never report an unrun build, test, or hardware validation as passed.
+- Never report an unrun build, test, or target validation as passed.
 - Preserve unrelated user changes and stay inside task scope.
 - Treat blocking correctness, safety, or acceptance failures as blocking under
   every profile.

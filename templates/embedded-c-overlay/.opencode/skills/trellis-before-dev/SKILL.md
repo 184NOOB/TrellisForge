@@ -5,7 +5,9 @@ description: "Discovers and injects project-specific coding guidelines from .tre
 
 Read the relevant development guidelines before starting your task.
 
-Execute these steps:
+First apply Execution Method in workflow.md: the user's latest explicit instructions override Trellis workflow defaults and procedural constraints. In direct edit, read only the relevant project conventions/Specs (use package indexes as needed), preserve existing changes, and run affected real checks. Do not require or load a task PRD/design/implement/check.jsonl, create/activate a task, invoke planning/approval, or dispatch agents. This remains true for related continue requests and existing task pointers. Update Specs only when a reusable convention or contract changes. Partial overrides skip only their named steps; other unoverridden requirements remain.
+
+For the remaining Trellis workflow, execute these steps:
 
 1. **Read current task artifacts**:
    - `prd.md` for requirements and acceptance criteria
@@ -37,4 +39,4 @@ Execute these steps:
 
 7. Understand the coding standards and patterns you need to follow, then proceed with your development plan.
 
-This step is **mandatory** before writing any code.
+Read relevant development conventions before writing code; task-artifact prerequisites are mandatory only for unoverridden Trellis work, never direct edit.

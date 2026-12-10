@@ -10,7 +10,7 @@
 
 ## 低风险项
 
-- **R2-1**：`format_status(task_dir)` 在不传 `repo_root` 时，会以任务目录而非仓库根目录计算最终报告 artifact key，可能将已通过 `record --artifact final-report.md` 登记的报告显示为“未注册”。当前 CLI 与 Hook 调用均传入 `repo_root`，正常工作流不受影响；建议后续补充无参调用测试或调整 API 默认值。
+- **R2-1（1.4 已修复）** 下游模板的 `format_status` 要求显式提供仓库根目录。CLI、Hook 和报告登记使用同一个相对路径基准。
 - **R2-2**：README 中曾将提示契约测试数量写成 23，但当前模板测试实际为 15 项；不影响运行时逻辑，但会造成维护者对覆盖范围的误判。
 
 ## 验证

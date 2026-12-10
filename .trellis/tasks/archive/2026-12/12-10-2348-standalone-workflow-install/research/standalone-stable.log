@@ -1,0 +1,10 @@
+C:\Users\10671\AppData\Local\Temp\tf-test-zi6f14fw\release
+test_existing_forge_uses_upgrade_path (test_overlay_tools.StandaloneInstallTests.test_existing_forge_uses_upgrade_path) ... ok
+test_existing_project_conflict_backup_rollback_and_retry (test_overlay_tools.StandaloneInstallTests.test_existing_project_conflict_backup_rollback_and_retry) ... ok
+test_fresh_install_rejects_link_and_rolls_back_initial_workspace (test_overlay_tools.StandaloneInstallTests.test_fresh_install_rejects_link_and_rolls_back_initial_workspace) ... ok
+test_fresh_install_runs_local_cli_tasks_and_platform_hooks (test_overlay_tools.StandaloneInstallTests.test_fresh_install_runs_local_cli_tasks_and_platform_hooks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 66.556s
+
+OK

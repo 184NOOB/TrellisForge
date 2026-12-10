@@ -6,9 +6,8 @@
 ## 更新前
 
 1. 确认目标仓库 Git 工作区状态并保存当前差异。
-2. 先运行 `trellis update --dry-run`，查看上游将修改的文件。
-3. 若 Trellis 版本变化，使用 `--create-new` 或等价方式取得上游新文件，
-   再逐项比较和合并；禁止使用整体 `--force` 覆盖项目定制。
+2. 从目标 Forge 版本的发布根运行 `tools/update-embedded-c-overlay.ps1 -TargetRoot <项目根>` 预检，检查冲突报告及备份范围后加 `-Apply`。
+3. Forge 1.4 随包提供基于 Trellis 0.6.10 的运行时。目标工程使用 `python .trellis/bin/trellis`，后续上游基线随 Forge 版本交付。
 
 ## 受保护的项目定制
 
@@ -31,9 +30,10 @@
 ```powershell
 python -B ./.trellis/scripts/tests/test_planning_gate.py
 python -B ./.trellis/scripts/tests/test_active_task_session_isolation.py
-python -m py_compile .claude/hooks/*.py .codex/hooks/*.py
+$hooks = @(Get-ChildItem .claude/hooks,.codex/hooks -File -Filter *.py | ForEach-Object { $_.FullName })
+python -m py_compile $hooks
 git diff --check
 ```
 
 最后创建一个小型文档任务做规划、审批、`task.py start`、代理派发和 Hook 注入
-冒烟验证，再接受上游更新。
+冒烟验证，再接受本次升级。

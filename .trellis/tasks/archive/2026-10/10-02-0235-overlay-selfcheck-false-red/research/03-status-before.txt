@@ -1,0 +1,96 @@
+# status-before capture — task 10-02-0235-overlay-selfcheck-false-red
+
+Captured before any source edit (revision=1 approved, baseline in_progress).
+Section [1] is the implement.md batch 0.6 literal command; sections [2] and [3]
+exercise the template copy of common/execution_plan.py that R4 changes.
+
+## [1] root plan.py status (literal batch 0.6 command)
+command: python -B .trellis/scripts/plan.py --task .trellis/tasks/10-02-0235-overlay-selfcheck-false-red status
+exit: 0
+```
+execution plan: revision=1 status=approved tasks=0/7 completed | audit OK (3 events)
+goal: 在发布模板内修掉四处「只在 Forge 源树/本机成立」的隐含主语缺陷：TEMPLATE-CONTENTS 登记断言加 skip 守卫、删除 .opencode/package.json 存在性断言、硬编码 D:/node 路径换三级候选解析、format_status 的 repo_root 改为必传并加回归锁；只改 4 个模板文件，不碰根目录自用实现与任何版本资产。
+in_progress: baseline
+dispatch chain: baseline -> fix-contents-skip -> fix-packagejson-assert -> fix-hardcoded-npm-path -> fix-format-status-repo-root -> downstream-parity -> verify-final
+  [ in_progress] baseline  (missing checks: pycache-cleaned, installer-baseline-green, template-baseline-271-ok, root-baseline-271-1error, status-before-captured)
+  [     pending] fix-contents-skip  (missing checks: py-compile-codex-wait, template-suite-271-ok)
+  [     pending] fix-packagejson-assert  (missing checks: py-compile-opencode-contract, template-suite-271-ok)
+  [     pending] fix-hardcoded-npm-path  (missing checks: py-compile-opencode-contract, template-suite-271-ok, node-global-zero-hit)
+  [     pending] fix-format-status-repo-root  (missing checks: py-compile-execution-plan, py-compile-dispatch-chain, template-suite-273-ok, repo-root-or-zero-hit, status-output-byte-identical)
+  [     pending] downstream-parity  (missing checks: downstream-three-modules-green, contents-test-skipped-not-passed, temp-dir-removed)
+  [     pending] verify-final  (missing checks: root-zero-diff, write-boundary-audit, root-suite-baseline-identical, installer-drift-attributable, template-suite-273-ok, hardcoded-path-zero-hit, diff-check, py-compile-all, final-report-written; missing final-report.md file)
+```
+
+## [2] template plan.py status (real CLI path of template format_status; cwd=repo root)
+command: python -B templates/embedded-c-overlay/.trellis/scripts/plan.py --task .trellis/tasks/10-02-0235-overlay-selfcheck-false-red status
+exit: 0
+```
+execution plan: revision=1 status=approved tasks=0/7 completed | audit OK (3 events)
+goal: 在发布模板内修掉四处「只在 Forge 源树/本机成立」的隐含主语缺陷：TEMPLATE-CONTENTS 登记断言加 skip 守卫、删除 .opencode/package.json 存在性断言、硬编码 D:/node 路径换三级候选解析、format_status 的 repo_root 改为必传并加回归锁；只改 4 个模板文件，不碰根目录自用实现与任何版本资产。
+in_progress: baseline
+dispatch chain: baseline -> fix-contents-skip -> fix-packagejson-assert -> fix-hardcoded-npm-path -> fix-format-status-repo-root -> downstream-parity -> verify-final
+  [ in_progress] baseline  (missing checks: pycache-cleaned, installer-baseline-green, template-baseline-271-ok, root-baseline-271-1error, status-before-captured)
+  [     pending] fix-contents-skip  (missing checks: py-compile-codex-wait, template-suite-271-ok)
+  [     pending] fix-packagejson-assert  (missing checks: py-compile-opencode-contract, template-suite-271-ok)
+  [     pending] fix-hardcoded-npm-path  (missing checks: py-compile-opencode-contract, template-suite-271-ok, node-global-zero-hit)
+  [     pending] fix-format-status-repo-root  (missing checks: py-compile-execution-plan, py-compile-dispatch-chain, template-suite-273-ok, repo-root-or-zero-hit, status-output-byte-identical)
+  [     pending] downstream-parity  (missing checks: downstream-three-modules-green, contents-test-skipped-not-passed, temp-dir-removed)
+  [     pending] verify-final  (missing checks: root-zero-diff, write-boundary-audit, root-suite-baseline-identical, installer-drift-attributable, template-suite-273-ok, hardcoded-path-zero-hit, diff-check, py-compile-all, final-report-written; missing final-report.md file)
+```
+
+## [3] in-process real call paths of template common/execution_plan.py
+driver: C:/Users/10671/AppData/Local/Temp/opencode/capture_calls.py
+exit: 0
+```
+=== format_status(task_dir, repo_root) ===
+execution plan: revision=1 status=approved tasks=0/7 completed | audit OK (3 events)
+goal: 在发布模板内修掉四处「只在 Forge 源树/本机成立」的隐含主语缺陷：TEMPLATE-CONTENTS 登记断言加 skip 守卫、删除 .opencode/package.json 存在性断言、硬编码 D:/node 路径换三级候选解析、format_status 的 repo_root 改为必传并加回归锁；只改 4 个模板文件，不碰根目录自用实现与任何版本资产。
+in_progress: baseline
+dispatch chain: baseline -> fix-contents-skip -> fix-packagejson-assert -> fix-hardcoded-npm-path -> fix-format-status-repo-root -> downstream-parity -> verify-final
+  [ in_progress] baseline  (missing checks: pycache-cleaned, installer-baseline-green, template-baseline-271-ok, root-baseline-271-1error, status-before-captured)
+  [     pending] fix-contents-skip  (missing checks: py-compile-codex-wait, template-suite-271-ok)
+  [     pending] fix-packagejson-assert  (missing checks: py-compile-opencode-contract, template-suite-271-ok)
+  [     pending] fix-hardcoded-npm-path  (missing checks: py-compile-opencode-contract, template-suite-271-ok, node-global-zero-hit)
+  [     pending] fix-format-status-repo-root  (missing checks: py-compile-execution-plan, py-compile-dispatch-chain, template-suite-273-ok, repo-root-or-zero-hit, status-output-byte-identical)
+  [     pending] downstream-parity  (missing checks: downstream-three-modules-green, contents-test-skipped-not-passed, temp-dir-removed)
+  [     pending] verify-final  (missing checks: root-zero-diff, write-boundary-audit, root-suite-baseline-identical, installer-drift-attributable, template-suite-273-ok, hardcoded-path-zero-hit, diff-check, py-compile-all, final-report-written; missing final-report.md file)
+=== format_status(task_dir, repo_root, verbose=False) ===
+execution plan: revision=1 status=approved tasks=0/7 completed | audit OK (3 events)
+goal: 在发布模板内修掉四处「只在 Forge 源树/本机成立」的隐含主语缺陷：TEMPLATE-CONTENTS 登记断言加 skip 守卫、删除 .opencode/package.json 存在性断言、硬编码 D:/node 路径换三级候选解析、format_status 的 repo_root 改为必传并加回归锁；只改 4 个模板文件，不碰根目录自用实现与任何版本资产。
+in_progress: baseline
+dispatch chain: baseline -> fix-contents-skip -> fix-packagejson-assert -> fix-hardcoded-npm-path -> fix-format-status-repo-root -> downstream-parity -> verify-final
+=== plan_breadcrumb(repo_root, task_dir) ===
+<execution-plan>
+execution plan: revision=1 status=approved tasks=0/7 completed | audit OK (3 events)
+goal: 在发布模板内修掉四处「只在 Forge 源树/本机成立」的隐含主语缺陷：TEMPLATE-CONTENTS 登记断言加 skip 守卫、删除 .opencode/package.json 存在性断言、硬编码 D:/node 路径换三级候选解析、format_status 的 repo_root 改为必传并加回归锁；只改 4 个模板文件，不碰根目录自用实现与任何版本资产。
+in_progress: baseline
+dispatch chain: baseline -> fix-contents-skip -> fix-packagejson-assert -> fix-hardcoded-npm-path -> fix-format-status-repo-root -> downstream-parity -> verify-final
+</execution-plan>
+=== plan_protocol_block(repo_root, task_dir) ===
+## Trellis execution plan protocol
+- State files: `.trellis/tasks/10-02-0235-overlay-selfcheck-false-red/execution-plan.json` + `.trellis/tasks/10-02-0235-overlay-selfcheck-false-red/execution-events.jsonl`.
+- plan.py is the ONLY sanctioned state advancer; never hand-edit task statuses.
+- Advance with: `python .trellis/scripts/plan.py --task "<task-path>" <command>` (validate/status/start/record/done/block/revise/sequel).
+- Verification is two-level: `minimal` = record every declared `required_checks` result (no phase Markdown, no mandatory raw logs); `report` = the single terminal acceptance phase that also writes `final-report.md` and registers it via `record --artifact`.
+- Small patch (hard rule): the user explicitly calling this a small patch (小修) or saying not to use plan.py wins; otherwise all four objective gates must hold — acceptance unchanged (or only user-confirmed-obsolete limits removed), small and single-module without architecture change, no new phase split, and PRD/design not synced by default (a Spec is written only for a convention that will recur). A small patch edits code, runs the affected checks, and never runs `revise`, adds a phase, or opens a task.
+
+Approved at revision 1. Current in_progress: baseline; next runnable: (none).
+Per phase loop: `start <id>` → batch read / batch edit / batch check inside scope.write → `record <id> --check <declared-check> --result pass|fail --command <command-id> --exit-code <number> --summary "<short text>" [--artifact <task-relative-path>]` for every declared required check → `done <id>`. Do not write per-phase Markdown and do not reformat full command output; record results only.
+Chain duty: one execution round covers the whole remaining chain, not one phase. After each `done`, continue with the next runnable phase until the terminal report phase is done. A dispatched sub-agent must not return to the main session after a single phase; return early only via `block <id> --reason "..."` plus a structured failure report, or via context-budget exhaustion after `record`/`done` of the current phase (then list the remaining runnable phases). A silent empty return is a protocol violation. When the main session is the implementer (Codex inline, or because the user explicitly asked it to implement or to write the plan first), the same chain duty and the same failure reporting apply to it.
+The terminal level=report phase additionally: confirm all dependencies completed, run and record every declared final check, write `.trellis/tasks/10-02-0235-overlay-selfcheck-false-red/final-report.md` summarizing changed files, phase results, check results, skipped items, and known risks, then `record` it with `--artifact final-report.md` before `done`.
+A recorded fail is permanent for the revision — done refuses; recover with `block <id> --reason "..."` (this is also how failures are audited; there is no separate failed state) → `revise --reason "..."` → edit → `validate`. Read-only work (search/analysis) needs no task lock, but each edit-bearing phase does.
+A small in-scope fix stays in the current phase (batch edit → record → done); do not `revise` and do not open a sequel for it. Blocking review/implementation fixes default to this small-patch path; only work too large, messy and complex to fit it justifies an in-place `revise --reason "..."` (a sequel is refused while any phase is open).
+Note: `record --result pass` is your attestation of a run you actually performed; plan.py never executes checks, and independent verification stays with the Phase 2.2 review/check stage.
+
+execution plan: revision=1 status=approved tasks=0/7 completed | audit OK (3 events)
+goal: 在发布模板内修掉四处「只在 Forge 源树/本机成立」的隐含主语缺陷：TEMPLATE-CONTENTS 登记断言加 skip 守卫、删除 .opencode/package.json 存在性断言、硬编码 D:/node 路径换三级候选解析、format_status 的 repo_root 改为必传并加回归锁；只改 4 个模板文件，不碰根目录自用实现与任何版本资产。
+in_progress: baseline
+dispatch chain: baseline -> fix-contents-skip -> fix-packagejson-assert -> fix-hardcoded-npm-path -> fix-format-status-repo-root -> downstream-parity -> verify-final
+  [ in_progress] baseline  (missing checks: pycache-cleaned, installer-baseline-green, template-baseline-271-ok, root-baseline-271-1error, status-before-captured)
+  [     pending] fix-contents-skip  (missing checks: py-compile-codex-wait, template-suite-271-ok)
+  [     pending] fix-packagejson-assert  (missing checks: py-compile-opencode-contract, template-suite-271-ok)
+  [     pending] fix-hardcoded-npm-path  (missing checks: py-compile-opencode-contract, template-suite-271-ok, node-global-zero-hit)
+  [     pending] fix-format-status-repo-root  (missing checks: py-compile-execution-plan, py-compile-dispatch-chain, template-suite-273-ok, repo-root-or-zero-hit, status-output-byte-identical)
+  [     pending] downstream-parity  (missing checks: downstream-three-modules-green, contents-test-skipped-not-passed, temp-dir-removed)
+  [     pending] verify-final  (missing checks: root-zero-diff, write-boundary-audit, root-suite-baseline-identical, installer-drift-attributable, template-suite-273-ok, hardcoded-path-zero-hit, diff-check, py-compile-all, final-report-written; missing final-report.md file)
+```

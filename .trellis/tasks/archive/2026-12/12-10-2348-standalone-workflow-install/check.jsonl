@@ -1,0 +1,4 @@
+{"file":".trellis/spec/main/tooling/powershell.md","reason":"安装预检、备份和回滚"}
+{"file":".trellis/spec/main/tooling/overlay-upgrade.md","reason":"收据、清单与历史兼容"}
+{"file":".trellis/spec/main/tooling/templates-and-docs.md","reason":"发布内容和文档归属"}
+{"file":".trellis/spec/shared/validation.md","reason":"真实安装与验证记录"}

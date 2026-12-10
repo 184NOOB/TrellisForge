@@ -659,8 +659,8 @@ or when a precise uncached line is required.
 
 - Do not stage/commit/push/fetch, merge/rebase, switch branches/worktrees, or change Trellis task lifecycle state
 - Follow all dev specs injected above
-- Do not invent generic Web lint/type-check commands for this embedded C project
-- Keep static checks, target builds, and user-only hardware validation distinct; report every unavailable check with a reason
+- Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
+- Keep static checks, project-defined builds, and user-confirmed target validation distinct; report every unavailable check with a reason
 - Report list of modified/created files when done"""
 
 
@@ -715,7 +715,7 @@ follows the selected review profile and the task's evidence invalidation rules.
 
 - Follow the finding-handling boundary above; never silently rewrite report-only findings.
 - Do not stage/commit/push/fetch, merge/rebase, switch branches/worktrees, or change Trellis task lifecycle state
-- Do not invent generic Web lint/type-check commands for this embedded C project"""
+- Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`."""
 
 
 def build_finish_prompt(original_prompt: str, context: str) -> str:
@@ -747,7 +747,7 @@ Finish checklist and requirements:
    - If new pattern/convention found: read target spec file → update it → update index.md if needed
    - If infra/cross-layer change: follow the 7-section mandatory template from update-spec.md
    - If pure code fix with no new patterns: skip this step
-4. **Run final checks** - Execute relevant tests, static checks, and available target builds; list hardware validation separately
+4. **Run final checks** - Execute relevant tests, static checks, and available project-defined builds; list target validation separately
 5. **Confirm ready** - Ensure acceptance evidence and remaining risks are ready for the main session's commit plan
 
 ## Important Constraints
@@ -759,7 +759,7 @@ Finish checklist and requirements:
 - Verify all acceptance criteria in prd.md are met
 - Verify design.md and implement.md constraints when those files are present
 - Do not stage/commit/push/fetch, merge/rebase, switch branches/worktrees, or change Trellis task lifecycle state
-- Do not invent generic Web lint/type-check commands for this embedded C project"""
+- Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`."""
 
 
 

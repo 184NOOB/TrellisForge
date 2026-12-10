@@ -129,6 +129,57 @@ REQUIRED_GENERIC_SKILLS = (
 # files. They must be covered by the managed ``.opencode/.gitignore``.
 LOCAL_ONLY_UPSTREAM_PATHS = (".opencode/package.json",)
 
+# Ordered locator for the upstream @mindfoldhq/trellis install used by the
+# Node collector-parity probe. Never invents a path: when nothing resolves,
+# the probe skips (see test_collector_path_parity) instead of faking a pass.
+_UPSTREAM_PKG_SUBPATH = ("dist", "configurators", "opencode.js")
+_UPSTREAM_RESOLVE_TIMEOUT = 30
+
+
+def _upstream_pkg_candidates() -> list[str]:
+    """Ordered candidate dirs for an installed upstream @mindfoldhq/trellis.
+
+    Never raises and never invents a path: an unresolvable upstream simply
+    yields fewer candidates, and the caller skips instead of faking a pass.
+    """
+    out: list[str] = []
+
+    def _push(p: str) -> None:
+        if p and p not in out:
+            out.append(p)
+
+    _push(os.environ.get("TRELLIS_UPSTREAM_PKG_DIR", "").strip())
+
+    npm = shutil.which("npm")
+    if npm:
+        try:
+            r = subprocess.run(
+                [npm, "root", "-g"], capture_output=True, text=True,
+                encoding="utf-8", errors="replace",
+                timeout=_UPSTREAM_RESOLVE_TIMEOUT,
+            )
+        except (OSError, subprocess.SubprocessError, TimeoutError):
+            r = None
+        if r is not None and r.returncode == 0 and r.stdout.strip():
+            _push(str(Path(r.stdout.strip()) / "@mindfoldhq" / "trellis"))
+
+    if _NODE is not None:
+        try:
+            r = subprocess.run(
+                [_NODE, "-e",
+                 "process.stdout.write("
+                 "require.resolve('@mindfoldhq/trellis/package.json'))"],
+                capture_output=True, text=True, encoding="utf-8",
+                errors="replace", timeout=_UPSTREAM_RESOLVE_TIMEOUT,
+                cwd=str(TEMPLATE_ROOT),
+            )
+        except (OSError, subprocess.SubprocessError, TimeoutError):
+            r = None
+        if r is not None and r.returncode == 0 and r.stdout.strip():
+            _push(str(Path(r.stdout.strip()).parent))
+
+    return out
+
 
 def _read(rel: str) -> str:
     path = TEMPLATE_ROOT / rel
@@ -157,19 +208,19 @@ class OpenCodeClosureStaticTests(unittest.TestCase):
             " process.stdout.write(JSON.stringify([...m.collectOpenCodeTemplates().keys()]));"
             "}).catch(e => { console.error(String(e)); process.exit(1); });"
         )
-        pkg_entry = "D:/node/node_global/node_modules/@mindfoldhq/trellis"
-        candidates = [pkg_entry]
+        candidates = _upstream_pkg_candidates()
         result = None
         for base in candidates:
             probe = subprocess.run(
-                [_NODE, "-e", script, str((Path(base) / "dist/configurators/opencode.js").as_posix())],
+                [_NODE, "-e", script,
+                 Path(base).joinpath(*_UPSTREAM_PKG_SUBPATH).as_posix()],
                 capture_output=True, text=True, encoding="utf-8", timeout=60,
             )
             if probe.returncode == 0:
                 result = probe
                 break
         if result is None:
-            self.skipTest("upstream @mindfoldhq/trellis 0.6.10 not installed here; "
+            self.skipTest("upstream @mindfoldhq/trellis not found on this machine; "
                           "collector parity not run (roots above were checked)")
             return
         collector_paths = json.loads(result.stdout)
@@ -186,14 +237,13 @@ class OpenCodeClosureStaticTests(unittest.TestCase):
     def test_local_package_json_is_gitignored_not_delivered(self) -> None:
         # 1.3: the dependency manifest is a local, machine-generated artifact
         # (`npm install @opencode-ai/plugin`), not an official template file.
-        # The managed gitignore must keep it (and its lockfile) out of git.
+        # The managed gitignore must keep it (and its lockfile) out of git in
+        # the downstream repo. The "not delivered as a template file" half is
+        # guaranteed Forge-side by tests/test_overlay_tools.py; this test only
+        # owns the contract that holds downstream.
         lines = {line.strip() for line in _read(".opencode/.gitignore").splitlines()}
         self.assertIn("package.json", lines)
         self.assertIn("package-lock.json", lines)
-        self.assertFalse(
-            (OPENCODE / "package.json").exists(),
-            "the OpenCode dependency manifest must not ship as a template file",
-        )
 
     def test_plugins_have_only_one_default_export(self) -> None:
         pattern = re.compile(r"^export\s+(?!default)", re.M)
@@ -278,7 +328,7 @@ class OpenCodeClosureStaticTests(unittest.TestCase):
         self.assertNotIn("TypeCheck: Passed", text)
         self.assertNotIn("fix them directly. Re-run project checks", text)
         self.assertIn("not applicable", text)
-        self.assertIn("hardware validation", text.lower())
+        self.assertIn("target validation", text.lower())
 
     def test_no_stale_semantics_anywhere_in_opencode_tree(self) -> None:
         for path in OPENCODE.rglob("*"):

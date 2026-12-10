@@ -1,0 +1,30 @@
+{
+  "id": "standalone-workflow-install",
+  "name": "standalone-workflow-install",
+  "title": "TrellisForge 自行发布完整工作流并直接安装到新工程",
+  "description": "",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": "main",
+  "priority": "P2",
+  "creator": "Noob184",
+  "assignee": "Noob184",
+  "createdAt": "2026-12-10",
+  "completedAt": "2026-12-11",
+  "branch": null,
+  "base_branch": "master",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "10-02-0134-trellisforge-1-4-upgrade",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "review_level": "standard",
+    "planning_ready": "true",
+    "plan_approved": "true"
+  }
+}

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import sys
+import tomllib
 import unittest
 
 
@@ -31,6 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from common.planning_gate import VALID_REVIEW_LEVELS  # noqa: E402
+from test_codex_native_wait_contract import run_step
 
 LEVELS = ("light", "standard", "reinforced", "comprehensive", "strict")
 
@@ -122,6 +124,62 @@ def _section(text: str, heading: str) -> str:
 
 
 class ReviewProfileContractTests(unittest.TestCase):
+    def test_direct_edit_review_authorization_precedes_profile_selection(self) -> None:
+        workflow = _read(WORKFLOW)
+        routing = workflow.split("### Execution Method", 1)[1].split("\n### ", 1)[0]
+        surfaces = {WORKFLOW: routing}
+        generic_check = TEMPLATE_ROOT / ".opencode/skills/trellis-check/SKILL.md"
+        for path, task_entry in (
+            (REVIEW_SKILL, "Read the active task's"),
+            (OPENCODE_REVIEW_SKILL, "Read the active task's"),
+            (generic_check, "Project-scoped quality verification"),
+        ):
+            surfaces[path] = _read(path).split(task_entry, 1)[0]
+
+        for path, entry in surfaces.items():
+            with self.subTest(path=path):
+                gate = entry.index("only when the user explicitly requests independent review of this change")
+                route = entry.index("ordinary platform agent")
+                self.assertLess(gate, route)
+                before_dispatch = entry[gate:route]
+                for clause in (
+                    "Quality requirements", "requests to check or test",
+                    "old task pointer or review level", "auto/inline settings",
+                    "loading a Skill give no such authorization",
+                    "finish without offering independent review",
+                    "cancels review, keep subsequent patches, continuation, and wrap-up in the main session",
+                    "authorization covers only the requested scope",
+                ):
+                    self.assertIn(clause, before_dispatch)
+                for boundary in ("read-only", "no further dispatch", "task-bound trellis-check",
+                                 "old PRD/check.jsonl", "substitute channel workers"):
+                    self.assertIn(boundary, entry[route:])
+
+    def test_project_instructions_explain_direct_edit_review(self) -> None:
+        instructions = TEMPLATE_ROOT / "AGENTS.md.template"
+        if not instructions.exists():
+            instructions = TEMPLATE_ROOT / "AGENTS.md.trellisforge-template"
+        text = _read(instructions)
+        self.assertIn("只有用户明确要求对本次改动进行独立审查，才可派发普通平台代理", text)
+        self.assertIn("默认由主会话检查并报告结果", text)
+        self.assertIn("用户取消后，后续继续、补丁与收尾均由主会话检查", text)
+
+    def test_review_opt_in_reaches_breadcrumbs_and_platform_quality_step(self) -> None:
+        workflow = _read(WORKFLOW)
+        requirement = "dispatch a reviewer only when the user explicitly requests independent review of this change"
+        for state in ("no_task", "planning", "planning-inline", "in_progress",
+                      "in_progress-inline", "completed"):
+            with self.subTest(state=state):
+                block = workflow.split(f"\n[workflow-state:{state}]\n", 1)[1]
+                self.assertIn(requirement, block.split(f"[/workflow-state:{state}]", 1)[0])
+
+        for platform in ("claude", "codex", "opencode"):
+            with self.subTest(platform=platform):
+                result = run_step("--step", "2.2", "--platform", platform)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertLess(result.stdout.index(requirement),
+                                result.stdout.index("if missing or invalid, write and use"))
+
     def test_planning_gate_declares_five_levels_in_order(self) -> None:
         self.assertEqual(
             VALID_REVIEW_LEVELS,
@@ -283,6 +341,40 @@ class ReviewProfileContractTests(unittest.TestCase):
         # The hook must not grow review routing or gate logic.
         self.assertNotIn("VALID_REVIEW_LEVELS", hook)
         self.assertNotIn("validate_planning_gate", hook)
+
+
+class GenericAgentAndSlotContractTests(unittest.TestCase):
+    def test_all_eight_runtime_prompts_have_named_project_slot(self):
+        paths = [TEMPLATE_ROOT / '.trellis' / 'agents' / (role + '.md')
+                 for role in ('check', 'implement')]
+        paths += [TEMPLATE_ROOT / ('.' + platform) / 'agents' / ('trellis-' + role + extension)
+                  for platform, extension in (('claude', '.md'), ('codex', '.toml'), ('opencode', '.md'))
+                  for role in ('check', 'implement')]
+        for path in paths:
+            with self.subTest(path=path):
+                source = _read(path)
+                prompt = tomllib.loads(source)['developer_instructions'] if path.suffix == '.toml' else source
+                # Keep fixture literals distinct from live, line-oriented slot markers.
+                slot = 'tf:' + 'slot project-rules'
+                self.assertEqual(prompt.count('<!-- ' + slot + ' START -->'), 1)
+                self.assertEqual(prompt.count('<!-- ' + slot + ' END -->'), 1)
+                self.assertIn('AGENTS.md repository facts', prompt)
+                self.assertIn('.trellis/spec/shared/validation.md', prompt)
+                self.assertIn('Never invent commands this project has not defined', prompt)
+                for phrase in ('embedded C', 'public headers', 'target builds', 'hardware validation',
+                               'ISR boundedness', 'DMA buffer ownership', 'Flash layout'):
+                    self.assertNotIn(phrase, prompt)
+                if path.suffix == '.toml':
+                    self.assertIn("developer_instructions = '''", source)
+
+    def test_review_risk_examples_are_defined_by_project_specs(self):
+        for path in (REVIEW_SKILL, OPENCODE_REVIEW_SKILL):
+            text = _read(path)
+            self.assertIn('risk categories defined by project Specs', text)
+            self.assertIn('AGENTS.md repository facts', text)
+            self.assertNotRegex(text, r'public\s+headers')
+            for phrase in ('ISR boundedness', 'DMA buffer ownership', 'fixed hardware', 'Flash layout'):
+                self.assertNotIn(phrase, text)
 
 
 if __name__ == "__main__":

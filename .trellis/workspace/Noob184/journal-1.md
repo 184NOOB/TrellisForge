@@ -438,3 +438,197 @@ trellis-implement(sonnet) 8/8 阶段交付 templates/embedded-c-overlay/.opencod
 ### Next Steps
 
 - 根 .opencode/package.json 仍为本地脏文件，保持不提交
+
+
+## Session 15: 修复覆盖层自检在下游必红的断言与 format_status 默认参数陷阱
+
+**Date**: 2026-10-03
+**Task**: 修复覆盖层自检在下游必红的断言与 format_status 默认参数陷阱
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+诊断出 1.3 交付到下游的两项必红检查不是升级器缺陷，而是模板把只在 Forge 源树成立的发布断言原样交付：test_template_contents_registers_new_tests 读安装器永不交付的 TEMPLATE-CONTENTS.md，test_local_package_json_is_gitignored_not_delivered 断言 .opencode/package.json 不存在却与接入指南第 7 步要求本机创建它对撞。先在 master 提交 74c3a74 给接入指南第 9 步补已知缺陷（1.3）块，写明人或 AI 的处置口径：不需要解决、不属于升级冲突、禁止为修绿改受管文件或版本资产、报告单列 known-defect 且不记假 pass、其余检查必须真绿。随后在 v1.4-development 建子任务 10-02-0235 挂在 1.4 父任务下并移到收尾任务之前，经三轮 grill 收敛（修复边界取 A、不修根目录、R4 写入面取 D1 只修模板），四处改动同一病根即断言隐含主语错位：登记断言加 skipUnless 守卫使下游得到 skipped 而非 fail；删掉主语错位的 assertFalse 并保留 gitignore 断言；硬编码 D:/node 上游包路径换三级有序解析（环境变量、npm root -g、require.resolve）且解析不到仍 skipTest 绝不假 pass；format_status 的 repo_root 去掉默认值改必传并删除 repo_root or live_dir 兜底，因为 rel_posix 用 relative_to、自动推导错根会抛 ValueError 把显示 bug 升级成崩溃，且 python.md:245 发布的签名本就是必传。新增 2 条回归锁经真实 cmd_validate/cmd_start/cmd_record 路径验证键一致性，未伪造事件。验证：模板套件 271 到 273 全绿；独立构造忠实下游布局重跑三个受影响模块零 FAIL 零 ERROR 且守卫用例计为 skipped；根套件保持 271/errors=1 失败集合未扩大；安装器套件 29 项失败全部归因同版本 live-manifest 漂移且漂移清单恰为改动的 4 个文件，属预期由收尾任务生成 1.4 manifest 收口；开工前清理了模板内 54 个 2026-10-01 遗留 pyc 才取得 52 例全绿真基线。standard profile 独立审查一轮 adjudicated blocking 为 0，代理修的缺尾换行已由主会话复核。Spec 侧在 templates-and-docs.md 新增模板契约测试的主语约定一节沉淀四条规则；模板 spec 树只有 shared 故无需反向同步。残留与交接：1.4 发布前安装器套件保持漂移红；根与模板 execution_plan.py 已分叉且根侧埋雷不动（用户决定）；三份受管 findings 文档的 R2-1/L5/R3-2 条目已失效；四项交接给收尾任务 10-02-0135——带上 master:74c3a74、接入指南第 9 步改 1.4 事实描述并同步 README、生成 1.4 manifest 与 structural/1.3-to-1.4.json 收口漂移、处置 findings 失效条目。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `217152a` | (see git log) |
+| `a2fe3d1` | (see git log) |
+
+### Status
+
+[OK] **Completed**
+
+
+## Session 16: 完成 PRD 先行两段式规划并归档
+
+**Date**: 2026-10-09
+**Task**: 完成 PRD 先行两段式规划并归档
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+八个模板提示文件完成两段式规划；模板273项通过，standard独立审查阻塞0；根套件1项既有缺文件错误单列记录。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `82fff34` | (see git log) |
+
+### Status
+
+[OK] **Completed**
+
+
+## Session 17: 覆盖层种子所有权与规则槽位保护完成
+
+**Date**: 2026-10-10
+**Task**: 覆盖层种子所有权与规则槽位保护完成
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+完成通用代理、seeded所有权与原始字节槽位保护；standard审查发现的转权漏洞及根测试假红已修复，归档任务。正式1.4发布资产与真实入口闭合交接发布收尾任务。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `4289e1f` | (see git log) |
+
+### Testing
+
+- [OK] 合成15项、历史52项及修复后9项通过；模板275项通过；根271项270通过1跳过，部分验证使用已记录的沙箱环境适配。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 发布收尾任务生成1.4对象、清单、迁移链及版本号，完成真实入口验证。
+
+
+## Session 18: 归档任务创建同意与直接修改模式任务
+
+**Date**: 2026-11-04
+**Task**: 归档任务创建同意与直接修改模式任务
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+按用户明确要求，将已完成实施验收的 10-06-0323-tighten-task-creation-consent 归档到 archive/2026-11；归档时模板改动尚未提交，后续依用户提交指令完成提交并关联功能提交。
+
+### Main Changes
+
+- 任务状态更新为 completed，归档日期为 2026-11-04，保留验收报告与研究证据。
+- 用户明确要求在尚未提交的情况下归档；归档时保留19个模板文件原有改动，后续提交单独获得用户授权，未推送或发布。
+
+### Git Commits
+
+- `d052001`：feat: 加严任务创建同意并支持直接修改模式（归档后按用户后续指令提交）。
+
+### Testing
+
+- [OK] 复核2026-10-25验收报告：实施、行为验收及独立审查完成，开放阻塞为0；当前19个模板文件SHA-256均与验收快照一致，本次未重跑历史测试。功能提交与记账文件空白检查通过；归档原始日志保留CRLF和行尾空白，完整归档差异的空白检查存在历史日志格式告警，未改写原始证据。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 1.4发布收尾任务仍待完成；安装器29项既有失败及manifest/live漂移按验收报告交由该任务处理。
+
+
+## Session 19: 直接修改的独立审查授权
+
+**Date**: 2026-12-10
+**Task**: 直接修改的独立审查授权
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+直接修改由主会话检查，独立审查须由用户明确要求。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3dbd347` | (see git log) |
+
+### Testing
+
+- [OK] 模板单测 278 项通过，根仓库单测 270 项通过、1 项跳过，渲染后审查合同 40 项通过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 1.4 发布清单更新后复验真实安装。
+
+
+## Session 20: TrellisForge 完整工作流独立安装
+
+**Date**: 2026-12-11
+**Task**: TrellisForge 完整工作流独立安装
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+完成 1.4 候选包独立首装与归档，上游开发基线为 Trellis 0.6.10。
+
+### Main Changes
+
+- 安装器支持全新 Git 工程，并随包提供项目本地 CLI、平台配置和初始工作区。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3d6297b` | (see git log) |
+
+### Testing
+
+- [OK] 提交前复跑 4 项真实安装验收和 278 项模板测试，全部通过。仓库工具套件原有 29 项失败与改动前一致。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 由 1.4 发布收尾任务更新正式版本清单、README 和接入指南。
+
+
+## Session 21: 归档 TrellisForge 1.4 发布收尾任务
+
+**Date**: 2026-12-11
+**Task**: 归档 TrellisForge 1.4 发布收尾任务
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+完成正式发布包、四种历史来源升级和下游首装验收。工具测试 71 项及分发包端到端 4 项全部通过。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8f92493` | (see git log) |
+
+### Status
+
+[OK] **Completed**

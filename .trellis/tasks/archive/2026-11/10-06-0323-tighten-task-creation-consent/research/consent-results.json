@@ -1,0 +1,402 @@
+{
+  "level": "V0-static-protocol",
+  "model_behavior_proven": false,
+  "checks": [
+    {
+      "check": "AC2-AC7 exact 19-template scope",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .trellis/workflow.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .trellis/workflow.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .trellis/workflow.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .trellis/workflow.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .claude/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .claude/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .claude/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .claude/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .codex/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .codex/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .codex/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .codex/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/lib/session-utils.js",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/lib/session-utils.js",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/lib/session-utils.js",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/lib/session-utils.js",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/commands/trellis/start.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/commands/trellis/start.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/commands/trellis/start.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/commands/trellis/start.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/skills/trellis-brainstorm/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/skills/trellis-brainstorm/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/skills/trellis-brainstorm/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/skills/trellis-brainstorm/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash AGENTS.md.template",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing AGENTS.md.template",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders AGENTS.md.template",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry AGENTS.md.template",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .agents/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .agents/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .agents/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .agents/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/skills/trellis-finish-work/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/skills/trellis-check/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/skills/trellis-check/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/skills/trellis-check/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/skills/trellis-check/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .codex/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .codex/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .codex/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .codex/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .claude/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .claude/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .claude/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .claude/hooks/inject-workflow-state.py",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/skills/trellis-before-dev/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/skills/trellis-before-dev/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/skills/trellis-before-dev/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/skills/trellis-before-dev/SKILL.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/commands/trellis/continue.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/commands/trellis/continue.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/commands/trellis/continue.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/commands/trellis/continue.md",
+      "result": "pass"
+    },
+    {
+      "check": "baseline hash .opencode/commands/trellis/finish-work.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 UTF8-LF-trailing .opencode/commands/trellis/finish-work.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC6 preserve placeholders .opencode/commands/trellis/finish-work.md",
+      "result": "pass"
+    },
+    {
+      "check": "user-first entry .opencode/commands/trellis/finish-work.md",
+      "result": "pass"
+    },
+    {
+      "check": "AC8-AC17 state precondition no_task",
+      "result": "pass"
+    },
+    {
+      "check": "AC8-AC17 state precondition planning",
+      "result": "pass"
+    },
+    {
+      "check": "AC8-AC17 state precondition planning-inline",
+      "result": "pass"
+    },
+    {
+      "check": "AC8-AC17 state precondition in_progress",
+      "result": "pass"
+    },
+    {
+      "check": "AC8-AC17 state precondition in_progress-inline",
+      "result": "pass"
+    },
+    {
+      "check": "AC8-AC17 state precondition completed",
+      "result": "pass"
+    },
+    {
+      "check": "AC1 eight canonical anchors",
+      "result": "pass"
+    },
+    {
+      "check": "AC1 step semantic anchor",
+      "result": "pass"
+    },
+    {
+      "check": "AC1 goal semantic anchor",
+      "result": "pass"
+    },
+    {
+      "check": "AC1 customizing semantic anchor",
+      "result": "pass"
+    },
+    {
+      "check": "AC8 absolute broad-edit ban removed",
+      "result": "pass"
+    },
+    {
+      "check": "AC9-AC14 contract Direct edit is distinct from Trellis inline",
+      "result": "pass"
+    },
+    {
+      "check": "AC9-AC14 contract ordinary platform agent",
+      "result": "pass"
+    },
+    {
+      "check": "AC9-AC14 contract Material changes invalidate affected evidence",
+      "result": "pass"
+    },
+    {
+      "check": "AC9-AC14 contract Quoting, discussing, or negating",
+      "result": "pass"
+    },
+    {
+      "check": "AC9-AC14 contract Do not add a persisted mode",
+      "result": "pass"
+    },
+    {
+      "check": "AC9-AC14 contract without running a structurally gated task.py start",
+      "result": "pass"
+    },
+    {
+      "check": "mirror __PROJECT_PREFIX__-trellis-review",
+      "result": "pass"
+    },
+    {
+      "check": "mirror __PROJECT_PREFIX__-trellis-grill-adapter",
+      "result": "pass"
+    },
+    {
+      "check": "mirror trellis-finish-work",
+      "result": "pass"
+    },
+    {
+      "check": "status branching unchanged .claude/hooks/session-start.py",
+      "result": "pass"
+    },
+    {
+      "check": "status branching unchanged .codex/hooks/session-start.py",
+      "result": "pass"
+    }
+  ]
+}

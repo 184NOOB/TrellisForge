@@ -1,0 +1,33 @@
+...............................................................................usage: plan.py record [-h] [--task TASK] --check CHECK --result {pass,fail}
+                      --command COMMAND --exit-code EXIT_CODE
+                      --summary SUMMARY [--artifact ARTIFACT]
+                      task_id
+plan.py record: error: the following arguments are required: --summary
+execution plan: revision=1 status=approved tasks=0/2 completed | audit OK (3 events)
+goal: demo goal
+in_progress: discover
+dispatch chain: discover -> edit
+  [ in_progress] discover
+  [     pending] edit  (missing checks: app-build)
+verification recorded: edit/app-build → pass
+plan revision 2 is proposed; reopened terminal report: verify-final
+edit execution-plan.json if needed, then run plan.py validate
+plan 1 frozen under plans/1/; live plan is now 2 (proposed) at .trellis/tasks/demo/plans/2/execution-plan.json
+edit it into the new plan, then run plan.py validate before any further source edit
+execution plan: revision=1 status=approved tasks=0/2 completed | audit OK (2 events)
+goal: demo goal
+next runnable: discover
+dispatch chain: discover -> edit
+  [     pending] discover
+  [     pending] edit  (missing checks: app-build)
+execution plan: revision=1 status=approved tasks=0/2 completed | audit OK (2 events)
+goal: demo goal
+next runnable: discover
+dispatch chain: discover -> edit
+  [     pending] discover
+  [     pending] edit  (missing checks: app-build)
+....................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 275 tests in 11.580s
+
+OK

@@ -1,33 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Automated tests for the TrellisForge overlay installer and the elevator-model
-updater (sources 1.0/1.1/1.2 -> current 1.3).
+"""Exercise the formal Forge 1.4 installer and direct upgrades from immutable 1.0–1.3 fixtures."""
 
-These tests build isolated temporary Git repositories from the elevator-model
-assets (history/embedded-c-overlay/versions/1.0, 1.1 and 1.2 manifests plus the
-canonical object library) and the current 1.3 manifest/template, then drive the
-Windows PowerShell 5.1 entry scripts. The 1.1 and 1.2 downstream fixtures are
-rendered from the immutable manifest/canonical objects with a real schema-1
-receipt; they are never faked by running the current installer. They do not
-depend on a real downstream project, the `trellis` CLI, or the network, and
-they do NOT reference the removed Plan-A baseline/new/migration.json layout.
-
-Body-merge contract asserted here: for every source the file bodies merge
-exactly once from the SOURCE canonical + downstream current + 1.3 template
-(e.g. 1.0 -> 1.3 never reads or lands a 1.1/1.2 body on disk); only the
-STRUCTURAL migration composes adjacent steps (1.0 -> 1.3 loads 1.0-to-1.1,
-1.1-to-1.2 AND 1.2-to-1.3; 1.2 -> 1.3 loads only the last one).
-
-1.3 retires `.opencode/package.json` from official delivery: the 1.2 fixture
-carries it, the 1.2-to-1.3 structural step covers its removal without deleting
-the downstream disk file, and the 1.3 receipt no longer lists it.
-"""
-
+import base64
 import hashlib
+import io
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -43,8 +25,8 @@ INSTALLER = TOOLS / "install-embedded-c-overlay.ps1"
 UPDATER = TOOLS / "update-embedded-c-overlay.ps1"
 MODULE = TOOLS / "lib" / "TrellisForgeOverlay.psm1"
 
-TARGET_VERSION = "1.3"
-SOURCE_VERSIONS = ("1.0", "1.1", "1.2")
+TARGET_VERSION = "1.4"
+SOURCE_VERSIONS = ("1.0", "1.1", "1.2", "1.3")
 COMMAND_REF = ".agents/skills/trellis-channel/references/command-reference.md"
 CHECK_MD = ".trellis/agents/check.md"
 WORKFLOW_MD = ".trellis/workflow.md"
@@ -306,8 +288,221 @@ class OverlayTestCase(unittest.TestCase):
         return r, r.stdout + r.stderr
 
 
+class StandaloneInstallTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix="tf-test-")
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.release = REPO_ROOT
+
+    def setUp(self):
+        case = tempfile.TemporaryDirectory(dir=self.temp.name)
+        self.addCleanup(case.cleanup)
+        self.root = Path(case.name) / "project"
+        if os.name == "nt":
+            # Cache members may exceed MAX_PATH even though the project root does not.
+            cache = self.root / ".trellis" / ".runtime" / "cli"
+            long_cache = Path('\\\\?\\' + str(cache.resolve()))
+            self.addCleanup(lambda: shutil.rmtree(long_cache) if long_cache.exists() else None)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        profile = Path(case.name) / "profile"
+        profile.mkdir()
+        path = os.pathsep.join(p for p in os.get_exec_path() if p and not shutil.which("trellis", path=p))
+        self.env = dict(os.environ, PATH=path, HOME=str(profile), USERPROFILE=str(profile),
+                        npm_config_offline="true", PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+        self.assertIsNone(shutil.which("trellis", path=path))
+
+    def command(self, args, *, stdin=None, success=True):
+        result = subprocess.run(args, cwd=self.root, env=self.env, text=True, input=stdin,
+                                capture_output=True, encoding="utf-8", errors="replace", timeout=120)
+        output = result.stdout + result.stderr
+        if success:
+            self.assertEqual(result.returncode, 0, output)
+        else:
+            self.assertNotEqual(result.returncode, 0, output)
+        return result.stdout if success else output
+
+    def tool(self, script, *args, success=True):
+        return self.command([ps_exe(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                             str(self.release / "tools" / script), "-TargetRoot", str(self.root),
+                             *args], success=success)
+
+    def install(self, *args, success=True):
+        return self.tool(INSTALLER.name, "-ProjectPrefix", PREFIX, "-ProjectName", PROJECT_NAME,
+                         *args, success=success)
+
+    def test_fresh_install_runs_local_cli_tasks_and_platform_hooks(self):
+        self.assertFalse((self.root / ".trellis").exists())
+        guard = self.root.parent / "guard"
+        guard.mkdir()
+        marker = guard / "invoked"
+        for program in ("npm", "npx", "node"):
+            script = guard / (program + ".cmd" if os.name == "nt" else program)
+            script.write_text('@echo off\necho called>"%~dp0invoked"\nexit /b 93\n'
+                              if os.name == "nt" else '#!/bin/sh\ntouch "$(dirname "$0")/invoked"\nexit 93\n')
+            script.chmod(0o755)
+        original_path = self.env["PATH"]
+        self.env["PATH"] = str(guard) + os.pathsep + original_path
+        self.install()
+        self.assertFalse(marker.exists(), "installer invoked Node.js or a package manager")
+        self.env["PATH"] = original_path
+        cli = [sys.executable, "-B", ".trellis/bin/trellis"]
+        self.assertEqual(self.command(cli + ["--version"]).strip(), "0.6.10")
+        self.command(cli + ["channel", "list"])
+        self.command(cli + ["mem", "projects"])
+        self.assertIn(PROJECT_NAME, (self.root / "AGENTS.md").read_text(encoding="utf-8"))
+        self.assertFalse((self.root / ".trellis/tasks").exists())
+        task = [sys.executable, "-B", ".trellis/scripts/task.py"]
+        self.command(task + ["create", "Local smoke", "--no-start"])
+        self.assertIn("local-smoke", self.command(task + ["list"]))
+        self.assertIn("SESSION CONTEXT", self.command([sys.executable, "-B", ".trellis/scripts/get_context.py"]))
+        self.command([sys.executable, "-B", ".trellis/scripts/add_session.py",
+                      "--title", "First local session", "--no-commit"])
+        workspace = self.root / ".trellis/workspace"
+        index, = workspace.glob("*/index.md")
+        self.assertIn("**Total Sessions**: 1", index.read_text(encoding="utf-8"))
+        self.assertIn("First local session", index.with_name("journal-1.md").read_text(encoding="utf-8"))
+        for config, event in ((".claude/settings.json", "SessionStart"),
+                              (".codex/hooks.json", "UserPromptSubmit")):
+            hooks = json.loads((self.root / config).read_bytes())["hooks"]
+            command = hooks[event][0]["hooks"][0]["command"].split()
+            command[0] = sys.executable
+            reply = self.command(command, stdin=json.dumps({"cwd": str(self.root), "session_id": "smoke"}))
+            self.assertIn("hookSpecificOutput", json.loads(reply))
+        js = """for (const name of ['session-start','inject-workflow-state','inject-subagent-context']) {
+          const {default: plugin} = await import('./.opencode/plugins/' + name + '.js');
+          const hooks = await plugin({directory: process.cwd(), client: {}});
+          if (!Object.values(hooks).some(h => typeof h === 'function')) process.exit(1);
+        }"""
+        self.command(["node", "--input-type=module", "-e", js])
+
+    def test_existing_project_conflict_backup_rollback_and_retry(self):
+        originals = {"AGENTS.md": b"user rules\n", ".trellis/.version": b"prior-version\n",
+                     ".trellis/.developer": b"name=previous\n", ".codex/config.toml": b"# user config\n",
+                      ".trellis/tasks/keep/note.md": b"history\n",
+                      ".trellis/workspace/previous/index.md": b"existing index\n",
+                      ".trellis/workspace/previous/journal-1.md": b"existing journal\n"}
+        for name, data in originals.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        self.install(success=False)
+        self.assertEqual((self.root / ".codex/config.toml").read_bytes(), originals[".codex/config.toml"])
+        # A directory at the receipt path forces the final write to fail.
+        receipt = self.root / ".trellis/trellisforge.json"
+        receipt.mkdir()
+        output = self.install("-Force", success=False)
+        self.assertIn("回滚", output)
+        for name, data in originals.items():
+            self.assertEqual((self.root / name).read_bytes(), data)
+        self.assertFalse((self.root / ".trellis/bin/trellis").exists())
+        receipt.rmdir()
+        self.install("-Force")
+        for name in originals.keys() - {".codex/config.toml"}:
+            self.assertEqual((self.root / name).read_bytes(), originals[name])
+        backups = (self.root / ".git/trellisforge-backup").glob("*/.codex/config.toml")
+        self.assertTrue(any(p.read_bytes() == originals[".codex/config.toml"] for p in backups))
+        self.install(success=False)
+
+    def test_13_upgrade_adopts_only_pristine_upstream_skills(self):
+        build_rendered_target(self.root, "1.3", with_receipt=True)
+        receipt = self.root / ".trellis/trellisforge.json"
+        old_receipt = receipt.read_bytes()
+        skills = (
+            "trellis-meta/references/local-architecture/workspace-memory.md",
+            "trellis-session-insight/SKILL.md",
+            "trellis-session-insight/references/cli-quick-reference.md",
+            "trellis-session-insight/references/triggering-patterns.md",
+        )
+        # Source the originals from Forge's frozen copy of the 0.6.10 npm package.
+        bundle = canonical_body("1.4", ".trellis/vendor/trellis-runtime.b64")
+        payload = base64.b64decode(bundle.split("\n", 1)[1])
+        originals = {}
+        with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as archive:
+            for skill in skills:
+                member = "node_modules/@mindfoldhq/trellis/dist/templates/common/bundled-skills/" + skill
+                body = archive.extractfile(member).read()
+                for platform in (".agents", ".claude"):
+                    rel = f"{platform}/skills/{skill}"
+                    target = self.root / rel
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    # Exercise upstream package text and Windows init text with CRLF.
+                    original = body if platform == ".agents" else body.replace(
+                        b"python3 ./.trellis/", b"python ./.trellis/").replace(b"\n", b"\r\n")
+                    target.write_bytes(original)
+                    originals[rel] = original
+
+        edited = ".agents/skills/trellis-session-insight/SKILL.md"
+        target = self.root / edited
+        customized = rendered_body("1.4", edited).swapcase().encode()
+        target.write_bytes(customized)
+        output = self.tool(UPDATER.name, "-Apply", success=False)
+        self.assertIn(f"[CONFLICT] {edited}", output)
+        self.assertEqual(receipt.read_bytes(), old_receipt)
+        self.assertEqual(target.read_bytes(), customized)
+        for rel, original in originals.items():
+            if rel != edited:
+                self.assertEqual((self.root / rel).read_bytes(), original)
+
+        target.write_bytes(originals[edited])
+        plan = self.tool(UPDATER.name)
+        self.assertEqual(receipt.read_bytes(), old_receipt)
+        for rel, original in originals.items():
+            self.assertIn(f"[UPDATE] {rel} (adopt)", plan)
+            self.assertEqual((self.root / rel).read_bytes(), original)
+        self.tool(UPDATER.name, "-Apply")
+        backup, = (self.root / ".git/trellisforge-backup").iterdir()
+        for rel, original in originals.items():
+            self.assertEqual((backup / rel).read_bytes(), original)
+            expected = rendered_body("1.4", rel).encode()
+            if b"\r\n" in original:
+                expected = expected.replace(b"\n", b"\r\n")
+            self.assertEqual((self.root / rel).read_bytes(), expected)
+        self.assertEqual(json.loads(receipt.read_bytes())["trellisforge_version"], "1.4")
+        self.assertIn("already-current", self.tool(UPDATER.name))
+
+    def test_existing_forge_uses_upgrade_path(self):
+        build_rendered_target(self.root, "1.3", with_receipt=True)
+        receipt = self.root / ".trellis/trellisforge.json"
+        before = receipt.read_bytes()
+        self.install("-Force", success=False)
+        self.assertEqual(receipt.read_bytes(), before)
+        self.tool(UPDATER.name)
+        self.assertEqual(receipt.read_bytes(), before)
+        self.tool(UPDATER.name, "-Apply")
+        after = receipt.read_bytes()
+        self.assertEqual(json.loads(after)["trellisforge_version"], "1.4")
+        self.assertIn("already-current", self.tool(UPDATER.name))
+        self.assertEqual(receipt.read_bytes(), after)
+        self.assertEqual(self.command([sys.executable, "-B", ".trellis/bin/trellis", "--version"]).strip(), "0.6.10")
+
+    def test_fresh_install_rejects_link_and_rolls_back_initial_workspace(self):
+        target = self.root / ".trellis"
+        outside = self.root.parent / "outside"
+        outside.mkdir()
+        if os.name == "nt":
+            self.command(["cmd", "/d", "/c", "mklink", "/J", str(target), str(outside)])
+        else:
+            target.symlink_to(outside, target_is_directory=True)
+        self.install("-Force", success=False)
+        self.assertEqual(list(outside.iterdir()), [])
+        if os.name == "nt":
+            target.rmdir()
+        else:
+            target.unlink()
+        receipt = target / "trellisforge.json"
+        receipt.mkdir(parents=True)
+        self.assertIn("回滚", self.install(success=False))
+        self.assertFalse((self.root / "AGENTS.md").exists())
+        self.assertFalse((target / ".developer").exists())
+        self.assertFalse(any((target / "workspace").rglob("*.md")))
+        receipt.rmdir()
+        self.install()
+        self.assertTrue(receipt.is_file())
+
+
 class InstallTests(OverlayTestCase):
-    def test_fresh_install_full_13_writes_receipt(self):
+    def test_fresh_install_full_14_writes_receipt(self):
         self.make_10_project()
         r, out = self.install("-Force", expect=0)
         self.assertTrue((self.project / ".trellis/workflow.md").exists())
@@ -327,7 +522,7 @@ class InstallTests(OverlayTestCase):
         self.assertEqual(receipt["trellisforge_version"], TARGET_VERSION)
         self.assertEqual(receipt["overlay"], "embedded-c")
         self.assertEqual(receipt["project_prefix"], PREFIX)
-        self.assertEqual(len(receipt["files"]), 158)
+        self.assertEqual(len(receipt["files"]), 242)
         self.assertNotIn(OPENCODE_PACKAGE, [f["path"] for f in receipt["files"]])
         self.assertNotIn(
             b"\r\n",
@@ -403,15 +598,15 @@ class InstallTests(OverlayTestCase):
 
 
 class LiveTemplateConsistencyTests(OverlayTestCase):
-    def test_live_template_matches_13_manifest(self):
-        # evidence for installer/updater-live-manifest-consistent: every 1.3
+    def test_live_template_matches_14_manifest(self):
+        # evidence for installer/updater-live-manifest-consistent: every 1.4
         # managed file has identical LF-normalized content between live
         # template and its canonical object, and the live path set equals the
-        # 1.3 manifest path set exactly (plus the generated AGENTS delivery).
-        v13 = load_manifest(TARGET_VERSION)
-        self.assertEqual(v13["trellisforge_version"], TARGET_VERSION)
-        self.assertEqual(len(v13["files"]), 158)
-        for entry in v13["files"]:
+        # 1.4 manifest path set exactly (plus the generated AGENTS delivery).
+        current_manifest = load_manifest(TARGET_VERSION)
+        self.assertEqual(current_manifest["trellisforge_version"], TARGET_VERSION)
+        self.assertEqual(len(current_manifest["files"]), 242)
+        for entry in current_manifest["files"]:
             if entry["path"] == AGENTS:
                 src = TEMPLATE / "AGENTS.md.template"
             else:
@@ -421,7 +616,7 @@ class LiveTemplateConsistencyTests(OverlayTestCase):
             obj = (OBJECTS / entry["canonical_sha256"]).read_bytes()
             self.assertEqual(norm(live.decode("utf-8")), norm(obj.decode("utf-8")),
                              f"live template drifted from canonical object: {entry['path']}")
-        manifest_paths = {f["path"] for f in v13["files"]}
+        manifest_paths = {f["path"] for f in current_manifest["files"]}
         live_paths = set()
         for p in TEMPLATE.rglob("*"):
             if not p.is_file():
@@ -433,7 +628,7 @@ class LiveTemplateConsistencyTests(OverlayTestCase):
                 continue
             live_paths.add(rel)
         self.assertEqual(manifest_paths - {AGENTS}, live_paths,
-                         "1.3 manifest must match the live managed path set exactly")
+                         "1.4 manifest must match the live managed path set exactly")
         self.assertNotIn(OPENCODE_PACKAGE, manifest_paths)
         self.assertIn(OPENCODE_GITIGNORE, manifest_paths)
 
@@ -481,9 +676,9 @@ class LiveTemplateConsistencyTests(OverlayTestCase):
         driver = self.tmp / "drift_check.ps1"
         driver.write_text(
             "Import-Module '%s' -Force\n"
-            "$m = Get-OverlayVersionManifest -Overlay 'embedded-c' -Version '1.3'\n"
+            "$m = Get-OverlayVersionManifest -Overlay 'embedded-c' -Version '1.4'\n"
             "try {\n"
-            "  Assert-OverlayLiveTemplateMatchesManifest -Overlay 'embedded-c' -Version '1.3' -TemplateRoot '%s' -Manifest $m | Out-Null\n"
+            "  Assert-OverlayLiveTemplateMatchesManifest -Overlay 'embedded-c' -Version '1.4' -TemplateRoot '%s' -Manifest $m | Out-Null\n"
             "  Write-Output 'NO-DRIFT-DETECTED'\n"
             "  exit 2\n"
             "} catch {\n"
@@ -521,7 +716,7 @@ class UpgradeFrom10Tests(OverlayTestCase):
         r, out = self.upgrade("-Apply", expect=0)
         receipt = self.read_json(".trellis/trellisforge.json")
         self.assertEqual(receipt["trellisforge_version"], TARGET_VERSION)
-        self.assertEqual(len(receipt["files"]), 158)
+        self.assertEqual(len(receipt["files"]), 242)
         for entry in receipt["files"]:
             for key in ("canonical_sha256", "baseline_sha256", "installed_sha256"):
                 self.assertRegex(entry[key], r"^[0-9a-f]{64}$")
@@ -701,11 +896,11 @@ class UpgradeFrom10Tests(OverlayTestCase):
         # never rewritten; the new receipt still records baseline/installed.
         self.make_10_project()
         p10 = entries_by_path("1.0")
-        p13 = entries_by_path(TARGET_VERSION)
+        current_paths = entries_by_path(TARGET_VERSION)
         unchanged = [
             rel for rel, e in p10.items()
-            if rel in p13 and rel != AGENTS and e["ownership"] == "managed"
-            and e["canonical_sha256"] == p13[rel]["canonical_sha256"]
+            if rel in current_paths and rel != AGENTS and e["ownership"] == "managed"
+            and e["canonical_sha256"] == current_paths[rel]["canonical_sha256"]
         ]
         simple = next(p for p in unchanged if "__PROJECT_PREFIX__" not in p)
         target = self.project / simple
@@ -753,7 +948,7 @@ class UpgradeFrom11Tests(OverlayTestCase):
         self.assertEqual(r.returncode, 0, out)
         receipt = self.read_json(".trellis/trellisforge.json")
         self.assertEqual(receipt["trellisforge_version"], TARGET_VERSION)
-        self.assertEqual(len(receipt["files"]), 158)
+        self.assertEqual(len(receipt["files"]), 242)
         self.assertEqual(receipt["project_prefix"], PREFIX)
         for entry in receipt["files"]:
             for key in ("canonical_sha256", "baseline_sha256", "installed_sha256"):
@@ -770,10 +965,11 @@ class UpgradeFrom11Tests(OverlayTestCase):
         self.make_11_project()
         chk = self.project / CHECK_MD
         text = chk.read_text(encoding="utf-8")
-        # the "## Residual risks" tail is unchanged 1.1 -> 1.2; a note beyond
-        # every changed hunk must survive the direct merge
-        self.assertTrue(text.rstrip().endswith("```"))
-        write_text_bytes(chk, text + "\n## Local team notes\n\nKeep me.\n")
+        # 1.4 adds a rules slot at EOF. Put the user edit in a region
+        # shared by both releases so it exercises a nonoverlapping merge.
+        heading = "# Check Agent (channel runtime)"
+        self.assertIn(heading, text)
+        write_text_bytes(chk, text.replace(heading, heading + "\n\n## Local team notes\n\nKeep me.", 1))
         r, out = self.upgrade(expect=0)
         self.assertIn("[USER-MERGED]", out)
         self.assertNotIn("[CONFLICT]", out)
@@ -885,7 +1081,7 @@ class UpgradeFrom12Tests(OverlayTestCase):
         self.assertEqual(r.returncode, 0, out)
         receipt = self.read_json(".trellis/trellisforge.json")
         self.assertEqual(receipt["trellisforge_version"], TARGET_VERSION)
-        self.assertEqual(len(receipt["files"]), 158)
+        self.assertEqual(len(receipt["files"]), 242)
         paths = [f["path"] for f in receipt["files"]]
         self.assertNotIn(OPENCODE_PACKAGE, paths,
                          "the removed path must exit the 1.3 receipt")
@@ -904,22 +1100,21 @@ class UpgradeFrom12Tests(OverlayTestCase):
         self.assertEqual(r.returncode, 0, out)
         self.assertIn("already-current", out)
 
-    def test_12_preflight_zero_write_on_gitignore_add_conflict(self):
+    def test_12_preflight_and_apply_keep_existing_seeded_gitignore(self):
         self.make_12_project()
         ignore = self.project / OPENCODE_GITIGNORE
         ignore.parent.mkdir(parents=True, exist_ok=True)
         write_text_bytes(ignore, "# local pre-existing ignore\n")
         wf_before = (self.project / WORKFLOW_MD).read_bytes()
         r, out = self.upgrade_bare()
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("[CONFLICT]", out)
-        self.assertIn(OPENCODE_GITIGNORE, out)
-        self.assertEqual(ignore.read_bytes(), b"# local pre-existing ignore\n")
-        self.assertEqual((self.project / WORKFLOW_MD).read_bytes(), wf_before,
-                         "conflict must leave the worktree unchanged")
+        self.assertEqual(r.returncode, 0, out)
+        self.assertIn(f"[SEEDED-KEPT] {OPENCODE_GITIGNORE}", out)
+        self.assertEqual((self.project / WORKFLOW_MD).read_bytes(), wf_before)
         self.assertEqual(self.read_receipt_version(), "1.2")
-        self.assertFalse((self.project / ".trellis/scripts/tests/test_dispatch_chain_contract.py").exists(),
-                         "conflict must block the whole apply (zero worktree writes)")
+        result, output = self.upgrade_bare("-Apply")
+        self.assertEqual(result.returncode, 0, output)
+        self.assertEqual(ignore.read_bytes(), b"# local pre-existing ignore\n")
+        self.assertEqual(self.read_receipt_version(), TARGET_VERSION)
 
     def test_12_upgrade_preserves_nonoverlapping_customization(self):
         self.make_12_project()
@@ -951,16 +1146,26 @@ class StructuralAndSafetyTests(OverlayTestCase):
     def test_structural_chain_files(self):
         for frm, to, transition in (("1.0", "1.1", "bootstrap-schema-1"),
                                     ("1.1", "1.2", "preserve-schema-1"),
-                                    ("1.2", TARGET_VERSION, "preserve-schema-1")):
+                                    ("1.2", "1.3", "preserve-schema-1"),
+                                    ("1.3", TARGET_VERSION, "preserve-schema-1")):
             chain = json.loads((STRUCTURAL / f"{frm}-to-{to}.json").read_text(encoding="utf-8"))
             self.assertEqual(chain["schema_version"], 1)
             self.assertEqual(chain["from_version"], frm)
             self.assertEqual(chain["to_version"], to)
             self.assertEqual(chain["receipt_transition"], transition)
-            if (frm, to) == ("1.2", TARGET_VERSION):
+            if (frm, to) == ("1.2", "1.3"):
                 self.assertEqual(chain["actions"],
                                  [{"action": "remove", "path": OPENCODE_PACKAGE}],
                                  "1.2->1.3 must cover the retired package.json")
+            elif frm == "1.3":
+                seeds = {OPENCODE_GITIGNORE, *(
+                    f".trellis/spec/shared/{name}.md" for name in
+                    ("index", "validation", "hardware-contracts", "repository-layout")
+                )}
+                self.assertEqual(chain["actions"], [
+                    {"action": "ownership", "path": name, "to": "seeded"}
+                    for name in sorted(seeds)
+                ])
             else:
                 self.assertEqual(chain["actions"], [])
         # only adjacent steps exist; no cross-version shortcut snapshots
@@ -1038,7 +1243,7 @@ class StructuralAndSafetyTests(OverlayTestCase):
 
     def test_object_library_complete_and_consistent(self):
         refs = set()
-        for version in ("1.0", "1.1", "1.2", "1.3"):
+        for version in (*SOURCE_VERSIONS, TARGET_VERSION):
             m = load_manifest(version)
             for entry in m["files"]:
                 self.assertRegex(entry["canonical_sha256"], r"^[0-9a-f]{64}$")

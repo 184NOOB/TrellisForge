@@ -1,0 +1,24 @@
+py_compile PASS templates/embedded-c-overlay/.claude/hooks/inject-subagent-context.py
+py_compile PASS templates/embedded-c-overlay/.codex/hooks/inject-subagent-context.py
+node --check PASS templates/embedded-c-overlay/.opencode/plugins/inject-subagent-context.js
+py_compile PASS templates/embedded-c-overlay/.trellis/scripts/tests/test_opencode_platform_contract.py
+py_compile PASS templates/embedded-c-overlay/.trellis/scripts/tests/test_review_profile_contract.py
+tomllib/runtime-slot PASS templates\embedded-c-overlay\.codex\agents\trellis-check.toml
+tomllib/runtime-slot PASS templates\embedded-c-overlay\.codex\agents\trellis-implement.toml
+review mirrors PASS 48c6afe256361d6e4728b3edbc1b481218b7196c3bd737a5e514f7e5d9162b2d
+domain-neutral PASS templates\embedded-c-overlay\.agents\skills\__PROJECT_PREFIX__-trellis-review\SKILL.md
+domain-neutral PASS templates\embedded-c-overlay\.claude\agents\trellis-check.md
+domain-neutral PASS templates\embedded-c-overlay\.claude\agents\trellis-implement.md
+domain-neutral PASS templates\embedded-c-overlay\.claude\hooks\inject-subagent-context.py
+domain-neutral PASS templates\embedded-c-overlay\.codex\agents\trellis-check.toml
+domain-neutral PASS templates\embedded-c-overlay\.codex\agents\trellis-implement.toml
+domain-neutral PASS templates\embedded-c-overlay\.codex\hooks\inject-subagent-context.py
+domain-neutral PASS templates\embedded-c-overlay\.opencode\agents\trellis-check.md
+domain-neutral PASS templates\embedded-c-overlay\.opencode\agents\trellis-implement.md
+domain-neutral PASS templates\embedded-c-overlay\.opencode\plugins\inject-subagent-context.js
+domain-neutral PASS templates\embedded-c-overlay\.opencode\skills\__PROJECT_PREFIX__-trellis-review\SKILL.md
+domain-neutral PASS templates\embedded-c-overlay\.opencode\skills\trellis-check\SKILL.md
+domain-neutral PASS templates\embedded-c-overlay\.trellis\agents\check.md
+domain-neutral PASS templates\embedded-c-overlay\.trellis\agents\implement.md
+domain-neutral PASS templates\embedded-c-overlay\.trellis\workflow.md
+AGENTS official block PASS; named allowed matches saved in domain-allowed.json

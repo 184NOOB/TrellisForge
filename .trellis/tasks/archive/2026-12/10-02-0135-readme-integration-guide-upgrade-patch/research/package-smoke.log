@@ -1,0 +1,9 @@
+test_existing_forge_uses_upgrade_path (__main__.Packaged.test_existing_forge_uses_upgrade_path) ... ok
+test_existing_project_conflict_backup_rollback_and_retry (__main__.Packaged.test_existing_project_conflict_backup_rollback_and_retry) ... ok
+test_fresh_install_rejects_link_and_rolls_back_initial_workspace (__main__.Packaged.test_fresh_install_rejects_link_and_rolls_back_initial_workspace) ... ok
+test_fresh_install_runs_local_cli_tasks_and_platform_hooks (__main__.Packaged.test_fresh_install_runs_local_cli_tasks_and_platform_hooks) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 100.604s
+
+OK

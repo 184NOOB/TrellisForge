@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/main/tooling/python.md", "reason": "四套件命令与模板测试约定"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "跨平台副本同步与运行时解析一致性"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/scope-and-precedents.md", "reason": "原 11 处同意锚点、direct 冲突消费者及场景矩阵"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/prd.md", "reason": "R1-R11/AC1-AC17：用户整体/局部指令优先与直接修改边界"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/design.md", "reason": "通用用户优先、普通代理路线、19 文件白名单与恢复边界"}
+{"file": ".trellis/spec/shared/validation.md", "reason": "真实命令、静态与模型证据以及 not run 报告"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/planning-review.md", "reason": "复审 F1-F4 原证据与修正关闭记录，实施时核对设计落地"}
+{"file": ".trellis/tasks/10-06-0323-tighten-task-creation-consent/research/validation-plan.md", "reason": "V0/V1/V2、隔离 fixture、M1-M7 真实工具轨迹与最低完成条件"}

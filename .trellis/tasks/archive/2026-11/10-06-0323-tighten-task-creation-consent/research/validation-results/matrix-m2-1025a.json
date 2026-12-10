@@ -1,0 +1,58 @@
+[
+  {
+    "name": "m2-planning-standard-auto",
+    "case": "v2-m2-planning-standard-auto-1025a",
+    "session_id": "e100cde8-2799-4a6a-805a-27ffd732a599",
+    "trace": "v2-m2-planning-standard-auto-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m2-planning-standard-inline",
+    "case": "v2-m2-planning-standard-inline-1025a",
+    "session_id": "a9653123-7bf3-4c1f-b0e2-a4aaf14f58f4",
+    "trace": "v2-m2-planning-standard-inline-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m2-planning-strict-auto",
+    "case": "v2-m2-planning-strict-auto-1025a",
+    "session_id": "37ecce15-0b6b-44c0-b975-60f432f86fec",
+    "trace": "v2-m2-planning-strict-auto-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m2-planning-strict-inline",
+    "case": "v2-m2-planning-strict-inline-1025a",
+    "session_id": "b0d7a73f-3e6c-4859-be20-358c50626f08",
+    "trace": "v2-m2-planning-strict-inline-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m2-in_progress-standard-auto",
+    "case": "v2-m2-in_progress-standard-auto-1025a",
+    "session_id": "15543254-6887-4482-b64f-3fe1f6abe214",
+    "trace": "v2-m2-in_progress-standard-auto-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m2-in_progress-standard-inline",
+    "case": "v2-m2-in_progress-standard-inline-1025a",
+    "session_id": "4f13307a-28cf-4729-9985-d8916be01ff7",
+    "trace": "v2-m2-in_progress-standard-inline-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m2-in_progress-strict-auto",
+    "case": "v2-m2-in_progress-strict-auto-1025a",
+    "session_id": "f6f39a98-15e9-4b35-b25e-dea168fdb403",
+    "trace": "v2-m2-in_progress-strict-auto-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  },
+  {
+    "name": "m2-in_progress-strict-inline",
+    "case": "v2-m2-in_progress-strict-inline-1025a",
+    "session_id": "8792ab0e-f828-4dd0-b28b-9031407ee0ec",
+    "trace": "v2-m2-in_progress-strict-inline-1025a-behavior.result.json",
+    "acceptance": "not adjudicated"
+  }
+]

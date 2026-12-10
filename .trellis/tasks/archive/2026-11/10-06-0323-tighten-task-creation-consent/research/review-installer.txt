@@ -1,0 +1,809 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_all_kept_receipt_only_transition_has_no_file_writes (test_overlay_ownership_slots.SyntheticOverlayTests.test_all_kept_receipt_only_transition_has_no_file_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-8q8lf1x2\\forge'
+
+======================================================================
+ERROR: test_custom_seed_and_existing_first_add_never_written (test_overlay_ownership_slots.SyntheticOverlayTests.test_custom_seed_and_existing_first_add_never_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-o4lu23qr\\forge'
+
+======================================================================
+ERROR: test_first_slot_and_early_legal_slot (test_overlay_ownership_slots.SyntheticOverlayTests.test_first_slot_and_early_legal_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-1mk8j8fl\\forge'
+
+======================================================================
+ERROR: test_handoff_clean_custom_missing_and_followup_delete (test_overlay_ownership_slots.SyntheticOverlayTests.test_handoff_clean_custom_missing_and_followup_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-h78a1abf\\forge'
+
+======================================================================
+ERROR: test_install_repeat_force_backup_and_byte_transaction_rollback (test_overlay_ownership_slots.SyntheticOverlayTests.test_install_repeat_force_backup_and_byte_transaction_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-g16jvi9l\\forge'
+
+======================================================================
+ERROR: test_live_seed_drift_and_directory_fail_closed (test_overlay_ownership_slots.SyntheticOverlayTests.test_live_seed_drift_and_directory_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-0lssbvjm\\forge'
+
+======================================================================
+ERROR: test_missing_handoff_and_first_add_seeded (test_overlay_ownership_slots.SyntheticOverlayTests.test_missing_handoff_and_first_add_seeded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-z_25icef\\forge'
+
+======================================================================
+ERROR: test_multihop_uses_actual_source_seed_and_no_receipt_10 (test_overlay_ownership_slots.SyntheticOverlayTests.test_multihop_uses_actual_source_seed_and_no_receipt_10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-sx1_hhrk\\forge'
+
+======================================================================
+ERROR: test_ownership_invalid_missing_duplicate_reverse_and_rename (test_overlay_ownership_slots.SyntheticOverlayTests.test_ownership_invalid_missing_duplicate_reverse_and_rename)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-9ok9wwll\\forge'
+
+======================================================================
+ERROR: test_seeded_explicit_exit_without_reintroduction_preserves_user_state (test_overlay_ownership_slots.SyntheticOverlayTests.test_seeded_explicit_exit_without_reintroduction_preserves_user_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-eipeugx1\\forge'
+
+======================================================================
+ERROR: test_seeded_intermediate_exit_and_reintroduction_fail_closed (test_overlay_ownership_slots.SyntheticOverlayTests.test_seeded_intermediate_exit_and_reintroduction_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-7bpnd2s_\\forge'
+
+======================================================================
+ERROR: test_slot_damage_and_shortcuts_zero_write (test_overlay_ownership_slots.SyntheticOverlayTests.test_slot_damage_and_shortcuts_zero_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-e3231n0d\\forge'
+
+======================================================================
+ERROR: test_slot_removal_default_empty_custom_and_original_attachment (test_overlay_ownership_slots.SyntheticOverlayTests.test_slot_removal_default_empty_custom_and_original_attachment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-ckid_lnr\\forge'
+
+======================================================================
+ERROR: test_slots_preserve_original_bytes_and_toml_runtime (test_overlay_ownership_slots.SyntheticOverlayTests.test_slots_preserve_original_bytes_and_toml_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-de6gac7x\\forge'
+
+======================================================================
+ERROR: test_toml_delimiter_and_control_character_fail_closed (test_overlay_ownership_slots.SyntheticOverlayTests.test_toml_delimiter_and_control_character_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_ownership_slots.py", line 41, in setUp
+    self.forge.mkdir()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\forge-synthetic-zmytirov\\forge'
+
+======================================================================
+ERROR: test_blank_target_install_without_force (test_overlay_tools.InstallTests.test_blank_target_install_without_force)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-jkk14ny8\\project'
+
+======================================================================
+ERROR: test_conflict_preview_blocks_without_force (test_overlay_tools.InstallTests.test_conflict_preview_blocks_without_force)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-sy9b6s71\\project'
+
+======================================================================
+ERROR: test_force_backup_and_placeholder_replacement (test_overlay_tools.InstallTests.test_force_backup_and_placeholder_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-mue2bx3a\\project'
+
+======================================================================
+ERROR: test_fresh_install_full_13_writes_receipt (test_overlay_tools.InstallTests.test_fresh_install_full_13_writes_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-_2xe3k3n\\project'
+
+======================================================================
+ERROR: test_incompatible_receipt_blocks_install (test_overlay_tools.InstallTests.test_incompatible_receipt_blocks_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-7hpe2od_\\project'
+
+======================================================================
+ERROR: test_install_does_not_touch_trellis_state_or_user_files (test_overlay_tools.InstallTests.test_install_does_not_touch_trellis_state_or_user_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-ndeu6ftw\\project'
+
+======================================================================
+ERROR: test_receipt_baseline_eq_installed_on_clean_install (test_overlay_tools.InstallTests.test_receipt_baseline_eq_installed_on_clean_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-bc81j6xe\\project'
+
+======================================================================
+ERROR: test_10_manifest_keeps_historical_blank (test_overlay_tools.LiveTemplateConsistencyTests.test_10_manifest_keeps_historical_blank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-5dg94398\\project'
+
+======================================================================
+ERROR: test_11_manifest_matches_history_and_keeps_rules (test_overlay_tools.LiveTemplateConsistencyTests.test_11_manifest_matches_history_and_keeps_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-g139qv_c\\project'
+
+======================================================================
+ERROR: test_12_adds_open_code_closure_without_removing_paths (test_overlay_tools.LiveTemplateConsistencyTests.test_12_adds_open_code_closure_without_removing_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-v7f6_gio\\project'
+
+======================================================================
+ERROR: test_live_template_drift_fails_closed (test_overlay_tools.LiveTemplateConsistencyTests.test_live_template_drift_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-qn62086h\\project'
+
+======================================================================
+ERROR: test_live_template_matches_13_manifest (test_overlay_tools.LiveTemplateConsistencyTests.test_live_template_matches_13_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-yhn0gg8b\\project'
+
+======================================================================
+ERROR: test_chain_rejects_broken_step (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_broken_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-f1f18p_n\\project'
+
+======================================================================
+ERROR: test_chain_rejects_illegal_action (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_illegal_action)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-04_gq4xe\\project'
+
+======================================================================
+ERROR: test_chain_rejects_illegal_receipt_transition (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_illegal_receipt_transition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-zp2_swba\\project'
+
+======================================================================
+ERROR: test_chain_rejects_version_order_violations (test_overlay_tools.StructuralAndSafetyTests.test_chain_rejects_version_order_violations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-and9pd7f\\project'
+
+======================================================================
+ERROR: test_invalid_project_prefix_rejected (test_overlay_tools.StructuralAndSafetyTests.test_invalid_project_prefix_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-sgx6tmio\\project'
+
+======================================================================
+ERROR: test_object_library_complete_and_consistent (test_overlay_tools.StructuralAndSafetyTests.test_object_library_complete_and_consistent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-adhas628\\project'
+
+======================================================================
+ERROR: test_plan_a_assets_removed (test_overlay_tools.StructuralAndSafetyTests.test_plan_a_assets_removed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-w9gm_bu1\\project'
+
+======================================================================
+ERROR: test_structural_chain_files (test_overlay_tools.StructuralAndSafetyTests.test_structural_chain_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-t60_lqrt\\project'
+
+======================================================================
+ERROR: test_target_path_is_directory_blocked (test_overlay_tools.StructuralAndSafetyTests.test_target_path_is_directory_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-qnc33e4_\\project'
+
+======================================================================
+ERROR: test_template_cache_rejection (test_overlay_tools.StructuralAndSafetyTests.test_template_cache_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-ulbbbvyi\\project'
+
+======================================================================
+ERROR: test_write_failure_rolls_back (test_overlay_tools.StructuralAndSafetyTests.test_write_failure_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-2o3q2rzf\\project'
+
+======================================================================
+ERROR: test_clean_10_bodies_merge_once_from_10_canonical_never_land_11 (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_bodies_merge_once_from_10_canonical_never_land_11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-4jfcq8l1\\project'
+
+======================================================================
+ERROR: test_clean_10_command_reference_gets_rules_and_drops_blank (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_command_reference_gets_rules_and_drops_blank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-zin7tpge\\project'
+
+======================================================================
+ERROR: test_clean_10_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_upgrade_applies_and_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-7b9b23er\\project'
+
+======================================================================
+ERROR: test_crlf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_crlf_target_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-unk98lo8\\project'
+
+======================================================================
+ERROR: test_from_version_10_explicit_accepted (test_overlay_tools.UpgradeFrom10Tests.test_from_version_10_explicit_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-u0pqqlqx\\project'
+
+======================================================================
+ERROR: test_lf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_lf_target_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-ze8lfs8k\\project'
+
+======================================================================
+ERROR: test_missing_project_params_without_receipt (test_overlay_tools.UpgradeFrom10Tests.test_missing_project_params_without_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-hfau9yw3\\project'
+
+======================================================================
+ERROR: test_new_file_conflict (test_overlay_tools.UpgradeFrom10Tests.test_new_file_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-d4m9avkc\\project'
+
+======================================================================
+ERROR: test_no_receipt_rejects_from_version_11 (test_overlay_tools.UpgradeFrom10Tests.test_no_receipt_rejects_from_version_11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-hh_p2w85\\project'
+
+======================================================================
+ERROR: test_open_code_new_path_existing_different_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_different_conflicts_zero_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-unbw7p7s\\project'
+
+======================================================================
+ERROR: test_open_code_new_path_existing_identical_is_already_current (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_identical_is_already_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-x3bx3zt1\\project'
+
+======================================================================
+ERROR: test_open_code_new_paths_added_on_upgrade (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_paths_added_on_upgrade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-r0a9l2bj\\project'
+
+======================================================================
+ERROR: test_receipt_param_conflict_fails_closed (test_overlay_tools.UpgradeFrom10Tests.test_receipt_param_conflict_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-ircl23p8\\project'
+
+======================================================================
+ERROR: test_unmodified_canonical_paths_do_not_rewrite_worktree (test_overlay_tools.UpgradeFrom10Tests.test_unmodified_canonical_paths_do_not_rewrite_worktree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-vt56k7u9\\project'
+
+======================================================================
+ERROR: test_unsupported_source_version (test_overlay_tools.UpgradeFrom10Tests.test_unsupported_source_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-cdics_cs\\project'
+
+======================================================================
+ERROR: test_upgrade_does_not_touch_state_or_user_files (test_overlay_tools.UpgradeFrom10Tests.test_upgrade_does_not_touch_state_or_user_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-cadv526t\\project'
+
+======================================================================
+ERROR: test_user_edit_away_from_change_regions_merges (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_away_from_change_regions_merges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-jddu_6oa\\project'
+
+======================================================================
+ERROR: test_user_edit_overlapping_change_region_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_overlapping_change_region_conflicts_zero_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-ej1kdfec\\project'
+
+======================================================================
+ERROR: test_11_receipt_upgrade_does_not_touch_state_or_user_files (test_overlay_tools.UpgradeFrom11Tests.test_11_receipt_upgrade_does_not_touch_state_or_user_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-kukeqb51\\project'
+
+======================================================================
+ERROR: test_11_receipt_with_mismatched_project_name_fails_closed (test_overlay_tools.UpgradeFrom11Tests.test_11_receipt_with_mismatched_project_name_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-d_8e_hz7\\project'
+
+======================================================================
+ERROR: test_11_upgrade_conflict_zero_write_keeps_11_receipt (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_conflict_zero_write_keeps_11_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-z1q8x0eu\\project'
+
+======================================================================
+ERROR: test_11_upgrade_multiple_conflicts_are_reported_with_candidate (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_multiple_conflicts_are_reported_with_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-4ruxyvhz\\project'
+
+======================================================================
+ERROR: test_11_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_preserves_nonoverlapping_customization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-lrophsso\\project'
+
+======================================================================
+ERROR: test_clean_11_receipt_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom11Tests.test_clean_11_receipt_upgrade_applies_and_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-1va1qrd6\\project'
+
+======================================================================
+ERROR: test_sources_use_only_their_adjacent_structural_steps (test_overlay_tools.UpgradeFrom11Tests.test_sources_use_only_their_adjacent_structural_steps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-z_uoc42r\\project'
+
+======================================================================
+ERROR: test_12_preflight_zero_write_on_gitignore_add_conflict (test_overlay_tools.UpgradeFrom12Tests.test_12_preflight_zero_write_on_gitignore_add_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-pwt61jdv\\project'
+
+======================================================================
+ERROR: test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file (test_overlay_tools.UpgradeFrom12Tests.test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-qm20_3ar\\project'
+
+======================================================================
+ERROR: test_12_receipt_with_mismatched_project_name_fails_closed (test_overlay_tools.UpgradeFrom12Tests.test_12_receipt_with_mismatched_project_name_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-4ctesimc\\project'
+
+======================================================================
+ERROR: test_12_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom12Tests.test_12_upgrade_preserves_nonoverlapping_customization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 219, in setUp
+    self.project.mkdir()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 722, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] �ܾ����ʡ�: 'C:\\Users\\10671\\AppData\\Local\\Temp\\trellisforge-test-y3sv5v6a\\project'
+
+----------------------------------------------------------------------
+Ran 67 tests in 0.067s
+
+FAILED (errors=67)

@@ -4,7 +4,7 @@
 # TrellisForge version (update-embedded-c-overlay.ps1).
 #
 # Contract (tools spec `tooling/powershell.md`):
-#   - Target root must be a real Git worktree root that ran `trellis init`.
+#   - Target root must be a real Git worktree root (upgrade requires existing .trellis state).
 #   - Paths are handled with -LiteralPath; relative paths that escape the
 #     target root, absolute paths, or control-char/glob patterns are rejected.
 #   - Text is read/written as UTF-8 without BOM; CRLF and LF are treated as
@@ -35,6 +35,7 @@ $ErrorActionPreference = 'Stop'
 
 function Test-OverlayHasProperty {
     param($Object, [string]$Name)
+    if ($Object -is [System.Collections.IDictionary]) { return $Object.Contains($Name) }
     return $null -ne $Object -and $Object.psobject.Properties.Name -contains $Name
 }
 
@@ -86,6 +87,7 @@ function Assert-OverlaySafeRelative {
         throw "路径逃逸目标仓库根目录: $Relative"
     }
     $segments = $Relative.Split(@('/', '\'), [System.StringSplitOptions]::RemoveEmptyEntries)
+    $ancestor = $rootFull
     foreach ($segment in $segments) {
         if ($segment -eq '..') {
             throw "路径包含上级目录引用: $Relative"
@@ -95,6 +97,11 @@ function Assert-OverlaySafeRelative {
         }
         if ($segment.IndexOfAny([char[]]@('*', '?', '[')) -ge 0) {
             throw "路径包含目录/文件名通配符: $Relative"
+        }
+        $ancestor = [System.IO.Path]::Combine($ancestor, $segment)
+        $attributes = ([System.IO.FileInfo]::new($ancestor)).Attributes
+        if ([int]$attributes -ne -1 -and ($attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+            throw "目标路径经过文件系统链接: $ancestor"
         }
     }
     return $full
@@ -191,16 +198,17 @@ function Get-OverlayStructuralDir {
 
 function Assert-OverlayTargetRoot {
     # Requires TargetRoot to be an existing container, a Git work-tree root,
-    # and to have run `trellis init` (a .trellis directory exists).
+    # Upgrade callers also require existing project state.
     param(
-        [Parameter(Mandatory = $true)][string]$TargetRoot
+        [Parameter(Mandatory = $true)][string]$TargetRoot,
+        [switch]$AllowNewProject
     )
     $targetFull = [System.IO.Path]::GetFullPath($TargetRoot)
     if (-not (Test-Path -LiteralPath $targetFull -PathType Container)) {
         throw "目标目录不存在: $targetFull"
     }
-    if (-not (Test-Path -LiteralPath (Join-Path $targetFull '.trellis') -PathType Container)) {
-        throw "请先在目标仓库运行 trellis init: $targetFull"
+    if (-not $AllowNewProject -and -not (Test-Path -LiteralPath (Join-Path $targetFull '.trellis') -PathType Container)) {
+        throw "目标缺少 .trellis，请从 Forge 发布包运行 tools/install-embedded-c-overlay.ps1 首次安装: $targetFull"
     }
     & git -C $targetFull rev-parse --show-toplevel 2>$null | Out-Null
     if ($LASTEXITCODE -ne 0) {
@@ -413,7 +421,7 @@ function Get-OverlayVersionManifest {
         }
         $seen[$relative] = $true
         $ownership = [string]$entry.ownership
-        if ($ownership -notin @('managed', 'adoption-baseline')) {
+        if ($ownership -notin @('managed', 'adoption-baseline', 'seeded')) {
             throw "版本清单所有权不受支持: ownership=$ownership path=$relative"
         }
         $canon = [string]$entry.canonical_sha256
@@ -504,12 +512,16 @@ function Get-OverlayStructuralChain {
     }
 
     $structuralDir = Get-OverlayStructuralDir -Overlay $Overlay
-    $allowedActions = @('rename', 'remove', 'receipt')
+    $allowedActions = @('rename', 'remove', 'receipt', 'ownership')
     $allowedTransitions = @('bootstrap-schema-1', 'preserve-schema-1')
     $steps = @()
     $aggregatedActions = @()
     $transitions = @()
     $seenSteps = @{}
+    $seenOwnership = @{}
+    $renamePaths = @{}
+    $seededPaths = @{}
+    $exitedSeededPaths = @{}
     for ($i = $fromIndex; $i -lt $toIndex; $i++) {
         $left = $manifestedVersions[$i]
         $right = $manifestedVersions[$i + 1]
@@ -527,12 +539,71 @@ function Get-OverlayStructuralChain {
             [string]$step.to_version -ne $right) {
             throw "结构迁移链版本不匹配: $stepKey（文件声明 from=$($step.from_version) to=$($step.to_version)）"
         }
+        $leftFiles = @{}
+        $rightFiles = @{}
+        foreach ($entry in (Get-OverlayVersionManifest -Overlay $Overlay -Version $left).Files) { $leftFiles[$entry.Path] = $entry }
+        foreach ($entry in (Get-OverlayVersionManifest -Overlay $Overlay -Version $right).Files) { $rightFiles[$entry.Path] = $entry }
+        $stepOwnership = @{}
+        $stepRemoves = @{}
         foreach ($action in @($step.actions)) {
             $kind = [string]$action.action
             if ($kind -notin $allowedActions) {
                 throw "结构迁移动作不受支持: action=$kind（$stepKey，白名单: $($allowedActions -join ', ')）"
             }
+            if ($kind -eq 'ownership') {
+                $path = [string]$action.path
+                Assert-OverlaySafeRelative -Relative $path -TargetRoot $historyRoot | Out-Null
+                if ([string]$action.to -ne 'seeded' -or $seenOwnership.ContainsKey($path) -or
+                    -not $leftFiles.ContainsKey($path) -or -not $rightFiles.ContainsKey($path) -or
+                    $leftFiles[$path].Ownership -notin @('managed', 'adoption-baseline') -or
+                    $rightFiles[$path].Ownership -ne 'seeded') {
+                    throw "unsupported: 非法或重复 ownership 动作: $path ($stepKey)"
+                }
+                $seenOwnership[$path] = $true
+                $stepOwnership[$path] = $true
+            }
+            if ($kind -eq 'rename') {
+                foreach ($field in @('path', 'from', 'to')) {
+                    if (Test-OverlayHasProperty -Object $action -Name $field) { $renamePaths[[string]$action.$field] = $true }
+                }
+            }
+            if ($kind -eq 'remove') { $stepRemoves[[string]$action.path] = $true }
             $aggregatedActions += $action
+        }
+        foreach ($path in $leftFiles.Keys) {
+            if ($leftFiles[$path].Ownership -eq 'seeded') { $seededPaths[$path] = $true }
+        }
+        foreach ($path in $rightFiles.Keys) {
+            if ($seededPaths.ContainsKey($path) -and $rightFiles[$path].Ownership -ne 'seeded') {
+                throw "unsupported: seeded 路径不能重新接管: $path ($stepKey)"
+            }
+            if ($exitedSeededPaths.ContainsKey($path)) {
+                # A direct source-to-target merge cannot establish which seed
+                # lifecycle owns the user's surviving or deleted file.
+                throw "unsupported: seeded 路径退出后重现有歧义: $path ($stepKey)"
+            }
+        }
+        foreach ($path in $leftFiles.Keys) {
+            if (-not $rightFiles.ContainsKey($path)) {
+                if ($leftFiles[$path].Ownership -eq 'seeded') {
+                    if (-not $stepRemoves.ContainsKey($path)) {
+                        throw "unsupported: seeded 路径退出缺少 remove 动作: $path ($stepKey)"
+                    }
+                    $exitedSeededPaths[$path] = $true
+                }
+                continue
+            }
+            $before = $leftFiles[$path].Ownership
+            $after = $rightFiles[$path].Ownership
+            if ($before -eq 'seeded' -and $after -ne 'seeded') {
+                throw "unsupported: seeded 路径不能重新接管: $path ($stepKey)"
+            }
+            if ($before -ne 'seeded' -and $after -eq 'seeded' -and -not $stepOwnership.ContainsKey($path)) {
+                throw "unsupported: 缺少 ownership 动作: $path ($stepKey)"
+            }
+        }
+        foreach ($path in $rightFiles.Keys) {
+            if ($rightFiles[$path].Ownership -eq 'seeded') { $seededPaths[$path] = $true }
         }
         $transition = [string]$step.receipt_transition
         if ([string]::IsNullOrWhiteSpace($transition)) {
@@ -543,6 +614,9 @@ function Get-OverlayStructuralChain {
         }
         $transitions += $transition
         $steps += $step
+    }
+    foreach ($path in $seenOwnership.Keys) {
+        if ($renamePaths.ContainsKey($path)) { throw "unsupported: 不支持 rename 与 ownership 组合: $path" }
     }
     return [pscustomobject]@{
         FromVersion       = $FromVersion
@@ -565,7 +639,7 @@ function Assert-OverlayLiveTemplateMatchesManifest {
     )
     $mismatches = @()
     foreach ($entry in $Manifest.Files) {
-        if ($entry.Ownership -ne 'managed') { continue }
+        if ($entry.Ownership -notin @('managed', 'seeded')) { continue }
         $relative = $entry.Path
         if ($relative -eq 'AGENTS.md.trellisforge-template') {
             # AGENTS.md.trellisforge-template is produced at install time from
@@ -667,6 +741,143 @@ function New-OverlayReceiptPayload {
     return (Get-OverlayNormalizedText -Text ($payload | ConvertTo-Json -Depth 5))
 }
 
+function Get-OverlaySlotDocument {
+    # Scan original UTF-8 bytes; offsets and bodies never pass through newline
+    # normalization. Only the official skeleton is normalized for git merge.
+    param(
+        [Parameter(Mandatory = $true)][AllowEmptyCollection()][byte[]]$Bytes,
+        [bool]$IsToml = $false
+    )
+    $utf8 = [System.Text.UTF8Encoding]::new($false, $true)
+    $text = $utf8.GetString($Bytes)
+    if (-not $text.Contains('tf:slot')) {
+        if ($text.Length -gt 0 -and $text[0] -eq [char]0xfeff) { $text = $text.Substring(1) }
+        return [pscustomobject]@{ Slots = @{}; Ordered = @(); Skeleton = (Get-OverlayNormalizedText -Text $text) }
+    }
+    $slots = @{}
+    $ordered = [System.Collections.ArrayList]::new()
+    $open = $null
+    $lineStart = 0
+    for ($pos = 0; $pos -le $Bytes.Length; $pos++) {
+        if ($pos -lt $Bytes.Length -and $Bytes[$pos] -ne 10) { continue }
+        $length = $pos - $lineStart
+        if ($length -gt 0 -and $Bytes[$pos - 1] -eq 13) { $length-- }
+        $line = $utf8.GetString($Bytes, $lineStart, $length)
+        if ($line.Contains('tf:slot')) {
+            $match = [regex]::Match($line, '^[ \t]*(?:(<!--)[ \t]+tf:slot[ \t]+([a-z][a-z0-9-]*)[ \t]+(START|END)[ \t]+-->|(#|//)[ \t]+tf:slot[ \t]+([a-z][a-z0-9-]*)[ \t]+(START|END))[ \t]*$')
+            if (-not $match.Success) { throw 'unsupported: 损坏的 tf:slot 标记' }
+            if ($match.Groups[1].Success) {
+                $syntax = '<!--'
+                $name = $match.Groups[2].Value
+                $kind = $match.Groups[3].Value
+            }
+            else {
+                $syntax = $match.Groups[4].Value
+                $name = $match.Groups[5].Value
+                $kind = $match.Groups[6].Value
+            }
+            if ($kind -eq 'START') {
+                if ($null -ne $open -or $slots.ContainsKey($name) -or $pos -eq $Bytes.Length) { throw "unsupported: 嵌套/重复/无换行槽位: $name" }
+                $open = [pscustomobject]@{ Name = $name; Syntax = $syntax; BodyStart = $pos + 1; MarkerStart = $lineStart }
+            }
+            else {
+                if ($null -eq $open -or $open.Name -cne $name -or $open.Syntax -cne $syntax) { throw "unsupported: 槽位标记不配对: $name" }
+                $body = [byte[]]::new($lineStart - $open.BodyStart)
+                [Array]::Copy($Bytes, $open.BodyStart, $body, 0, $body.Length)
+                $slot = [pscustomobject]@{ Name = $name; BodyStart = $open.BodyStart; BodyEnd = $lineStart; Body = $body; MarkerStart = $open.MarkerStart }
+                if ($IsToml) {
+                    $bodyText = $utf8.GetString($body)
+                    if ($bodyText.Contains("'''" ) -or $bodyText -match '[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f]') { throw "unsupported: 槽体破坏 TOML literal 字符串: $name" }
+                    $literal = [regex]::Match($text, "(?s)developer_instructions[ \t]*=[ \t]*'''(.*?)'''")
+                    $markerChar = $utf8.GetString($Bytes, 0, $slot.MarkerStart).Length
+                    $endChar = $utf8.GetString($Bytes, 0, $pos).Length
+                    if (-not $literal.Success -or $markerChar -lt $literal.Groups[1].Index -or $endChar -gt ($literal.Groups[1].Index + $literal.Groups[1].Length)) { throw "unsupported: TOML 槽必须在 developer_instructions literal 字符串内: $name" }
+                }
+                $slots[$name] = $slot
+                $null = $ordered.Add($slot)
+                $open = $null
+            }
+        }
+        $lineStart = $pos + 1
+    }
+    if ($null -ne $open) { throw "unsupported: 槽位缺少 END: $($open.Name)" }
+    $stream = [System.IO.MemoryStream]::new()
+    try {
+        $cursor = 0
+        foreach ($slot in $ordered) {
+            $stream.Write($Bytes, $cursor, $slot.BodyStart - $cursor)
+            $placeholder = $utf8.GetBytes("<!-- tf-body $($slot.Name) -->`n")
+            $stream.Write($placeholder, 0, $placeholder.Length)
+            $cursor = $slot.BodyEnd
+        }
+        $stream.Write($Bytes, $cursor, $Bytes.Length - $cursor)
+        $skeletonText = $utf8.GetString($stream.ToArray())
+        if ($skeletonText.Length -gt 0 -and $skeletonText[0] -eq [char]0xfeff) { $skeletonText = $skeletonText.Substring(1) }
+        $skeleton = Get-OverlayNormalizedText -Text $skeletonText
+    }
+    finally { $stream.Dispose() }
+    return [pscustomobject]@{ Slots = $slots; Ordered = @($ordered); Skeleton = $skeleton }
+}
+
+function Assert-OverlaySlotInputs {
+    param(
+        [AllowEmptyString()][string]$OldText,
+        [AllowEmptyCollection()][byte[]]$CurrentBytes,
+        [AllowEmptyString()][string]$NewText,
+        [bool]$IsToml = $false
+    )
+    $utf8 = [System.Text.UTF8Encoding]::new($false, $true)
+    $old = Get-OverlaySlotDocument -Bytes $utf8.GetBytes($OldText) -IsToml $IsToml
+    $new = Get-OverlaySlotDocument -Bytes $utf8.GetBytes($NewText) -IsToml $IsToml
+    $current = Get-OverlaySlotDocument -Bytes $CurrentBytes -IsToml $IsToml
+    foreach ($name in $current.Slots.Keys) {
+        if (-not $old.Slots.ContainsKey($name) -and -not $new.Slots.ContainsKey($name)) { throw "unsupported: 未知槽位: $name" }
+    }
+    foreach ($name in $old.Slots.Keys) {
+        if (-not $current.Slots.ContainsKey($name)) { throw "unsupported: 删除了既有槽位标记: $name" }
+    }
+    return [pscustomobject]@{ Old = $old; Current = $current; New = $new }
+}
+
+function Invoke-OverlaySlotMerge {
+    param(
+        [Parameter(Mandatory = $true)][object]$Documents,
+        [bool]$UseCrLf = $false,
+        [bool]$IsToml = $false
+    )
+    $utf8 = [System.Text.UTF8Encoding]::new($false, $true)
+    foreach ($name in $Documents.Old.Slots.Keys) {
+        if ($Documents.New.Slots.ContainsKey($name)) { continue }
+        $body = $Documents.Current.Slots[$name].Body
+        if ($body.Length -ne 0 -and
+            (Get-OverlayNormalizedText -Text $utf8.GetString($body)) -cne
+            (Get-OverlayNormalizedText -Text $utf8.GetString($Documents.Old.Slots[$name].Body))) {
+            return [pscustomobject]@{ ExitCode = 1; MergedText = $null; Bytes = $null; Error = "删除用户定制槽位: $name" }
+        }
+    }
+    $merge = Invoke-OverlayThreeWayMerge -OldText $Documents.Old.Skeleton -CurrentText $Documents.Current.Skeleton -NewText $Documents.New.Skeleton
+    if ($merge.ExitCode -ne 0) { return [pscustomobject]@{ ExitCode = $merge.ExitCode; MergedText = $merge.MergedText; Bytes = $null; Error = $merge.Error } }
+    $mergedBytes = $utf8.GetBytes((ConvertTo-OverlayLineEndings -Text $merge.MergedText -UseCrLf $UseCrLf))
+    $layout = Get-OverlaySlotDocument -Bytes $mergedBytes -IsToml $IsToml
+    if ($layout.Slots.Count -ne $Documents.New.Slots.Count) { throw 'unsupported: 合并后槽位布局不匹配' }
+    $stream = [System.IO.MemoryStream]::new()
+    try {
+        $cursor = 0
+        foreach ($slot in $layout.Ordered) {
+            if (-not $Documents.New.Slots.ContainsKey($slot.Name)) { throw 'unsupported: 合并后出现未知槽位' }
+            $stream.Write($mergedBytes, $cursor, $slot.BodyStart - $cursor)
+            $body = if ($Documents.Current.Slots.ContainsKey($slot.Name)) { $Documents.Current.Slots[$slot.Name].Body } else { $Documents.New.Slots[$slot.Name].Body }
+            $stream.Write($body, 0, $body.Length)
+            $cursor = $slot.BodyEnd
+        }
+        $stream.Write($mergedBytes, $cursor, $mergedBytes.Length - $cursor)
+        $result = $stream.ToArray()
+    }
+    finally { $stream.Dispose() }
+    Get-OverlaySlotDocument -Bytes $result -IsToml $IsToml | Out-Null
+    return [pscustomobject]@{ ExitCode = 0; MergedText = $utf8.GetString($result); Bytes = $result; Error = $null }
+}
+
 function Invoke-OverlayThreeWayMerge {
     # Text three-way merge via `git merge-file`. Inputs may be CRLF or LF;
     # the merge runs on LF-normalized text and returns LF-normalized text.
@@ -746,7 +957,7 @@ function Invoke-OverlayApply {
     # rethrows with the write error plus rollout status.
     param(
         [Parameter(Mandatory = $true)][string]$TargetRoot,
-        [Parameter(Mandatory = $true)][object[]]$Writes,
+        [Parameter(Mandatory = $true)][AllowEmptyCollection()][object[]]$Writes,
         [string]$NewReceiptContent = $null,
         [string]$ReceiptRelative = '.trellis/trellisforge.json',
         [string]$BackupEntryName = 'trellisforge-backup',
@@ -763,15 +974,18 @@ function Invoke-OverlayApply {
             throw "目标路径是目录，无法写入文件: $target"
         }
         $action = 'overwrite'
-        if (Test-OverlayHasProperty -Object $item -Name 'Action' -and -not [string]::IsNullOrWhiteSpace([string]$item.Action)) {
+        if ((Test-OverlayHasProperty -Object $item -Name 'Action') -and -not [string]::IsNullOrWhiteSpace([string]$item.Action)) {
             $action = [string]$item.Action
         }
+        if ($action -eq 'create' -and $existed) { throw "初始化文件已存在: $target" }
         $plan += [pscustomobject]@{
             Relative = $relative
             Target   = $target
             Content  = [string]$item.Content
+            Bytes    = $(if (Test-OverlayHasProperty -Object $item -Name 'Bytes') { $item.Bytes } else { $null })
             Action   = $action
             Existed  = $existed
+            Created  = $false
         }
     }
 
@@ -830,7 +1044,20 @@ function Invoke-OverlayApply {
         foreach ($item in $plan) {
             $parent = Split-Path -Parent $item.Target
             New-Item -ItemType Directory -Path $parent -Force -ErrorAction Stop | Out-Null
-            Write-OverlayContentText -Path $item.Target -Content $item.Content
+            if ($item.Action -eq 'create') {
+                $stream = [System.IO.File]::Open($item.Target, [System.IO.FileMode]::CreateNew)
+                try {
+                    $item.Created = $true
+                    $buffer = (Get-OverlayUtf8NoBom).GetBytes($item.Content)
+                    $stream.Write($buffer, 0, $buffer.Length)
+                } finally { $stream.Dispose() }
+            }
+            elseif ($null -ne $item.Bytes) {
+                [System.IO.File]::WriteAllBytes($item.Target, [byte[]]$item.Bytes)
+            }
+            else {
+                Write-OverlayContentText -Path $item.Target -Content $item.Content
+            }
         }
 
         if ($NewReceiptContent) {
@@ -849,7 +1076,7 @@ function Invoke-OverlayApply {
                         Copy-Item -LiteralPath $backupFile -Destination $item.Target -Force -ErrorAction Stop
                     }
                 }
-                elseif (-not $item.Existed) {
+                elseif (-not $item.Existed -and ($item.Action -ne 'create' -or $item.Created)) {
                     if (Test-Path -LiteralPath $item.Target -PathType Leaf) {
                         Remove-Item -LiteralPath $item.Target -Force -ErrorAction SilentlyContinue
                     }
@@ -915,6 +1142,9 @@ Export-ModuleMember -Function @(
     'Read-OverlayReceipt',
     'New-OverlayReceiptPayload',
     'Invoke-OverlayThreeWayMerge',
+    'Get-OverlaySlotDocument',
+    'Assert-OverlaySlotInputs',
+    'Invoke-OverlaySlotMerge',
     'Invoke-OverlayApply',
     'Get-OverlayNormalizedText',
     'Test-OverlayTextUsesCrLf',

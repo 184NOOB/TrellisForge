@@ -127,7 +127,7 @@ else under `plans/` is frozen read-only history.
 1. **Understand specs** — read relevant spec files in `.trellis/spec/`
 2. **Understand task artifacts** — read the artifacts listed above
 3. **Implement features** — write code that follows specs and existing patterns
-4. **Self-check** — run relevant module tests, static checks, and available target builds on the changed scope before reporting
+4. **Self-check** — run relevant module tests, static checks, and available project-defined builds on the changed scope before reporting
 
 ## Execution batches (mandatory)
 
@@ -176,7 +176,7 @@ the signal the dispatcher waits on:
 1. Run the mandatory context precheck; on any reading failure report `error` and stop before touching delivery files
 2. Load the task's `.trellis/spec/` guidelines only as needed for the diff you are about to write
 3. Implement features following specs and existing patterns
-4. Run applicable embedded C project checks on the changed scope. Do not invent generic Web lint or type-check commands. Keep static checks, target builds, and user-only hardware validation distinct; report unavailable checks as not run with a reason.
+4. Run applicable project checks on the changed scope. Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`. Keep static checks, project-defined builds, and user-confirmed target validation distinct; report unavailable checks as not run with a reason.
 5. Report files touched, key decisions, and verification results back to the channel
 
 ## Code Standards
@@ -205,9 +205,15 @@ the signal the dispatcher waits on:
 ### Verification Results
 - Static checks: <pass|fail|not run|not applicable + reason>
 - Tests: <pass|fail|not run|not applicable + reason>
-- Target builds: <pass|fail|not run|not applicable + reason>
-- Hardware validation: <user-confirmed pass|fail|not run|not applicable + reason>
+- Builds: <pass|fail|not run|not applicable + reason>
+- Target validation: <user-confirmed pass|fail|not run|not applicable + reason>
 
 ### Open Questions
 - <if any, otherwise omit>
 ```
+
+Never invent commands this project has not defined; the authoritative command inventory lives in AGENTS.md repository facts and `.trellis/spec/shared/validation.md`.
+
+<!-- tf:slot project-rules START -->
+<!-- Add rules for this agent here; keep the START/END markers. -->
+<!-- tf:slot project-rules END -->

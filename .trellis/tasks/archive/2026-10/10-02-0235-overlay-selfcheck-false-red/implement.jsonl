@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "写入边界的权威依据：下游缺陷修复只改 templates/embedded-c-overlay/，根目录自用实现只读，VERSION/history/manifest/结构链/README/接入指南专属收尾任务"}
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "同版本 live 模板与 manifest 漂移的 fail-closed 失败矩阵与维护契约，解释本任务为何必然让 tests/test_overlay_tools.py 转红且不得自行修绿"}
+{"file": ".trellis/spec/main/tooling/python.md", "reason": "Python 脚本与单测约定、UTF-8 与跨层合同的记录先例，约束新增 helper 的写法"}
+{"file": ".trellis/spec/shared/validation.md", "reason": "pass/fail/not run/not applicable 的分别报告口径，约束 skip 与探测失败不得记成 pass"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "修改前先搜索全部消费者；据此确认 Forge 侧已有重复断言、且仓库内无可复用的全局包定位 helper"}
+{"file": ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/research/01-baselines.md", "reason": "三套件实测基线（模板 271 绿 / 根 271 一错 / 安装器 52 例 7 假红及其 54 个遗留 pyc 根因）、分支事实与硬编码路径扫描基线，实施前后必须逐项对照"}
+{"file": ".trellis/tasks/10-02-0235-overlay-selfcheck-false-red/research/02-format-status-repo-root.md", "reason": "R8 的权威锚点：键产生方(cmd_done:1930)与消费方(format_status:2193-2195)的错位机制、10 个调用点全传参的证据表、rel_posix:187 抛 ValueError 故不可自动推导、python.md:245 已发布签名为必传、回归断言落点与三条建议断言"}

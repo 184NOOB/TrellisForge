@@ -2120,7 +2120,7 @@ def _frozen_plan_summaries(task_dir: Path) -> list[str]:
     return lines
 
 
-def format_status(task_dir: Path, repo_root: Path | None = None, *, verbose: bool = True) -> str:
+def format_status(task_dir: Path, repo_root: Path, *, verbose: bool = True) -> str:
     if not plan_exists(task_dir):
         return "no execution plan yet — create execution-plan.json, then run plan.py validate"
     plan = load_plan(task_dir)
@@ -2191,7 +2191,7 @@ def format_status(task_dir: Path, repo_root: Path | None = None, *, verbose: boo
                     if isinstance(entry, dict) and entry.get("artifact")
                 }
                 report_key = _artifact_requirement_key(
-                    repo_root or live_dir, live_dir, REPORT_FILE
+                    repo_root, live_dir, REPORT_FILE
                 )
                 if not (live_dir / REPORT_FILE).is_file():
                     marks.append(f"missing {REPORT_FILE} file")

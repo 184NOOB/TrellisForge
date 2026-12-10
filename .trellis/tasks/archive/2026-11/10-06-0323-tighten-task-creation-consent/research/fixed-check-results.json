@@ -1,0 +1,340 @@
+{
+  "template": {
+    "log": "fixed-template.txt",
+    "result": "pass",
+    "failure_count": 0,
+    "added_failures": [],
+    "summary": [
+      "Ran 275 tests in 17.225s",
+      "OK"
+    ]
+  },
+  "root": {
+    "log": "fixed-root.txt",
+    "result": "pass",
+    "failure_count": 0,
+    "added_failures": [],
+    "summary": [
+      "Ran 271 tests in 18.342s",
+      "OK (skipped=1)"
+    ]
+  },
+  "installer": {
+    "command": [
+      "C:\\Users\\10671\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 1,
+    "log": "final-installer-clean-cache.txt",
+    "failure_count": 29,
+    "added_failures": [],
+    "removed_failures": [],
+    "failure_reasons": [
+      {
+        "failure": "test_blank_target_install_without_force (test_overlay_tools.InstallTests.test_blank_target_install_without_force)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_conflict_preview_blocks_without_force (test_overlay_tools.InstallTests.test_conflict_preview_blocks_without_force)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_force_backup_and_placeholder_replacement (test_overlay_tools.InstallTests.test_force_backup_and_placeholder_replacement)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_fresh_install_full_13_writes_receipt (test_overlay_tools.InstallTests.test_fresh_install_full_13_writes_receipt)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_install_does_not_touch_trellis_state_or_user_files (test_overlay_tools.InstallTests.test_install_does_not_touch_trellis_state_or_user_files)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_receipt_baseline_eq_installed_on_clean_install (test_overlay_tools.InstallTests.test_receipt_baseline_eq_installed_on_clean_install)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_live_template_matches_13_manifest (test_overlay_tools.LiveTemplateConsistencyTests.test_live_template_matches_13_manifest)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_write_failure_rolls_back (test_overlay_tools.StructuralAndSafetyTests.test_write_failure_rolls_back)",
+        "manifest_drift": false,
+        "cache_rejection": false,
+        "identical_baseline_block": true
+      },
+      {
+        "failure": "test_clean_10_bodies_merge_once_from_10_canonical_never_land_11 (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_bodies_merge_once_from_10_canonical_never_land_11)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_clean_10_command_reference_gets_rules_and_drops_blank (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_command_reference_gets_rules_and_drops_blank)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_clean_10_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_upgrade_applies_and_is_idempotent)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_crlf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_crlf_target_clean)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_from_version_10_explicit_accepted (test_overlay_tools.UpgradeFrom10Tests.test_from_version_10_explicit_accepted)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_lf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_lf_target_clean)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_new_file_conflict (test_overlay_tools.UpgradeFrom10Tests.test_new_file_conflict)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_open_code_new_path_existing_different_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_different_conflicts_zero_write)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_open_code_new_path_existing_identical_is_already_current (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_identical_is_already_current)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_open_code_new_paths_added_on_upgrade (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_paths_added_on_upgrade)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_unmodified_canonical_paths_do_not_rewrite_worktree (test_overlay_tools.UpgradeFrom10Tests.test_unmodified_canonical_paths_do_not_rewrite_worktree)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_upgrade_does_not_touch_state_or_user_files (test_overlay_tools.UpgradeFrom10Tests.test_upgrade_does_not_touch_state_or_user_files)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_user_edit_away_from_change_regions_merges (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_away_from_change_regions_merges)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_user_edit_overlapping_change_region_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_overlapping_change_region_conflicts_zero_write)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_11_upgrade_conflict_zero_write_keeps_11_receipt (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_conflict_zero_write_keeps_11_receipt)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_11_upgrade_multiple_conflicts_are_reported_with_candidate (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_multiple_conflicts_are_reported_with_candidate)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_11_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_preserves_nonoverlapping_customization)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_clean_11_receipt_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom11Tests.test_clean_11_receipt_upgrade_applies_and_is_idempotent)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_12_preflight_zero_write_on_gitignore_add_conflict (test_overlay_tools.UpgradeFrom12Tests.test_12_preflight_zero_write_on_gitignore_add_conflict)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file (test_overlay_tools.UpgradeFrom12Tests.test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      },
+      {
+        "failure": "test_12_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom12Tests.test_12_upgrade_preserves_nonoverlapping_customization)",
+        "manifest_drift": true,
+        "cache_rejection": false,
+        "identical_baseline_block": false
+      }
+    ],
+    "summary": [
+      "Ran 67 tests in 138.456s",
+      "FAILED (failures=29)"
+    ],
+    "raw_suite_result": "fail",
+    "baseline_comparison_result": "pass",
+    "result": "fail"
+  },
+  "final-template": {
+    "command": [
+      "C:\\Users\\10671\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "templates/embedded-c-overlay/.trellis/scripts/tests",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0,
+    "result": "pass",
+    "log": "final-template.txt"
+  },
+  "final-consent": {
+    "command": [
+      "C:\\Users\\10671\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-B",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\verify_consent.py"
+    ],
+    "exit_code": 0,
+    "result": "pass",
+    "log": "final-consent.txt"
+  },
+  "final-research-syntax": {
+    "command": [
+      "C:\\Users\\10671\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-m",
+      "py_compile",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\adjudicate_behavior.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\build_validation_fixture.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\compare_suites.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\implement_template.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\inspect_behavior_evidence.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\record_v2_preparation.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_behavior_followups.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_behavior_matrix.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_claude_behavior.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_final_direct_regression.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_host_probe.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_ordinary_final.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_partial_regression.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\run_remaining_behavior.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\summarize_fixed_checks.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\verify_after_fixes.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\verify_consent.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\verify_multimodule_fixture.py",
+      "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\verify_routing_hints.py"
+    ],
+    "exit_code": 0,
+    "result": "pass",
+    "log": "final-research-syntax.txt"
+  },
+  "final-diff": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "result": "pass",
+    "log": "final-diff.txt"
+  },
+  "V1": {
+    "cases": 57,
+    "checks": 369,
+    "result": "pass",
+    "log": "fixed-routing.txt",
+    "scope": "Hook/JS and workflow unchanged since this actual carrier run; final AGENTS-only clarification checked by V0, template tests and native M5."
+  },
+  "syntax": {
+    "result": "pass",
+    "logs": [
+      "final-hook-syntax.txt",
+      "fixed-javascript.txt",
+      "fixed-diff.txt"
+    ],
+    "source": "verify_after_fixes.py real command outputs (exit 0); aggregation failed only on legacy baseline log decoding, repaired without rerunning unaffected checks.",
+    "cache_isolation": "compile_hook_syntax.py writes only research/hook-syntax-cache; four owned template caches backed up and removed"
+  },
+  "template_hashes": {
+    ".trellis/workflow.md": "1f57cde352712d86d58dd0dab48679e4ecaffcdb79cf0708be882f5c03528682",
+    ".claude/hooks/session-start.py": "6552e396f4ac3840db6b111b1019199e6ce43ff4604889bf1d8914a4cb3ac030",
+    ".codex/hooks/session-start.py": "52449235a7082d2de4f92d35630b3b18d8137d1c6dfd6f4fd4c57189b070f1db",
+    ".opencode/lib/session-utils.js": "a97c6b1c72fe84a1648bd176c3fd2530e2d12c989277f7ccc14e4c4fc474f1b9",
+    ".opencode/commands/trellis/start.md": "9bab79cbba370a19294162661b69f7f0b1421a93288a7dcca5176806535fe1e9",
+    ".opencode/skills/trellis-brainstorm/SKILL.md": "9ca575975f7df556486d9383d79594d0fde146bc3d8c53495d82ef57e44ebebb",
+    "AGENTS.md.template": "bc6360a17b4b465e95d5e6c508c365ec1fec59b6ec115fbee4e55553eaa9664c",
+    ".agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md": "e31bf442d47eca9540860d9a3fe20abaac94b492b9053098146b238d36447afb",
+    ".opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md": "e31bf442d47eca9540860d9a3fe20abaac94b492b9053098146b238d36447afb",
+    ".agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md": "d07582535718f1e08b99493369c4f80112429d92701535be59027512adfb3750",
+    ".opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md": "d07582535718f1e08b99493369c4f80112429d92701535be59027512adfb3750",
+    ".agents/skills/trellis-finish-work/SKILL.md": "89a1a8cfd902312d3e6f77d926a5717fe146372d8a0fde0d0781ab661dd35b66",
+    ".opencode/skills/trellis-finish-work/SKILL.md": "89a1a8cfd902312d3e6f77d926a5717fe146372d8a0fde0d0781ab661dd35b66",
+    ".opencode/skills/trellis-check/SKILL.md": "fd795ffafa0c5bc663fff8a8b1ac71f5998e3078ea936bee6e864d07dc1cac54",
+    ".codex/hooks/inject-workflow-state.py": "e19db07108573e0b046080d1d3a65a665b43d0ae49bbce6d4aa9ebe9d2ce4a57",
+    ".claude/hooks/inject-workflow-state.py": "4712ab49a6c3f7856b10821e704b568b6ed4d27240491617f047026f8b7222f3",
+    ".opencode/skills/trellis-before-dev/SKILL.md": "e63b96d908a9231275eea8439fb7f0d4b9c81b3855766eb9928ffe5dfeaa4250",
+    ".opencode/commands/trellis/continue.md": "c276598854b62fe2336f8c1a9ba8e18254ab1def654a894268f1c2dd1fafa56a",
+    ".opencode/commands/trellis/finish-work.md": "570d017f76f20e67c6c6e19952b05f9874a3cfb90940da428a66071442110805"
+  },
+  "installer-before-cache-cleanup": {
+    "log": "fixed-installer.txt",
+    "result": "fail",
+    "failure_count": 29,
+    "added_failures": [],
+    "summary": [
+      "Ran 67 tests in 163.857s",
+      "FAILED (failures=29)"
+    ]
+  },
+  "final-review-research-syntax": {
+    "result": "pass",
+    "log": "final-review-research-syntax.txt"
+  }
+}

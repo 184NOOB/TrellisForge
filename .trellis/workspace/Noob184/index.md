@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 14
-- **Last Active**: 2026-10-01
+- **Total Sessions**: 21
+- **Last Active**: 2026-12-11
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~440 | Active |
+| `journal-1.md` | ~634 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,13 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 21 | 2026-12-11 | 归档 TrellisForge 1.4 发布收尾任务 | `8f92493` | `v1.4-development` |
+| 20 | 2026-12-11 | TrellisForge 完整工作流独立安装 | `3d6297b` | `v1.4-development` |
+| 19 | 2026-12-10 | 直接修改的独立审查授权 | `3dbd347` | `v1.4-development` |
+| 18 | 2026-11-04 | 归档任务创建同意与直接修改模式任务 | `d052001` | `v1.4-development` |
+| 17 | 2026-10-10 | 覆盖层种子所有权与规则槽位保护完成 | `4289e1f` | `v1.4-development` |
+| 16 | 2026-10-09 | 完成 PRD 先行两段式规划并归档 | `82fff34` | `v1.4-development` |
+| 15 | 2026-10-03 | 修复覆盖层自检在下游必红的断言与 format_status 默认参数陷阱 | `217152a`, `a2fe3d1` | `v1.4-development` |
 | 14 | 2026-10-01 | 发布 TrellisForge 1.3 并归档父任务 | `869d7ab` | `v1.3-development` |
 | 13 | 2026-10-01 | 完成模板派发链合同并归档 | `7f737f4` | `v1.3-development` |
 | 12 | 2026-10-01 | 模板执行计划完成后可原地 revise 补加步骤 | `e7061e7` | `v1.3-development` |

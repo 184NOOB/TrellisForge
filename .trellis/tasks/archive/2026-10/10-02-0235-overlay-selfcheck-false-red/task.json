@@ -1,0 +1,29 @@
+{
+  "id": "overlay-selfcheck-false-red",
+  "name": "overlay-selfcheck-false-red",
+  "title": "修复覆盖层自检在下游的两项必红断言",
+  "description": "1.3 模板交付到下游的两项契约断言在任何下游项目必然报红：test_template_contents_registers_new_tests 读取安装器不交付的 TEMPLATE-CONTENTS.md，test_local_package_json_is_gitignored_not_delivered 断言 .opencode/package.json 不存在却与接入指南第 7 步冲突。本任务修模板侧断言并给下游 AI 写明处置口径。",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": "main",
+  "priority": "P2",
+  "creator": "Noob184",
+  "assignee": "Noob184",
+  "createdAt": "2026-10-02",
+  "completedAt": "2026-10-03",
+  "branch": "v1.4-development",
+  "base_branch": "master",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "10-02-0134-trellisforge-1-4-upgrade",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "planning_ready": "true",
+    "plan_approved": "true"
+  }
+}

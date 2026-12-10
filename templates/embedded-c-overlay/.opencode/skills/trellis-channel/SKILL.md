@@ -5,6 +5,8 @@ description: Use Trellis channel for live multi-agent collaboration, spawned wor
 
 # trellis-channel
 
+Run CLI examples from the project root using `python .trellis/bin/trellis` in place of the bare `trellis` command.
+
 `trellis channel` is the local multi-agent collaboration runtime. Reach for it when agents need to talk through a durable event log, when a worker should be spawned as a peer process, when an in-flight worker needs interrupt / debugging, or when feedback should be recorded on a durable `--type forum` channel.
 
 Typical user signals: "和 codex/claude 讨论", "brainstorm with another agent", "spawn an implement/check worker", "let agent review", "open an issue board / changelog forum", "look at this thread", "channel is stuck / no output", "progress was truncated", "how do I write that channel command".
@@ -15,17 +17,17 @@ This skill is an index. Load only the reference file for the current job — do 
 
 ```bash
 trellis --version
-trellis channel --help
-trellis channel list --all
-trellis channel list --scope global --all
+python .trellis/bin/trellis channel --help
+python .trellis/bin/trellis channel list --all
+python .trellis/bin/trellis channel list --scope global --all
 ```
 
 If the user names a channel or thread, inspect it before asking for background:
 
 ```bash
-trellis channel forum <board> --scope global
-trellis channel thread <board> <thread> --scope global
-trellis channel context list <board> --scope global --thread <thread>
+python .trellis/bin/trellis channel forum <board> --scope global
+python .trellis/bin/trellis channel thread <board> <thread> --scope global
+python .trellis/bin/trellis channel context list <board> --scope global --thread <thread>
 ```
 
 ## Route By User Intent
@@ -42,7 +44,7 @@ trellis channel context list <board> --scope global --thread <thread>
 ## Core Rules
 
 - New forum channels use `--type forum`. A `thread` is one item inside a forum channel.
-- Use `--context-file` / `--context-raw` and `trellis channel context add/delete/list`. `--linked-context-*` is deprecated terminology.
+- Use `--context-file` / `--context-raw` and `python .trellis/bin/trellis channel context add/delete/list`. `--linked-context-*` is deprecated terminology.
 - Use `--stdin` or `--text-file` for long messages. Do not put long mixed Chinese/English text in the positional shell argument.
 - Pretty `messages` output is an operator dashboard and may truncate progress. Use `--raw` for audit.
 - `--as` is the speaker or worker handle, depending on the command. Use explicit, stable names when multiple agents or sessions are involved.

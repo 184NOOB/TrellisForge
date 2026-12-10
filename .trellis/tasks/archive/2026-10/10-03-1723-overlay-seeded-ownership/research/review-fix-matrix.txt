@@ -1,0 +1,6 @@
+test_seeded_intermediate_exit_and_reintroduction_fail_closed (test_overlay_ownership_slots.SyntheticOverlayTests.test_seeded_intermediate_exit_and_reintroduction_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.570s
+
+OK

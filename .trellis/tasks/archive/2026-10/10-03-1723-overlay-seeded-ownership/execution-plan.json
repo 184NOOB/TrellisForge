@@ -1,0 +1,396 @@
+{
+  "schema": 3,
+  "task": ".trellis/tasks/10-03-1723-overlay-seeded-ownership",
+  "revision": 15,
+  "status": "approved",
+  "audit": {
+    "required": true,
+    "file": "execution-events.jsonl"
+  },
+  "created_by": "trellis-implement",
+  "goal": "交付通用正文、seeded 所有权与字节保留槽位机制",
+  "constraints": {
+    "forbidden_git_operations": [
+      "commit",
+      "push",
+      "tag",
+      "reset",
+      "restore-modified-source"
+    ],
+    "max_tasks": 8,
+    "max_edits_per_file": 12,
+    "allow_parallel_tasks": false
+  },
+  "tasks": [
+    {
+      "id": "baseline",
+      "title": "建立已有漂移与变更归属基线",
+      "status": "completed",
+      "objective": "建立已有漂移与变更归属基线",
+      "depends_on": [],
+      "scope": {
+        "read": [
+          "**"
+        ],
+        "write": [
+          ".trellis\\tasks\\10-03-1723-overlay-seeded-ownership\\research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "baseline"
+        ]
+      },
+      "verification_results": {
+        "baseline": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:12:57Z",
+          "command": "baseline-evidence",
+          "summary": "已记录52例真实基线及已有live漂移失败，测试退出1不代表基线取证失败",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/baseline-root-tests.txt"
+        }
+      }
+    },
+    {
+      "id": "mechanism",
+      "title": "所有权、槽位与升级事务机制",
+      "status": "completed",
+      "objective": "所有权、槽位与升级事务机制",
+      "depends_on": [
+        "baseline"
+      ],
+      "scope": {
+        "read": [
+          "**"
+        ],
+        "write": [
+          "tools/**",
+          "tests/**",
+          ".trellis\\tasks\\10-03-1723-overlay-seeded-ownership\\research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "synthetic",
+          "historical",
+          "powershell",
+          "diff"
+        ]
+      },
+      "verification_results": {
+        "synthetic": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:36:25Z",
+          "command": "synthetic-final",
+          "summary": "12个真实PS入口合成方法及所有子矩阵通过",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/synthetic-final-tests.txt"
+        },
+        "historical": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:36:25Z",
+          "command": "historical-final",
+          "summary": "匹配1.3 live临时发布副本的原52例全部通过，历史资产未改",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/historical-final-tests.txt"
+        },
+        "powershell": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:36:25Z",
+          "command": "Parser-ParseFile",
+          "summary": "模块及安装/升级两入口各0解析错误"
+        },
+        "diff": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:36:25Z",
+          "command": "git-diff-check",
+          "summary": "git diff --check通过"
+        }
+      }
+    },
+    {
+      "id": "content",
+      "title": "通用化正文、代理槽位与适配文档",
+      "status": "completed",
+      "objective": "通用化正文、代理槽位与适配文档",
+      "depends_on": [
+        "mechanism"
+      ],
+      "scope": {
+        "read": [
+          "**"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/**",
+          "templates/language-adaptation/**",
+          ".trellis\\tasks\\10-03-1723-overlay-seeded-ownership\\research/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "template-tests",
+          "syntax",
+          "domain-scan",
+          "diff"
+        ]
+      },
+      "verification_results": {
+        "template-tests": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:54:53Z",
+          "command": "template-adapted-original-suite",
+          "summary": "275原测试全通过；逐文件字节相同副本、任务内tempfile ACL及Python同步pipe文件FD环境适配，未改断言",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/template-adapted-tests.txt"
+        },
+        "syntax": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:54:53Z",
+          "command": "content-checks",
+          "summary": "4改动Python语法、JS node--check、2Codex tomllib运行时槽通过",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/content-checks.txt"
+        },
+        "domain-scan": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:54:53Z",
+          "command": "content-checks-domain",
+          "summary": "通用提示词领域指令零残留；AGENTS官方块通过，允许命中列表明确，review镜像同hash",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/domain-allowed.json"
+        },
+        "diff": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T17:54:53Z",
+          "command": "git-diff-check",
+          "summary": "git diff --check通过"
+        }
+      }
+    },
+    {
+      "id": "contracts",
+      "title": "权威合同及发布交接",
+      "status": "completed",
+      "objective": "权威合同及发布交接",
+      "depends_on": [
+        "content"
+      ],
+      "scope": {
+        "read": [
+          "**"
+        ],
+        "write": [
+          ".trellis/spec/main/tooling/overlay-upgrade.md",
+          ".trellis/spec/main/tooling/powershell.md",
+          ".trellis/spec/main/tooling/templates-and-docs.md",
+          ".trellis\\tasks\\10-03-1723-overlay-seeded-ownership\\handoff-to-release.md",
+          "tools/lib/TrellisForgeOverlay.psm1",
+          "tests/test_overlay_ownership_slots.py"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "contracts",
+          "receipt-only"
+        ]
+      },
+      "verification_results": {
+        "receipt-only": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:00:30Z",
+          "command": "receipt-only-and-rollback",
+          "summary": "全保留仅收据前移及原字节失败回滚2项真实通过；模块Parser0错误"
+        },
+        "contracts": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:00:30Z",
+          "command": "release-contracts-check",
+          "summary": "五条种子转权、31live漂移、29真实失败及1环境错误逐项交接；三Spec和发布禁改边界通过",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/handoff-to-release.md"
+        }
+      }
+    },
+    {
+      "id": "review-fix",
+      "title": "独立审查所有权链修复",
+      "status": "completed",
+      "objective": "拒绝缺少remove的相邻seeded退出及退出后反向接管；保守阻断退出后重现有歧义链",
+      "depends_on": [
+        "contracts"
+      ],
+      "scope": {
+        "write": [
+          "tools/**",
+          "tests/**",
+          ".trellis/spec/main/tooling/overlay-upgrade.md",
+          ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/**",
+          ".trellis/tasks/10-03-1723-overlay-seeded-ownership/handoff-to-release.md"
+        ],
+        "read": [
+          "**"
+        ]
+      },
+      "verification": {
+        "required_checks": [
+          "synthetic-review",
+          "entry-probes",
+          "historical-chain",
+          "syntax-diff"
+        ],
+        "level": "minimal"
+      },
+      "verification_results": {
+        "synthetic-review": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:29:29Z",
+          "command": "synthetic-review-final",
+          "summary": "原13和新增2方法完整15项通过，含非法退出/三归属重现与存在/删除零写入、合法退出保留",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/review-fix-synthetic-final.txt"
+        },
+        "entry-probes": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:29:30Z",
+          "command": "independent-entry-probes-python311",
+          "summary": "两原独立非法链探针实际入口exit1、unsupported且工作树收据unchanged",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/review-probes-fixed-final.txt"
+        },
+        "historical-chain": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:29:30Z",
+          "command": "historical-targeted",
+          "summary": "匹配1.3live副本原历史链/多跳/退休路径针对性9项全绿，原断言未改",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/review-fix-historical-final.txt"
+        },
+        "syntax-diff": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:29:30Z",
+          "command": "parser-pycompile-diff",
+          "summary": "模块与升级器Parser0错误，新增测试py_compile与git diff --check通过",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/review-fix-static.txt"
+        }
+      }
+    },
+    {
+      "id": "root-test-fix",
+      "title": "根清单测试主语修复",
+      "status": "completed",
+      "objective": "仅同步根清单登记测试的已有模板skipUnless守卫，实际验证根271套件及模板有清单仍执行",
+      "depends_on": [
+        "review-fix"
+      ],
+      "scope": {
+        "read": [
+          "**"
+        ],
+        "write": [
+          ".trellis/scripts/tests/test_codex_native_wait_contract.py",
+          ".trellis/tasks/10-03-1723-overlay-seeded-ownership/prd.md",
+          ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/**",
+          ".trellis/tasks/10-03-1723-overlay-seeded-ownership/handoff-to-release.md"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "root-runtime",
+          "dual-subject",
+          "syntax-diff"
+        ]
+      },
+      "verification_results": {
+        "root-runtime": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:32:39Z",
+          "command": "original-root-suite-environment-adapted",
+          "summary": "完整原271测试270pass/1清单主语skip、exit0；准确源副本与既定ACL/NodeFD局部适配，未改断言",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/root-runtime-fixed-tests.txt"
+        },
+        "dual-subject": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:32:39Z",
+          "command": "registration-root-and-template",
+          "summary": "实际根无清单单例skip；模板有清单单例执行原断言pass，守卫与模板相同",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/template-registration-fixed.txt"
+        },
+        "syntax-diff": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:32:39Z",
+          "command": "authorized-test-pycompile-diff",
+          "summary": "单个根测试py_compile及git diff --check通过；根工作流runtime等未改，PRD持久化用户澄清"
+        }
+      }
+    },
+    {
+      "id": "acceptance",
+      "title": "验收报告",
+      "status": "completed",
+      "objective": "登记完整根原271测试的真实结果及两主语检查，保留历史失败审计、环境适配与发布红窗；根工作流禁改",
+      "depends_on": [
+        "contracts",
+        "review-fix",
+        "root-test-fix"
+      ],
+      "scope": {
+        "read": [
+          "**"
+        ],
+        "write": [
+          ".trellis\\tasks\\10-03-1723-overlay-seeded-ownership\\final-report.md",
+          ".trellis\\tasks\\10-03-1723-overlay-seeded-ownership\\research/**"
+        ]
+      },
+      "verification": {
+        "level": "report",
+        "required_checks": [
+          "root-runtime-result",
+          "review-evidence",
+          "diff"
+        ],
+        "report_path": "final-report.md"
+      },
+      "verification_results": {
+        "root-runtime-result": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:32:40Z",
+          "command": "actual-root-suite-result",
+          "summary": "实际完整271项270pass/1合理skip，模板对应检查执行pass；AC6环境适配下通过，B2解决，不用baseline-evidence替代",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/root-runtime-fixed-tests.txt"
+        },
+        "review-evidence": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:32:40Z",
+          "command": "final-evidence-with-authorized-root-fix",
+          "summary": "B1/B2修复证据完整；一次standard审查完成，旧失败审计保留，发布红窗及环境限制真实报告",
+          "artifact": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/final-report.md"
+        },
+        "diff": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-10-09T18:32:40Z",
+          "command": "final-git-diff-check",
+          "summary": "最终git diff --check通过，授权根测试之外的根禁改路径无diff"
+        }
+      }
+    }
+  ],
+  "approved_fingerprint": "b18638cb13108cc4c4713c35fb57884efb8775db7d948ab078de02294a318c81"
+}

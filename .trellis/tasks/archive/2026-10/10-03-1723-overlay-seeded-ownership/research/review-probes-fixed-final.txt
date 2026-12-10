@@ -1,0 +1,22 @@
+undeclared-exit exit= 1 seed= seed 9.0
+ unchanged= True
+预检来源版本: 9.0 -> 目标版本 9.2（overlay=embedded-c）
+
+unsupported: seeded 路径退出缺少 remove 动作: .trellis/spec/shared/validation.md (9.0->9.1)
+At C:\Users\10671\AppData\Local\Temp\forge-synthetic-hzkiav4g\forge\tools\lib\TrellisForgeOverlay.psm1:583 char:25
++ ...             throw "unsupported: seeded 路径退出缺少 remove 动作: $path ($step ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (unsupported: se...n.md (9.0->9.1):String) [], RuntimeException
+    + FullyQualifiedErrorId : unsupported: seeded 路径退出缺少 remove 动作: .trellis/spec/shared/validation.md (9.0->9.1)
+
+
+retake exit= 1 seed= seed 9.0
+ unchanged= True
+预检来源版本: 9.0 -> 目标版本 9.2（overlay=embedded-c）
+
+unsupported: seeded 路径不能重新接管: .trellis/spec/shared/validation.md (9.1->9.2)
+At C:\Users\10671\AppData\Local\Temp\forge-synthetic-zej_cwr2\forge\tools\lib\TrellisForgeOverlay.psm1:571 char:17
++ ...                throw "unsupported: seeded 路径不能重新接管: $path ($stepKey)"
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (unsupported: se...n.md (9.1->9.2):String) [], RuntimeException
+    + FullyQualifiedErrorId : unsupported: seeded 路径不能重新接管: .trellis/spec/shared/validation.md (9.1->9.2)

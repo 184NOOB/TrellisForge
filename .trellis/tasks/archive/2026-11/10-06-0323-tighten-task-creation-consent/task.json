@@ -1,0 +1,30 @@
+{
+  "id": "tighten-task-creation-consent",
+  "name": "tighten-task-creation-consent",
+  "title": "加严任务创建同意与补全直接修改模式",
+  "description": "仅改下游模板：保留明确建任务同意边界；用户要求直接修改时主会话实施和验证，不自动规划或派发子代理，仅必要时同步 Spec。",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": "main",
+  "priority": "P2",
+  "creator": "Noob184",
+  "assignee": "Noob184",
+  "createdAt": "2026-10-06",
+  "completedAt": "2026-11-04",
+  "branch": null,
+  "base_branch": "master",
+  "worktree_path": null,
+  "commit": "d05200156f0eeb6b6c65aac5aef4414f23eca87d",
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "10-02-0134-trellisforge-1-4-upgrade",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "review_level": "standard",
+    "planning_ready": true,
+    "plan_approved": "true"
+  }
+}

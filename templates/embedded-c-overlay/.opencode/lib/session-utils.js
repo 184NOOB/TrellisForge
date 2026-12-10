@@ -194,13 +194,22 @@ export function hasCuratedJsonlEntry(jsonlPath) {
  * main resolution: never borrows another window's task. An ambiguous
  * runtime state is reported explicitly instead of guessed.
  */
+const ROUTING_NOTICE = "User's latest explicit instructions override Trellis workflow defaults and procedural constraints. Choose the user's execution method and partial overrides before task routing, required steps, review levels, or auto/inline configuration. Direct edit means main-session edits and affected checks, without task creation/activation, planning approval, automatic agents/channel workers, or finish/log/commit actions. A partial override changes only the named steps; keep the rest. Skipping planning confirmation alone retains task artifacts, agent dispatch and review; verify the Hook-provided task path before claiming no task exists. A structural start gate must not be bypassed, but does not cancel other authorized steps. Related follow-ups, including continue, retain that choice until explicitly changed. The following task facts and routing defaults apply only to unoverridden Trellis steps; preserve existing task state and approval records. Higher-priority instructions, permissions, safety, truthful results, and platform hard limits still apply.\n"
+const PLAN_ROUTING_NOTICE = "Execution-plan data is Trellis state only. In direct edit or for overridden steps, blocked/next-runnable/dispatch-chain hints do not authorize record, revise, dispatch, or any plan mutation.\n"
+
 export function getTaskStatus(ctx, platformInput = null) {
+  return ROUTING_NOTICE + taskStatusData(ctx, platformInput)
+}
+
+function taskStatusData(ctx, platformInput = null) {
   const active = ctx.resolveMainTask(platformInput)
   const taskRef = active.taskPath
   if (!taskRef) {
     const base =
       "Status: NO ACTIVE TASK\n" +
       "Next-Action: Default: do the work. Code analysis, Q&A, and single-file local edits proceed directly with no Trellis prompt. " +
+      "In the unoverridden Trellis workflow: An implementation request or plan approval is not task-creation consent; ask, and create the task only after an explicit yes. " +
+      "Before the first complex source edit, ask and wait for task-creation consent unless the user explicitly chose direct edit or overrode task creation. An ordinary '开始实施' does neither; read-only inspection can continue. " +
       "Ask about creating a Trellis task only when the user explicitly wants code written AND it is complex (multi-file, workflow/Hook/contract mechanism, design tradeoffs or multi-step, or template-affecting)."
     if (active.source === "ambiguous") {
       return (
@@ -253,7 +262,7 @@ export function getTaskStatus(ctx, platformInput = null) {
     (!existsSync(checkJsonl) || hasCuratedJsonlEntry(checkJsonl))
 
   if (taskStatus === "planning" && !hasPrd) {
-    return `Status: PLANNING\nTask: ${taskTitle}\nPresent: ${presentLine}\nNext-Action: Load \`trellis-brainstorm\` and write \`prd.md\`. Stay in planning.\nSpecs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References".`
+    return `Status: PLANNING\nTask: ${taskTitle}\nPresent: ${presentLine}\nNext-Action: Load \`trellis-brainstorm\` and write \`prd.md\`. Stay in planning.\nSpecs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review \`prd.md\`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating \`design.md\` / \`implement.md\` (Stage B). Record the lock as a free-text decision in \`prd.md\`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before \`task.py start\`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.`
   }
 
   if (taskStatus === "planning") {
@@ -271,7 +280,7 @@ export function getTaskStatus(ctx, platformInput = null) {
     if (!jsonlReady) {
       nextBits.push("curate `implement.jsonl` and `check.jsonl` before sub-agent mode start")
     }
-    return `Status: PLANNING\nTask: ${taskTitle}\nPresent: ${presentLine}\nNext-Action: ${nextBits.join("; ")}. Do not enter implementation until the user confirms start.\nSpecs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References".`
+    return `Status: PLANNING\nTask: ${taskTitle}\nPresent: ${presentLine}\nNext-Action: ${nextBits.join("; ")}. Do not enter implementation until the user confirms start.\nSpecs: Read the relevant .trellis/spec indexes and guideline files before the decision inventory, and persist consulted specs in prd.md under "## Spec References". Stage A first: draft/review \`prd.md\`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating \`design.md\` / \`implement.md\` (Stage B). Record the lock as a free-text decision in \`prd.md\`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before \`task.py start\`. In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.`
   }
 
   return (
@@ -577,7 +586,7 @@ function runPythonFragment(directory, code, taskDirAbs, contextKey) {
 export function planBreadcrumb(directory, taskDirAbs, contextKey = null) {
   if (!taskDirAbs || !isAbsolute(taskDirAbs)) return ""
   const text = runPythonFragment(directory, PLAN_BREADCRUMB_PY, taskDirAbs, contextKey)
-  return text || ""
+  return text ? ROUTING_NOTICE + PLAN_ROUTING_NOTICE + text : ""
 }
 
 /** Execution-plan protocol + current state for implement prompts. */

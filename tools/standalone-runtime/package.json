@@ -1,0 +1,8 @@
+{
+  "name": "trellisforge-runtime-input",
+  "version": "0.6.10",
+  "private": true,
+  "dependencies": {
+    "@mindfoldhq/trellis": "0.6.10"
+  }
+}

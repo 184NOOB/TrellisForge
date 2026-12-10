@@ -1,0 +1,618 @@
+FFFF.FF...EF..........FFFFFFF.F.FFF.F.FFF..FFFF.FF.F
+======================================================================
+ERROR: test_live_template_drift_fails_closed (test_overlay_tools.LiveTemplateConsistencyTests.test_live_template_drift_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 478, in test_live_template_drift_fails_closed
+    shutil.copytree(TEMPLATE, drifted)
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 573, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 527, in _copytree
+    raise Error(errors)
+shutil.Error: [('C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\templates\\embedded-c-overlay\\tmpgip8r96b', 'C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-03-1723-overlay-seeded-ownership\\research\\test-temp\\trellisforge-test-b6p57qe1\\drifted-template\\tmpgip8r96b', "[WinError 5] 鎷掔粷璁块棶銆? 'C:\\\\Users\\\\10671\\\\Desktop\\\\Study\\\\TrellisForge\\\\templates\\\\embedded-c-overlay\\\\tmpgip8r96b'")]
+
+======================================================================
+FAIL: test_blank_target_install_without_force (test_overlay_tools.InstallTests.test_blank_target_install_without_force)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 358, in test_blank_target_install_without_force
+    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+AssertionError: 1 != 0 : Get-ChildItem : 锟斤拷路锟斤拷锟斤拷C:\Users\10671\Desktop\Study\TrellisForge\templates\embedded-c-overlay\tmpgip8r96b锟斤拷锟侥凤拷锟绞憋拷锟杰撅拷锟斤拷
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:249 锟街凤拷: 14
++ ...    return @(Get-ChildItem -LiteralPath $SourceRoot -Recurse -File -Er ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\10671\...lay\tmpgip8r96b:String) [Get-ChildItem], Unauthoriz
+   edAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+
+======================================================================
+FAIL: test_conflict_preview_blocks_without_force (test_overlay_tools.InstallTests.test_conflict_preview_blocks_without_force)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 379, in test_conflict_preview_blocks_without_force
+    self.install("-Force", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 244, in install
+    self.assertEqual(r.returncode, expect, "install exit code\n" + combined)
+AssertionError: 1 != 0 : install exit code
+Get-ChildItem : 锟斤拷路锟斤拷锟斤拷C:\Users\10671\Desktop\Study\TrellisForge\templates\embedded-c-overlay\tmpgip8r96b锟斤拷锟侥凤拷锟绞憋拷锟杰撅拷锟斤拷
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:249 锟街凤拷: 14
++ ...    return @(Get-ChildItem -LiteralPath $SourceRoot -Recurse -File -Er ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\10671\...lay\tmpgip8r96b:String) [Get-ChildItem], Unauthoriz
+   edAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+
+======================================================================
+FAIL: test_force_backup_and_placeholder_replacement (test_overlay_tools.InstallTests.test_force_backup_and_placeholder_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 363, in test_force_backup_and_placeholder_replacement
+    self.install("-Force", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 244, in install
+    self.assertEqual(r.returncode, expect, "install exit code\n" + combined)
+AssertionError: 1 != 0 : install exit code
+Get-ChildItem : 锟斤拷路锟斤拷锟斤拷C:\Users\10671\Desktop\Study\TrellisForge\templates\embedded-c-overlay\tmpgip8r96b锟斤拷锟侥凤拷锟绞憋拷锟杰撅拷锟斤拷
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:249 锟街凤拷: 14
++ ...    return @(Get-ChildItem -LiteralPath $SourceRoot -Recurse -File -Er ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\10671\...lay\tmpgip8r96b:String) [Get-ChildItem], Unauthoriz
+   edAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+
+======================================================================
+FAIL: test_fresh_install_full_13_writes_receipt (test_overlay_tools.InstallTests.test_fresh_install_full_13_writes_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 312, in test_fresh_install_full_13_writes_receipt
+    r, out = self.install("-Force", expect=0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 244, in install
+    self.assertEqual(r.returncode, expect, "install exit code\n" + combined)
+AssertionError: 1 != 0 : install exit code
+Get-ChildItem : 锟斤拷路锟斤拷锟斤拷C:\Users\10671\Desktop\Study\TrellisForge\templates\embedded-c-overlay\tmpgip8r96b锟斤拷锟侥凤拷锟绞憋拷锟杰撅拷锟斤拷
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:249 锟街凤拷: 14
++ ...    return @(Get-ChildItem -LiteralPath $SourceRoot -Recurse -File -Er ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\10671\...lay\tmpgip8r96b:String) [Get-ChildItem], Unauthoriz
+   edAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+
+======================================================================
+FAIL: test_install_does_not_touch_trellis_state_or_user_files (test_overlay_tools.InstallTests.test_install_does_not_touch_trellis_state_or_user_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 387, in test_install_does_not_touch_trellis_state_or_user_files
+    self.install("-Force", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 244, in install
+    self.assertEqual(r.returncode, expect, "install exit code\n" + combined)
+AssertionError: 1 != 0 : install exit code
+Get-ChildItem : 锟斤拷路锟斤拷锟斤拷C:\Users\10671\Desktop\Study\TrellisForge\templates\embedded-c-overlay\tmpgip8r96b锟斤拷锟侥凤拷锟绞憋拷锟杰撅拷锟斤拷
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:249 锟街凤拷: 14
++ ...    return @(Get-ChildItem -LiteralPath $SourceRoot -Recurse -File -Er ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\10671\...lay\tmpgip8r96b:String) [Get-ChildItem], Unauthoriz
+   edAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+
+======================================================================
+FAIL: test_receipt_baseline_eq_installed_on_clean_install (test_overlay_tools.InstallTests.test_receipt_baseline_eq_installed_on_clean_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 344, in test_receipt_baseline_eq_installed_on_clean_install
+    self.install("-Force", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 244, in install
+    self.assertEqual(r.returncode, expect, "install exit code\n" + combined)
+AssertionError: 1 != 0 : install exit code
+Get-ChildItem : 锟斤拷路锟斤拷锟斤拷C:\Users\10671\Desktop\Study\TrellisForge\templates\embedded-c-overlay\tmpgip8r96b锟斤拷锟侥凤拷锟绞憋拷锟杰撅拷锟斤拷
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:249 锟街凤拷: 14
++ ...    return @(Get-ChildItem -LiteralPath $SourceRoot -Recurse -File -Er ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (C:\Users\10671\...lay\tmpgip8r96b:String) [Get-ChildItem], Unauthoriz
+   edAccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+
+
+
+======================================================================
+FAIL: test_live_template_matches_13_manifest (test_overlay_tools.LiveTemplateConsistencyTests.test_live_template_matches_13_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 422, in test_live_template_matches_13_manifest
+    self.assertEqual(norm(live.decode("utf-8")), norm(obj.decode("utf-8")),
+AssertionError: '---\[2234 chars]lan; apply the resolved-request exception belo[5626 chars]l.\n' != '---\[2234 chars]lan; proceed to the final planning summary ins[3781 chars]l.\n'
+Diff is 8352 characters long. Set self.maxDiff to None to see it. : live template drifted from canonical object: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md
+
+======================================================================
+FAIL: test_write_failure_rolls_back (test_overlay_tools.StructuralAndSafetyTests.test_write_failure_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 1115, in test_write_failure_rolls_back
+    self.assertTrue(backup_dir.exists(), "backup dir must exist for diagnosis")
+AssertionError: False is not true : backup dir must exist for diagnosis
+
+======================================================================
+FAIL: test_clean_10_bodies_merge_once_from_10_canonical_never_land_11 (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_bodies_merge_once_from_10_canonical_never_land_11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 544, in test_clean_10_bodies_merge_once_from_10_canonical_never_land_11
+    self.upgrade("-Apply", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_clean_10_command_reference_gets_rules_and_drops_blank (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_command_reference_gets_rules_and_drops_blank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 595, in test_clean_10_command_reference_gets_rules_and_drops_blank
+    self.upgrade("-Apply", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_clean_10_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom10Tests.test_clean_10_upgrade_applies_and_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 515, in test_clean_10_upgrade_applies_and_is_idempotent
+    r, out = self.upgrade(expect=0)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_crlf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_crlf_target_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 730, in test_crlf_target_clean
+    r, out = self.upgrade(expect=0)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_from_version_10_explicit_accepted (test_overlay_tools.UpgradeFrom10Tests.test_from_version_10_explicit_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 740, in test_from_version_10_explicit_accepted
+    self.upgrade("-FromVersion", "1.0", "-Apply", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_lf_target_clean (test_overlay_tools.UpgradeFrom10Tests.test_lf_target_clean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 720, in test_lf_target_clean
+    self.upgrade("-Apply", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_new_file_conflict (test_overlay_tools.UpgradeFrom10Tests.test_new_file_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 649, in test_new_file_conflict
+    self.assertIn("test_trellis_channel_contract.py", out)
+AssertionError: 'test_trellis_channel_contract.py' not found in '未锟斤拷\u2d7d锟斤拷装锟秸据ｏ拷默锟较帮拷 TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。\n预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷\n同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c\nlaude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session\n-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL\nL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc\nripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl\now.md\n锟斤拷锟斤拷位锟斤拷 C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\tools\\lib\\TrellisForgeOverlay.psm1:588 锟街凤拷: 9\n+         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException\n    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel\nlis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell\nis/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o\npencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_\ncodex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_\nopenco    de_platform_contract.py, .trellis/workflow.md\n \n'
+
+======================================================================
+FAIL: test_open_code_new_path_existing_different_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_different_conflicts_zero_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 583, in test_open_code_new_path_existing_different_conflicts_zero_write
+    self.assertIn("[CONFLICT]", out)
+AssertionError: '[CONFLICT]' not found in '未锟斤拷\u2d7d锟斤拷装锟秸据ｏ拷默锟较帮拷 TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。\n预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷\n同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c\nlaude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session\n-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL\nL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc\nripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl\now.md\n锟斤拷锟斤拷位锟斤拷 C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\tools\\lib\\TrellisForgeOverlay.psm1:588 锟街凤拷: 9\n+         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException\n    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel\nlis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell\nis/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o\npencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_\ncodex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_\nopenco    de_platform_contract.py, .trellis/workflow.md\n \n'
+
+======================================================================
+FAIL: test_open_code_new_path_existing_identical_is_already_current (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_path_existing_identical_is_already_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 573, in test_open_code_new_path_existing_identical_is_already_current
+    r, out = self.upgrade(expect=0)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_open_code_new_paths_added_on_upgrade (test_overlay_tools.UpgradeFrom10Tests.test_open_code_new_paths_added_on_upgrade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 560, in test_open_code_new_paths_added_on_upgrade
+    self.upgrade("-Apply", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_unmodified_canonical_paths_do_not_rewrite_worktree (test_overlay_tools.UpgradeFrom10Tests.test_unmodified_canonical_paths_do_not_rewrite_worktree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 714, in test_unmodified_canonical_paths_do_not_rewrite_worktree
+    self.upgrade("-Apply", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_upgrade_does_not_touch_state_or_user_files (test_overlay_tools.UpgradeFrom10Tests.test_upgrade_does_not_touch_state_or_user_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 696, in test_upgrade_does_not_touch_state_or_user_files
+    self.upgrade("-Apply", expect=0)
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_user_edit_away_from_change_regions_merges (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_away_from_change_regions_merges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 610, in test_user_edit_away_from_change_regions_merges
+    r, out = self.upgrade(expect=0)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+未锟斤拷獾斤拷锟阶帮拷站荩锟侥拷习锟?TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。
+预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_user_edit_overlapping_change_region_conflicts_zero_write (test_overlay_tools.UpgradeFrom10Tests.test_user_edit_overlapping_change_region_conflicts_zero_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 627, in test_user_edit_overlapping_change_region_conflicts_zero_write
+    self.assertIn("[CONFLICT]", out)
+AssertionError: '[CONFLICT]' not found in '未锟斤拷\u2d7d锟斤拷装锟秸据ｏ拷默锟较帮拷 TrellisForge 1.0 锟诫场锟斤拷选执锟叫硷拷锟斤拷锟斤拷预锟届。\n预锟斤拷锟斤拷源锟芥本: 1.0 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷\n同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c\nlaude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session\n-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL\nL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc\nripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl\now.md\n锟斤拷锟斤拷位锟斤拷 C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\tools\\lib\\TrellisForgeOverlay.psm1:588 锟街凤拷: 9\n+         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException\n    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel\nlis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell\nis/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o\npencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_\ncodex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_\nopenco    de_platform_contract.py, .trellis/workflow.md\n \n'
+
+======================================================================
+FAIL: test_11_upgrade_conflict_zero_write_keeps_11_receipt (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_conflict_zero_write_keeps_11_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 797, in test_11_upgrade_conflict_zero_write_keeps_11_receipt
+    self.assertIn("[CONFLICT]", out)
+AssertionError: '[CONFLICT]' not found in '预锟斤拷锟斤拷源锟芥本: 1.1 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷\n同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c\nlaude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session\n-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL\nL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc\nripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl\now.md\n锟斤拷锟斤拷位锟斤拷 C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\tools\\lib\\TrellisForgeOverlay.psm1:588 锟街凤拷: 9\n+         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException\n    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel\nlis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell\nis/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o\npencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_\ncodex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_\nopenco    de_platform_contract.py, .trellis/workflow.md\n \n'
+
+======================================================================
+FAIL: test_11_upgrade_multiple_conflicts_are_reported_with_candidate (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_multiple_conflicts_are_reported_with_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 820, in test_11_upgrade_multiple_conflicts_are_reported_with_candidate
+    self.assertIn(f"[CONFLICT] {CHECK_MD}", out)
+AssertionError: '[CONFLICT] .trellis/agents/check.md' not found in '预锟斤拷锟斤拷源锟芥本: 1.1 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷\n同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c\nlaude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session\n-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL\nL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc\nripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl\now.md\n锟斤拷锟斤拷位锟斤拷 C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\tools\\lib\\TrellisForgeOverlay.psm1:588 锟街凤拷: 9\n+         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException\n    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel\nlis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell\nis/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o\npencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_\ncodex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_\nopenco    de_platform_contract.py, .trellis/workflow.md\n \n'
+
+======================================================================
+FAIL: test_11_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom11Tests.test_11_upgrade_preserves_nonoverlapping_customization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 777, in test_11_upgrade_preserves_nonoverlapping_customization
+    r, out = self.upgrade(expect=0)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 252, in upgrade
+    self.assertEqual(r.returncode, expect, "upgrade exit code\n" + combined)
+AssertionError: 1 != 0 : upgrade exit code
+预锟斤拷锟斤拷源锟芥本: 1.1 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_clean_11_receipt_upgrade_applies_and_is_idempotent (test_overlay_tools.UpgradeFrom11Tests.test_clean_11_receipt_upgrade_applies_and_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 750, in test_clean_11_receipt_upgrade_applies_and_is_idempotent
+    self.assertIn("[UPDATE]", out)
+AssertionError: '[UPDATE]' not found in '预锟斤拷锟斤拷源锟芥本: 1.1 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷\n同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c\nlaude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session\n-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL\nL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc\nripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl\now.md\n锟斤拷锟斤拷位锟斤拷 C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\tools\\lib\\TrellisForgeOverlay.psm1:588 锟街凤拷: 9\n+         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException\n    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel\nlis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell\nis/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o\npencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_\ncodex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_\nopenco    de_platform_contract.py, .trellis/workflow.md\n \n'
+
+======================================================================
+FAIL: test_12_preflight_zero_write_on_gitignore_add_conflict (test_overlay_tools.UpgradeFrom12Tests.test_12_preflight_zero_write_on_gitignore_add_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 915, in test_12_preflight_zero_write_on_gitignore_add_conflict
+    self.assertIn("[CONFLICT]", out)
+AssertionError: '[CONFLICT]' not found in '预锟斤拷锟斤拷源锟芥本: 1.2 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷\n同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c\nlaude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session\n-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL\nL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc\nripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl\now.md\n锟斤拷锟斤拷位锟斤拷 C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\tools\\lib\\TrellisForgeOverlay.psm1:588 锟街凤拷: 9\n+         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException\n    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel\nlis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell\nis/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o\npencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_\ncodex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_\nopenco    de_platform_contract.py, .trellis/workflow.md\n \n'
+
+======================================================================
+FAIL: test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file (test_overlay_tools.UpgradeFrom12Tests.test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 877, in test_12_receipt_upgrade_retires_package_json_but_keeps_disk_file
+    self.assertEqual(r.returncode, 0, out)
+AssertionError: 1 != 0 : 预锟斤拷锟斤拷源锟芥本: 1.2 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+======================================================================
+FAIL: test_12_upgrade_preserves_nonoverlapping_customization (test_overlay_tools.UpgradeFrom12Tests.test_12_upgrade_preserves_nonoverlapping_customization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\10671\Desktop\Study\TrellisForge\tests\test_overlay_tools.py", line 930, in test_12_upgrade_preserves_nonoverlapping_customization
+    self.assertEqual(r.returncode, 0, out)
+AssertionError: 1 != 0 : 预锟斤拷锟斤拷源锟芥本: 1.2 -> 目锟斤拷姹?1.3锟斤拷overlay=embedded-c锟斤拷
+同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .c
+laude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trellis/start.md, .opencode/lib/session
+-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .opencode/skills/trellis-brainstorm/SKIL
+L.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_codex_native_wait_contract.py, .trellis/sc
+ripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_opencode_platform_contract.py, .trellis/workfl
+ow.md
+锟斤拷锟斤拷位锟斤拷 C:\Users\10671\Desktop\Study\TrellisForge\tools\lib\TrellisForgeOverlay.psm1:588 锟街凤拷: 9
++         throw "同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: $($mismatches  ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (同一锟芥本 live 模锟斤拷锟斤拷 m...lis/workflow.md:String) [], RuntimeException
+    + FullyQualifiedErrorId : 同一锟芥本 live 模锟斤拷锟斤拷 manifest 漂锟狡ｏ拷fail closed锟斤拷: .agents/skills/__PROJECT_PREFIX__-trel
+lis-grill-    adapter/SKILL.md, .claude/hooks/session-start.py, .codex/hooks/session-start.py, .opencode/commands/trell
+is/start.    md, .opencode/lib/session-utils.js, .opencode/skills/__PROJECT_PREFIX__-trellis-grill-adapter/SKILL.md, .o
+pencode/    skills/trellis-brainstorm/SKILL.md, .trellis/scripts/common/execution_plan.py, .trellis/scripts/tests/test_
+codex_n    ative_wait_contract.py, .trellis/scripts/tests/test_dispatch_chain_contract.py, .trellis/scripts/tests/test_
+openco    de_platform_contract.py, .trellis/workflow.md
+
+
+
+----------------------------------------------------------------------
+Ran 52 tests in 74.369s
+
+FAILED (failures=29, errors=1)

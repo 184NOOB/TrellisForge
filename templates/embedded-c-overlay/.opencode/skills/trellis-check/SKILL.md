@@ -1,9 +1,21 @@
 ---
 name: trellis-check
-description: "Quality verification for the current Trellis task under the project's five-level review profile. Uses the PROJECT_PREFIX-trellis-review Skill as the authoritative profile contract; fixes only mechanical, small, and determinate in-scope issues; reports static checks, tests, target builds, and hardware validation separately. Use when code is written and needs quality verification, before commit preparation, or to catch context drift during long sessions."
+description: "Quality verification for the current Trellis task under the project's five-level review profile. Uses the PROJECT_PREFIX-trellis-review Skill as the authoritative profile contract; fixes only mechanical, small, and determinate in-scope issues; reports static checks, tests, project-defined builds, and target validation separately. Use when code is written and needs quality verification, before commit preparation, or to catch context drift during long sessions."
 ---
 
 # Code Quality Check
+
+## Execution Method — before task or profile selection
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints. Apply the workflow's Execution Method first, before reading a task PRD or defaulting to standard. Direct edit is not inline and does not enter the matrix below: the main session reviews the actual change and runs affected checks without automatic agents or task artifacts. An explicit no-agent partial override keeps the task and stored review level but puts implementation/review in the main session; do not lower the profile to light or invoke its independence loop. Other unoverridden steps remain applicable. These choices persist for related follow-ups until explicitly changed.
+
+Dispatch a reviewer only when the user explicitly requests independent review of this change. Quality requirements (layering, reliability, maintainability, extensibility), requests to check or test, an old task pointer or review level, auto/inline settings, and loading a Skill give no such authorization. Without that request, report the main session's checks and finish without offering independent review. If the user cancels review, keep subsequent patches, continuation, and wrap-up in the main session. Existing authorization covers only the requested scope.
+
+For separately authorized independent review during direct edit, freeze this request's baseline, explicit scope, before/after diff, relevant Specs, and validation commands/results. Use an available ordinary platform agent with read-only review, no further dispatch, and no task-write boundaries. Do not invoke task-bound trellis-check, pass an Active task prelude or old PRD/check.jsonl, borrow/create a task, or substitute channel workers. If ordinary agents are unavailable, report missing independence; main-session checks cannot count as an independent pass. This authorization opens only review, not the rest of Trellis.
+
+Keep task state/approval records intact. Explicit restoration requires checking scope, contracts, acceptance criteria, and baseline against old approval/review evidence; stored true is not proof of validity after material changes. Higher-priority requirements, permissions, safety, truthfulness, and platform hard limits still apply; never invent approval or bypass a structural gate. Do not repeat requests for authorization already validly given.
+
+The remaining profiles, dispatch requirements, and approval steps apply only where the user has not overridden them.
 
 Project-scoped quality verification for the active Trellis task. The
 authoritative review profile (scope, independence, rounds, evidence
@@ -23,6 +35,8 @@ listed by `git status --short`, and `research/task-change-manifest.md` when
 present. `git diff` alone is not a complete change set.
 
 ## Step 2: Read Task Artifacts and Applicable Specs
+
+These task prerequisites are Trellis-only. Direct edit reads relevant project conventions and this change's explicit baseline/diff; it does not borrow a task.
 
 Read the current task artifacts in order:
 
@@ -48,6 +62,8 @@ is a pointer, not the goal.
 
 ## Step 3: Select the Review Profile
 
+Apply only unoverridden Trellis review requirements. An explicit no-agent choice uses the main session without changing the stored profile; direct edit never defaults into this matrix.
+
 Read `Review level: <level>` from `prd.md` and the dispatch prompt. Accept only
 `light`, `standard`, `reinforced`, `comprehensive`, or `strict`; missing or
 invalid values use `standard` and must be reported. Execute exactly one round
@@ -56,22 +72,21 @@ rounds, do not waive blocking findings by lowering the profile.
 
 ## Step 4: Run Project-Defined Checks Only
 
-Run only the affected static checks, tests, and target builds explicitly
-defined by the task PRD, `AGENTS.md`, or validation Specs. For this embedded C
-project there is no generic Web lint/typecheck assumption. Report each category
+Run only the affected static checks, tests, and project-defined builds explicitly
+defined by the task PRD, `AGENTS.md`, or validation Specs. The command inventory is authoritative in AGENTS.md repository facts and
+`.trellis/spec/shared/validation.md`; never invent undefined commands. Report each category
 separately as `pass | fail | not run | not applicable` with reasons. Keep
-physical hardware validation distinct from executable checks and never report
-an unrun build, test, or hardware validation as passed.
+user-confirmed target validation distinct from executable checks and never report
+an unrun build, test, or target validation as passed.
 
 ## Step 5: Review Against the Change Set
 
-Check layering, error handling, boundary conditions, and (where affected) ISR
-boundedness, DMA buffer ownership, shared state, scheduler blocking,
-persistent-state restore order, fixed hardware contracts, Flash layout, and
-protocol compatibility. Trace each acceptance criterion to implementation or
+Check layering, error handling, boundary conditions, and the risk categories
+defined by project Specs: concurrency, resource lifetimes, platform/OS
+contracts, and release compatibility. Trace each acceptance criterion to implementation or
 validation evidence.
 
-Also verify the execution plan has no verification downgrade:
+For retained, unoverridden Trellis execution plans only, verify there is no verification downgrade (direct edit does not run plan.py):
 
 ```bash
 python ./.trellis/scripts/plan.py --task "<task path>" status

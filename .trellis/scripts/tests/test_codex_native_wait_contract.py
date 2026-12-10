@@ -303,6 +303,11 @@ class TestNativeWaitContractText(unittest.TestCase):
         body = match.group(1)
         self.assertIsNone(re.search(r"yield_time_ms=30000(?!0)", body))
 
+    @unittest.skipUnless(
+        TEMPLATE_CONTENTS.is_file(),
+        "TEMPLATE-CONTENTS.md is a Forge-side release manifest and is never "
+        "installed downstream; registration is only assertable in the source tree",
+    )
     def test_template_contents_registers_new_tests(self) -> None:
         text = TEMPLATE_CONTENTS.read_text(encoding="utf-8")
         self.assertIn("test_codex_native_wait_contract.py", text)

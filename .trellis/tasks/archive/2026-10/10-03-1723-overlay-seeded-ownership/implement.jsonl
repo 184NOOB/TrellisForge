@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "电梯模型权威合同：ownership 枚举、结构链动作/转换白名单、三方合并流程、失败矩阵、收据三哈希语义；R2/R4/R5 机制改动全部落在此合同上"}
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "发布边界与归属纪律：只改 templates/+tools/ 不动根实例、版本资产/README/接入指南专属收尾任务；adjudicated count 主语句是受保护协议文本，通用化改写不得削弱"}
+{"file": ".trellis/spec/main/tooling/powershell.md", "reason": "安装器安全契约：-Force 备份、事务回滚、占位符替换顺序、live==manifest 预检；seeded 写入与槽位合并必须保持这些写盘纪律"}
+{"file": ".trellis/spec/main/tooling/python.md", "reason": "execution_contract() Python↔JS 逐字 parity 与禁裸双引号红线、模板契约测试清单与运行方式、write_json LF 纪律、模板↔根实例有意分叉声明；B2 改写 hook/代理文本前必读"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Pre-Modification Rule：改 ownership/合并逻辑与领域词前必须全仓检索消费者（镜像副本、parity 常量、测试锚点），research 已证明镜像/锚点分布广"}
+{"file": "templates/language-adaptation/non-embedded-c-workflow-replacements.md", "reason": "既有领域语义替换表 = 通用化改写的基线清单，同时是本任务要改写/废止的文档对象（design §7）"}
+{"file": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/01-conflict-anatomy.md", "reason": "规划期实证解剖：四类冲突根因（同行双改/相邻融合/add 严格一致/收据漂移）、领域词分布表、模块行号锚点、发布流程约束；实施与检查的事实基线"}
+{"file": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/02-plan-review.md", "reason": "2026-10-10 计划审查：槽体字节、seeded 删除/收据/写入白名单、多跳转权、同版本早退、TOML 载体、现有发布漂移与变更范围的修正依据"}

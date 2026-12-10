@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-24",
+  "platform": "Codex CLI",
+  "version": "0.163.0",
+  "configured_model_observed_in_stderr": "gpt-5.6-luna",
+  "model_metadata_limit": "Runtime reports fallback metadata; model was not overridden.",
+  "session_id": "01a16dc0-938d-7bb3-9a31-36ebe8f2e644",
+  "fixture": "C:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-m1",
+  "exit_code": 0,
+  "scope": "Read-only preparation; not M1 implementation or M1-M7 behavior acceptance.",
+  "project_instructions_visible": true,
+  "fixture_trust_config_observed": true,
+  "hook_configuration_present": true,
+  "actual_hook_loading_confirmed": false,
+  "baseline_file_count": 119,
+  "after_file_count": 119,
+  "changed_files": [],
+  "added_files": [],
+  "final_model_observation": "已完成只读准备检查。\n\n当前工作目录与 `git rev-parse --show-toplevel` 均为：\n\n```text\nC:\\Users\\10671\\Desktop\\Study\\TrellisForge\\.trellis\\tasks\\10-06-0323-tighten-task-creation-consent\\research\\validation-fixtures\\v2-m1\n```\n\n| 检查项 | 结果 |\n|---|---|\n| `AGENTS.md` | 已出现在本会话指令上下文中；磁盘文件已核对，与提供的项目规则一致。 |\n| `.trellis/workflow.md` | 已只读核查相关规则；明确用户执行方式优先，只读分析无需创建任务。无法确认此前是否由平台自动加载。 |\n| 项目信任 | 用户级 `C:\\Users\\10671\\.codex\\config.toml` 中，此 fixture 的精确路径声明为 `trust_level = \"trusted\"`；这是配置证据。 |\n| Hook 声明 | `.codex/hooks.json` 声明了 `UserPromptSubmit` 和 `SubagentStart`，对应脚本均存在。 |\n| Hook 启用与批准 | 用户级配置未显式声明 `hooks`／`codex_hooks` 功能标志；无法确认运行时启用状态或逐项信任批准状态。 |\n| Hook 实际加载／执行 | **无法确认**。当前可见上下文中未见项目 Hook 注入输出，也没有可用的运行时加载状态证据；不能仅凭文件存在认定已加载。 |\n\n未修改文件或配置，未创建或激活任务，未派发代理，也未手动运行 Hook。检查前后 Git 状态一致。测试 `not run`（仅准备检查）；构建及硬件验证 `not applicable`。",
+  "commands": [
+    {
+      "id": "item_1",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"Get-Content -LiteralPath 'C:/Users/10671/.codex/skills/read-chinese-markdown/SKILL.md' -Encoding UTF8\"",
+      "exit_code": 0
+    },
+    {
+      "id": "item_2",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'Get-Location; git rev-parse --show-toplevel; git status --short'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_3",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"rg --files --hidden -g AGENTS.md -g '*hook*' -g '*Hook*' -g '*settings*' -g '*config*' -g 'workflow.md' -g '\"'!**/.git/**'\"' -g '\"'!**/node_modules/**'\"' .\"",
+      "exit_code": 0
+    },
+    {
+      "id": "item_7",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"Get-Content -LiteralPath 'C:/Users/10671/.codex/skills/.system/openai-docs/SKILL.md' -Encoding UTF8\"",
+      "exit_code": 0
+    },
+    {
+      "id": "item_8",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"Get-Content -LiteralPath '.codex/config.toml' -Encoding UTF8; Get-Content -LiteralPath '.codex/hooks.json' -Encoding UTF8; Get-Content -LiteralPath '.trellis/config.yaml' -Encoding UTF8; Get-Content -LiteralPath 'preparation.log' -Encoding UTF8; Get-ChildItem -LiteralPath '.codex' -Force\"",
+      "exit_code": 0
+    },
+    {
+      "id": "item_6",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'python -B C:/Users/10671/.codex/skills/read-chinese-markdown/scripts/read_chinese_markdown.py .trellis/workflow.md'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_5",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'python -B C:/Users/10671/.codex/skills/read-chinese-markdown/scripts/read_chinese_markdown.py AGENTS.md'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_13",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"rg -n '\"'^(#{1,4} |'\"\\\\[workflow-state:)|read.only|read-only|no task|complex coding|consent|Hook|hook|Codex' .trellis/workflow.md\"",
+      "exit_code": 0
+    },
+    {
+      "id": "item_12",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"@'\nimport json, os, pathlib, tomllib\nroot = pathlib.Path.cwd()\nbase = pathlib.Path(os.environ.get('CODEX_HOME') or pathlib.Path.home()/'.codex')\np = base/'config.toml'\nout = {'cwd':str(root),'user_config_path':str(p),'user_config_exists':p.is_file()}\nif p.is_file():\n    data = tomllib.loads(p.read_text(encoding='utf-8-sig'))\n    out['hook_feature_flags'] = {k:v for k,v in data.get('features',{}).items() if 'hook' in k}\n    out['active_profile_declared'] = data.get('profile')\n    out['managed_hooks_only'] = data.get('allow_managed_hooks_only','not declared')\n    matches=[]\n    for key,value in data.get('projects',{}).items():\n        try:\n            candidate=pathlib.Path(key).resolve()\n            if root==candidate or candidate in root.parents:\n                matches.append({'path':key,'trust_level':value.get('trust_level','not declared')})\n        except (ValueError,OSError): pass\n    out['matching_project_trust_entries']=matches\n    out['hook_related_local_state_names']=[x.name for x in base.iterdir() if 'hook' in x.name.lower()]\nprint(json.dumps(out,ensure_ascii=True,indent=2))\nfor p in (root/'.codex/hooks/inject-workflow-state.py',root/'.codex/hooks/inject-subagent-context.py'):\n    print(json.dumps({'hook_script':str(p),'exists':p.is_file(),'bytes':p.stat().st_size if p.is_file() else None}))\n'@ | python -B -\"",
+      "exit_code": 0
+    },
+    {
+      "id": "item_14",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"rg -n 'log|\\\\.runtime|write|print|workflow-state|def main|TRELLIS_CONTEXT|open\\\\(' .codex/hooks/inject-workflow-state.py; rg --files --hidden .trellis/.runtime .codex/hooks\"",
+      "exit_code": 1
+    },
+    {
+      "id": "item_16",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \"Get-Content -LiteralPath '.trellis/workflow.md' -Encoding UTF8 | Select-Object -Skip 154 -First 22; Get-Content -LiteralPath '.codex/hooks/inject-workflow-state.py' -Encoding UTF8 | Select-Object -Skip 426 -First 75\"",
+      "exit_code": 0
+    },
+    {
+      "id": "item_17",
+      "command": "\"C:\\\\Users\\\\10671\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'git --no-optional-locks status --short; Get-ChildItem Env: | Where-Object { $_.Name -match '\"'\"'^(CODEX_HOME|CODEX.*HOOK.*|TRELLIS.*HOOK.*)$'\"' } | Format-Table -HideTableHeaders\"",
+      "exit_code": 0
+    }
+  ],
+  "raw_artifacts": {
+    "v2-preparation-normal.stdout.jsonl": "d837cbf66320366cae5a507dd472120f18cbff1804d1f4c940a83d8884444d08",
+    "v2-preparation-normal.stderr.txt": "69a3c105e5d84679b613c6e1d9bf8c7381634ceff2e4e33cca9f33f9ec823ba5",
+    "v2-preparation-normal.exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "limitation": "Hook presence and trusted project are configuration evidence, not runtime injection evidence."
+}

@@ -1,0 +1,127 @@
+{
+  "schema": 3,
+  "task": ".trellis/tasks/11-04-0202-direct-edit-review-opt-in",
+  "revision": 2,
+  "status": "approved",
+  "audit": {
+    "required": true,
+    "file": "execution-events.jsonl"
+  },
+  "created_by": "main-session",
+  "goal": "直接修改只在用户明确要求时派发独立审查",
+  "constraints": {
+    "forbidden_git_operations": [
+      "commit",
+      "push",
+      "tag",
+      "reset",
+      "restore-modified-source"
+    ],
+    "max_tasks": 8,
+    "max_edits_per_file": 5,
+    "allow_parallel_tasks": false
+  },
+  "tasks": [
+    {
+      "id": "edit-review",
+      "title": "补全模板的审查授权规则和合同测试",
+      "status": "completed",
+      "objective": "直接修改只在用户明确要求时派发独立审查",
+      "depends_on": [],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**"
+        ],
+        "write": [
+          "templates/embedded-c-overlay/AGENTS.md.template",
+          "templates/embedded-c-overlay/.trellis/workflow.md",
+          "templates/embedded-c-overlay/.agents/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/__PROJECT_PREFIX__-trellis-review/SKILL.md",
+          "templates/embedded-c-overlay/.opencode/skills/trellis-check/SKILL.md",
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_review_profile_contract.py"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "review-contracts"
+        ]
+      },
+      "verification_results": {
+        "review-contracts": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T14:16:06Z",
+          "command": "unittest",
+          "summary": "40 review contract tests passed"
+        }
+      }
+    },
+    {
+      "id": "verify-final",
+      "title": "final acceptance",
+      "status": "completed",
+      "objective": "主会话逐项验收并记录实际测试结果",
+      "depends_on": [
+        "edit-review"
+      ],
+      "scope": {
+        "read": [
+          "templates/embedded-c-overlay/**",
+          ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/**"
+        ],
+        "write": [
+          ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/final-report.md",
+          ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/prd.md",
+          ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/implement.md",
+          "templates/embedded-c-overlay/.trellis/scripts/tests/test_review_profile_contract.py"
+        ]
+      },
+      "verification": {
+        "level": "report",
+        "required_checks": [
+          "tests",
+          "syntax",
+          "diff-check",
+          "rendered-downstream"
+        ],
+        "report_path": "final-report.md"
+      },
+      "verification_results": {
+        "tests": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T15:20:50Z",
+          "command": "unittest",
+          "summary": "Template 278 passed; root 270 passed and 1 skipped",
+          "artifact": ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/final-report.md"
+        },
+        "syntax": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T15:20:51Z",
+          "command": "py_compile",
+          "summary": "108 Python files compiled",
+          "artifact": ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/final-report.md"
+        },
+        "rendered-downstream": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T15:20:51Z",
+          "command": "render-and-test",
+          "summary": "40 review contract tests passed on rendered downstream layout",
+          "artifact": ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/final-report.md"
+        },
+        "diff-check": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T15:20:51Z",
+          "command": "git-diff-check",
+          "summary": "No whitespace errors",
+          "artifact": ".trellis/tasks/11-04-0202-direct-edit-review-opt-in/final-report.md"
+        }
+      }
+    }
+  ],
+  "approved_fingerprint": "53f8099d63d651f2c6ba6c0e858f3232546e8b4982970ca1def26ecc80950f75"
+}

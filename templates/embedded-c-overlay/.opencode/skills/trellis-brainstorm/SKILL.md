@@ -5,7 +5,15 @@ description: "Guides collaborative requirements discovery before implementation.
 
 # Trellis Brainstorm
 
+## Execution Method — before planning
+
+The user's latest explicit instructions override Trellis workflow defaults and procedural constraints. Apply Execution Method in workflow.md before resolving a task or invoking this adapter. Direct edit returns to main-session work with relevant conventions and affected checks; no task artifacts, brainstorm/Grill, approval, or agents are required. An old planning pointer does not activate this protocol. A partial override (including skipping a confirmation or agents while retaining a task) changes only that step; the remaining rules below are Trellis defaults. Retain the choice for related continue requests until explicitly changed.
+
+Preserve task state and approval records. A skipped approval does not authorize fabricating plan_approved or running task.py start through an unmet structural gate; do authorized direct work instead. Higher-priority requirements, permissions, safety, truthfulness, and platform limits still apply. Ask only for authorization that is actually missing; restoration requires checking scope/contracts/acceptance/baseline and invalidating stale approval or review evidence.
+
 ## Non-Negotiable Planning Contract
+
+For unoverridden Trellis planning only: An implementation request or plan approval is not task-creation consent; ask, and create the task only after an explicit yes. Direct edit skips this contract; explicit partial overrides change only the specified steps.
 
 A request to build, implement, fix, refactor, or "go ahead" is not approval to leave planning. Task-creation consent is also not implementation approval.
 
@@ -30,6 +38,8 @@ Repository evidence establishes current behavior and technical constraints. The 
 Use this skill during Phase 1 planning to turn the user's request into clear requirements and planning artifacts.
 
 ## Preconditions
+
+First check the execution method; direct edit never creates a task or enters this planning flow, regardless of an existing planning pointer.
 
 Use this skill only after task-creation consent has been given and the user is ready to enter Trellis planning.
 
@@ -58,12 +68,21 @@ Use a concise title from the user's request. Use a slug without a date prefix. `
    - likely out-of-scope items
 4. If a user-owned decision remains, ask the single highest-value question, include your recommendation and trade-off, then stop. Do not perform implementation work in the same turn.
 5. After each user answer, update `prd.md`, recompute the decision inventory, and repeat from step 2.
-6. When no user-owned decision remains, create or update `design.md` and `implement.md` for complex tasks.
-7. Run the requirement convergence gate, then the PRD convergence pass.
-8. Present the final planning summary and stop. Do not run `task.py start` or edit product code in the same turn.
-9. Only a subsequent user message that explicitly approves the latest planning summary authorizes `task.py start` and implementation. If the artifacts change materially after approval, repeat the final review.
+6. When no user-owned decision remains, converge the PRD and present its summary; stop for the explicit PRD lock unless an exception below applies. Record the lock or applicable exception in `prd.md`.
+7. Only then create or materially update `design.md` and `implement.md` for complex tasks (Stage B); resolve technical decisions.
+8. Run the requirement convergence gate, then the PRD convergence pass. Set overall readiness only after all required artifacts converge.
+9. Present the final planning summary and stop. Do not run `task.py start` or edit product code in the same turn.
+10. Only a subsequent user message that explicitly approves the latest planning summary authorizes `task.py start` and implementation. If the artifacts change materially after approval, repeat the final review.
 
 Do not invent a project-specific product/spec hierarchy. If the repository already has product, domain, or spec docs, use them. If it does not, proceed with the evidence that exists.
+
+## Stage A / Stage B
+
+Stage A first: draft/review `prd.md`, use grill-me only for unresolved user-owned decisions, present the PRD summary, and obtain the user's explicit PRD lock before creating or materially updating `design.md` / `implement.md` (Stage B). Record the lock as a free-text decision in `prd.md`. Exception: an explicit request for full planning / design+implement, or a request resolving every user-owned decision, may waive the separate PRD confirmation; still draft/review the PRD, resolve any remaining user-owned decisions, and record which exception applied. Neither a PRD lock nor an exception authorizes implementation: present the complete final planning summary and wait for subsequent explicit approval before `task.py start`.
+
+In Stage A, record requirement convergence in free text but keep overall Planning Convergence pending and planning_ready unset/false. Only after all required artifacts and technical decisions converge in Stage B may the overall plan become ready. PRD-only tasks may use the PRD summary as the final summary, with one subsequent implementation approval. Preserve old artifacts without inventing historical approval; before new/material design edits, review the current PRD lock or exception basis. If requirements materially change, update the PRD, revisit its lock/exception basis, and obtain fresh approval of the revised final summary.
+
+Research (step 1.2) may run as needed while drafting the PRD; persist useful findings in `research/`. It is not a mandatory prerequisite phase.
 
 ## Question Rules
 
@@ -80,7 +99,7 @@ Do not ask process questions such as whether to search, inspect files, or contin
 
 Recommendations are not default selections. Never choose a recommended product decision on the user's behalf merely because the user asked for implementation.
 
-Do not manufacture clarification questions when the request and repository evidence already resolve every decision. In that case, proceed directly to the final planning summary, which still requires a subsequent explicit approval.
+Do not manufacture clarification questions when the request and repository evidence already resolve every decision. In that case, the resolved-request exception may waive the separate PRD confirmation; record it in `prd.md`, finish any required Stage B artifacts, and present the final planning summary, which still requires a subsequent explicit approval.
 
 The final review is a required phase-transition gate, not a prohibited process question. Task-creation consent, the initial implementation request, and approval given before the latest final summary do not satisfy this gate.
 
@@ -169,7 +188,7 @@ The final planning summary must show Goal, In Scope, Out of Scope, Acceptance Cr
 - risky files or rollback points
 - follow-up checks before `task.py start`
 
-Lightweight tasks may have only `prd.md`. Complex tasks must have `prd.md`, `design.md`, and `implement.md` before `task.py start`.
+Lightweight tasks may have only `prd.md`. Complex tasks must have `prd.md`, `design.md`, and `implement.md` before `task.py start`. Design/implement follow the PRD lock or recorded exception under Stage A / Stage B; a complete final summary and fresh approval are still required.
 
 `implement.md` is not a replacement for `implement.jsonl`. On sub-agent-dispatch workflows, `implement.jsonl` and `check.jsonl` must each contain at least one real spec/research entry before `task.py start` (enforced by the start gate); the seed `_example` row does not count. Inline workflows skip this JSONL gate because Phase 2 loads context through `trellis-before-dev`.
 
@@ -198,6 +217,7 @@ Before declaring planning ready:
 - Repository-answerable questions have already been answered through inspection.
 - Blocking open questions are empty.
 - Complex tasks have `design.md` and `implement.md`.
+- Complex tasks record the current PRD lock or exception basis in `prd.md`; overall ready markers reflect complete artifacts and technical convergence, not just the Stage A PRD summary.
 - Sub-agent-dispatch tasks have real curated entries in both `implement.jsonl` and `check.jsonl`; seed-only manifests are not ready.
 - The latest final planning summary has been presented to the user.
 - In a subsequent message, the user explicitly approved that summary for implementation.

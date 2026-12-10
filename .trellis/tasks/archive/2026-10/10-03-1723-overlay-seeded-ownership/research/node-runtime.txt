@@ -1,0 +1,41 @@
+FAIL order-## Trellis execution :: idx=-1 pos=394
+FAIL impl-normalized :: <!-- trellis-hook-injected -->
+# Implement Agent Task
+
+You are the Implement Agent in the Multi-Agent Pipeline.
+
+## Your
+OK implement-order-normalize
+OK check-shape
+OK fail-closed
+OK shell-bridge
+OK workflow-state
+OK session-start
+node:internal/child_process:1120
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync python EPERM
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:868:24)
+    at execFileSync (node:child_process:911:15)
+    at Module.normalizePromptViaPython (file:///C:/Users/10671/Desktop/Study/TrellisForge/templates/embedded-c-overlay/.opencode/lib/session-utils.js:788:18)
+    at file:///C:/Users/10671/Desktop/Study/TrellisForge/.trellis/tasks/10-03-1723-overlay-seeded-ownership/research/node-runtime-harness.mjs:140:23 {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'spawnSync python',
+  path: 'python',
+  spawnargs: [
+    'C:\\Users\\10671\\AppData\\Local\\Temp\\octpl-6ZH0N4\\.trellis\\scripts\\common\\subagent_prompt_policy.py',
+    '--json'
+  ],
+  error: [Circular *1],
+  status: null,
+  signal: null,
+  output: null,
+  pid: 0,
+  stdout: undefined,
+  stderr: undefined
+}
+
+Node.js v22.16.0

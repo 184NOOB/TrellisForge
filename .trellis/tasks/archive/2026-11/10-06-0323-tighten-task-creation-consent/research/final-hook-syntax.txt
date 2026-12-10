@@ -1,0 +1,1 @@
+PASS: four Hook files compiled; all output stays in task research

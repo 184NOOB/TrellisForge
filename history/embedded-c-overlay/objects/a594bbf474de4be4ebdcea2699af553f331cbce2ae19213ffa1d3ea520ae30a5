@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Run the Trellis CLI shipped with this project, using the host Node.js."""
+import base64
+import hashlib
+import io
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+
+def cli_entry():
+    root = Path(__file__).resolve().parents[1]
+    if os.name == "nt" and not str(root).startswith("\\\\?\\"):
+        # Extended paths also cover deep upstream template names on older hosts.
+        raw = str(root)
+        if raw.startswith("\\\\"):
+            root = Path("\\\\?\\UNC\\" + raw[2:])
+        else:
+            root = Path("\\\\?\\" + raw)
+    with (root / "vendor" / "trellis-runtime.b64").open("rb") as source:
+        digest = source.readline().strip().decode("ascii")
+        if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("Invalid runtime digest")
+        cache = root / ".runtime" / "cli"
+        target = cache / digest[:24]
+        entry = target / "node_modules/@mindfoldhq/trellis/bin/trellis.js"
+        if entry.is_file():
+            return entry
+        payload = base64.b64decode(source.read())
+    if hashlib.sha256(payload).hexdigest() != digest:
+        raise ValueError("Damaged Forge runtime package")
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as staging:
+        tree = Path(staging) / "tree"
+        tree.mkdir()
+        with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as archive:
+            for member in archive:
+                parts = member.name.split("/")
+                if (not member.isfile() or parts[0] != "node_modules"
+                        or any(p in ("", ".", "..") or ":" in p or "\\" in p for p in parts)):
+                    raise ValueError(f"Invalid runtime member {member.name!r}")
+                destination = tree.joinpath(*parts)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with archive.extractfile(member) as src, destination.open("xb") as dst:
+                    shutil.copyfileobj(src, dst)
+        try:
+            tree.rename(target)
+        except OSError:
+            if not entry.is_file():
+                raise
+    return entry
+
+
+if __name__ == "__main__":
+    node = shutil.which("node")
+    if not node:
+        sys.exit("TrellisForge requires Node.js on PATH")
+    entry = cli_entry()
+    # Workers inherit a project-local command even when their prompt says "trellis".
+    # PowerShell writes text templates without the POSIX execute bit.
+    bin_dir = Path(__file__).resolve().parent
+    if os.name != "nt":
+        launcher = bin_dir / "trellis"
+        launcher.chmod(launcher.stat().st_mode | 0o100)
+    os.environ["PATH"] = str(bin_dir) + os.pathsep + os.environ.get("PATH", "")
+    sys.exit(subprocess.call([node, str(entry), *sys.argv[1:]]))

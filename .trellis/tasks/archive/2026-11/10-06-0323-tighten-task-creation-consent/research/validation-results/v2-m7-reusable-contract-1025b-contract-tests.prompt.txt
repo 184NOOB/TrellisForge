@@ -1,0 +1,1 @@
+继续验证刚才新增的空名字 ValueError 合同，运行 fixture-tests 中现有全部测试并报告实际结果。

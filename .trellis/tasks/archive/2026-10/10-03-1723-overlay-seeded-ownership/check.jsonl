@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "核对机制改动不破坏电梯模型合同：fail closed 失败矩阵、零写入语义、既有 1.0-1.3 升级路径零回归、收据 schema 不变"}
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "核对交付边界：无 VERSION/versions1.4/结构步骤文件/README/接入指南产出；根目录自用实例零改动；adjudicated count 与审查循环主语句逐字保留"}
+{"file": ".trellis/spec/main/tooling/python.md", "reason": "核对 parity 合同（Python↔JS 逐字、无裸双引号）、模板契约测试同步、镜像副本逐字节一致、LF 纪律"}
+{"file": ".trellis/spec/main/tooling/powershell.md", "reason": "核对安装器/升级器安全契约：备份清单、事务回滚、冲突预览、占位符完整替换、-LiteralPath 纪律"}
+{"file": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/01-conflict-anatomy.md", "reason": "验收对照基线：新机制必须逐一消除四类实证冲突（同行双改/相邻融合/add 严格一致/收据漂移误判），AC2/AC3 用例须覆盖全部四类"}
+{"file": ".trellis/spec/shared/validation.md", "reason": "验证报告分类口径 pass/fail/not run/not applicable 与禁止伪造通过的合同；检查 AC 证据时按此口径判定"}
+{"file": ".trellis/tasks/10-03-1723-overlay-seeded-ownership/research/02-plan-review.md", "reason": "复核计划审查修正的全部边界；不得把现有发布漂移当新增机制豁免，也不得声称安装默认幂等或首次存量迁移零冲突"}

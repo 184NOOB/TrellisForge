@@ -55,10 +55,7 @@ test_planning_gate / test_subagent_prompt_contract / test_active_task_session_is
   （`risk`、`plan.py check`、`phase-result`、旧 `record` 语法），会误导实施代理
   使用已删除的命令。已同步 schema 3 两级验证、`required_checks`、报告阶段、失败
   不可覆盖、崩溃恢复和批处理协议；并清理顶部状态块与 inline/dispatch 文案残留。
-- **R3-2** 低风险：`format_status(task_dir)` 未传 `repo_root` 时，以 task 目录而非
-  仓库根目录计算 artifact key，可能把已经通过 `record --artifact final-report.md`
-  注册的报告显示为“未注册”。CLI 与 hook 当前均传入 `repo_root`，正常工作流不受影响；
-  后续可为该无参调用补一个仓库根目录参数/专门测试。
+- **R3-2（1.4 已修复）** 下游模板的 `format_status` 要求显式提供仓库根目录。CLI、Hook 和报告登记使用同一个相对路径基准。
 
 ---
 

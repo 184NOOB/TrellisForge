@@ -2,13 +2,12 @@
 
 通用受管工作流与代理不再要求手工替换 C/固件术语。规划、批准、执行链、审查
 等级和真实验证报告协议由官方正文维护；不要为了换语言改写这些协议。
-新归属须由下一版 manifest 与相邻 ownership 动作发布后才生效；在当前真实
-发布资产尚未更新时，安装与升级入口因 live 漂移阻断，这是发布交接红窗。
+TrellisForge 1.4 的版本清单与 1.3 到 1.4 的结构迁移记录了这些文件的归属。
 
 项目适配分三处：
 
-1. 填写根 AGENTS.md 的仓库事实、真实命令与约束；安装器只生成
-   AGENTS.md.trellisforge-template，不覆盖根文件，TRELLIS 官方块人工合并。
+1. 填写根 AGENTS.md 的仓库事实、真实命令与约束；新工程首装会生成根规则。已有根文件时，
+   参照 AGENTS.md.trellisforge-template 人工合并 TRELLIS 管理块。
 2. 编辑 .trellis/spec/shared/ 中的 validation.md、hardware-contracts.md、
    repository-layout.md、index.md。这些 seeded 文件保留嵌入式 C 初始示例；
    非嵌入式项目用真实语言、并发、部署、工具链事实替换示例及占位符。

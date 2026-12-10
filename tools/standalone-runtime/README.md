@@ -1,10 +1,10 @@
-# TrellisForge 1.4 候选包
+# TrellisForge 1.4 发布包
 
 上游 Trellis 开发基线为 **0.6.10**。完整工作流包含项目本地 CLI、Python 工作流脚本，以及 Claude Code、Codex 和 OpenCode 的配置。下列命令在 Windows PowerShell 中运行，验收环境使用 Git、Python 3.13 和 Node.js 22。
 
 ## 安装到目标工程
 
-从候选包根目录运行下面的命令，将路径、项目前缀和名称替换为目标工程的值。目标目录应当是 Git 工作树根目录。
+从发布包根目录运行下面的命令，将路径、项目前缀和名称替换为目标工程的值。目标目录应当是 Git 工作树根目录。
 
 ```powershell
 .\tools\install-embedded-c-overlay.ps1 -TargetRoot 'C:\work\my-project' -ProjectPrefix 'my-project' -ProjectName '我的项目'
@@ -20,10 +20,10 @@ python .trellis/scripts/get_context.py
 在 TrellisForge 源码根运行下面的命令。输出目录必须是新目录，整个目录可复制到另一台机器。
 
 ```powershell
-python -B tools/standalone-runtime/assemble.py ..\TrellisForge-1.4-candidate
+python -B tools/standalone-runtime/assemble.py ..\TrellisForge-1.4-dist
 ```
 
-`additional-files.txt` 登记相对 1.3 新增的交付路径。组装器将模板、历史对象、清单、升级步骤和工具写入候选包。正式 1.4 的版本资产、根 README 和接入指南由发布收尾任务生成。
+`additional-files.txt` 登记相对 1.3 新增的交付路径。组装器将模板、历史对象、清单、升级步骤和工具写入发布包。版本资产来自仓库正式清单，包内 README 与中文接入指南随源码版本同步。
 
 ## 维护者复现运行时
 

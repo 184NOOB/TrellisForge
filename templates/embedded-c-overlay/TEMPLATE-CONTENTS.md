@@ -1,13 +1,12 @@
 # 覆盖层内容
 
-完整工作流候选包从此目录和已锁定的 Trellis 0.6.10 运行程序组装。首装由 Forge 在目标 Git 工程中直接完成。新增清单、依赖锁和组装入口位于 `tools/standalone-runtime/`。
+1.4 完整工作流发布包从此目录和已锁定的 Trellis 0.6.10 运行程序组装。首装由 Forge 在目标 Git 工程中直接完成。新增清单、依赖锁和组装入口位于 `tools/standalone-runtime/`。
 
-## 内容归属与项目适配（下一版发布合同）
+## 内容归属与项目适配（1.4）
 
 官方工作流与代理正文使用通用项目协议，检查命令以根 `AGENTS.md` 仓库事实和
 `.trellis/spec/shared/validation.md` 为准。未定义或不适用的类别如实报告原因。
-以下新归属由发布 manifest 与相邻 `ownership` 动作生效；仅改正文不表示当前
-1.3 资产已经完成转权。
+以下归属由 1.4 manifest 与 1.3 到 1.4 的相邻 ownership 迁移登记。
 
 - `seeded`：`.trellis/spec/shared/` 的 `validation.md`、`hardware-contracts.md`、
   `repository-layout.md`、`index.md`，以及 `.opencode/.gitignore`。初次缺失时播种；
@@ -28,7 +27,7 @@ Spec。首次安装在缺少 `AGENTS.md` 时生成项目入口；已有文件由
 重复首次安装默认拒绝；`-Force` 先备份再整文件覆盖（包括种子与槽）。
 安装器不执行升级合并；使用升级器保留项目定制。
 
-下面的 1.3 版本说明是尚未提升 VERSION 的历史基线，发布后需同步更新。
+下表列出主要工作流文件及引入版本。完整交付路径以 1.4 manifest 为准。
 
 | 路径 | 安装策略 | 说明 |
 | --- | --- | --- |
@@ -60,23 +59,23 @@ Spec。首次安装在缺少 `AGENTS.md` 时生成项目入口；已有文件由
 ## 安装收据与升级交付物
 
 - 首次安装成功后会写入目标仓库的 `.trellis/trellisforge.json` 安装收据，
-  记录 schema 版本、TrellisForge 版本（当前 `VERSION`，即 `1.3`）、覆盖层类型、
+  记录 schema 版本、TrellisForge 版本（当前 `VERSION`，即 `1.4`）、覆盖层类型、
   项目名称/前缀和受管文件摘要；每个文件记录三类哈希：`canonical_sha256`
   （渲染前 canonical 对象哈希）、`baseline_sha256`（按项目参数渲染后的基线）和
   `installed_sha256`（实际安装结果）。收据由安装器脚本在事务最后一步生成，
   不是本目录的静态模板；本目录不复制该文件。
 - 覆盖层的电梯模型升级交付物位于仓库级 `history/embedded-c-overlay/`
   （canonical 对象库 + `versions/1.0`、`versions/1.1`、`versions/1.2`、
-  `versions/1.3` 版本 manifest）与 `migrations/embedded-c-overlay/structural/`
-  （相邻结构迁移步骤 `1.0-to-1.1.json`、`1.1-to-1.2.json`、`1.2-to-1.3.json`），
+  `versions/1.3`、`versions/1.4` 版本 manifest）与 `migrations/embedded-c-overlay/structural/`
+  （相邻结构迁移步骤 `1.0-to-1.1.json`、`1.1-to-1.2.json`、`1.2-to-1.3.json`、`1.3-to-1.4.json`），
   配合 `tests/test_overlay_tools.py`（临时 Git 仓库自动化测试）；这些都不属于
   发布模板本身，不会安装到目标仓库。
-- 升级成功后同样写入 `.trellis/trellisforge.json` 1.3 三类哈希收据；来源可以是
-  1.0（无收据入场，须显式项目参数）、带有效 1.1 收据或带有效 1.2 收据的项目。
-  文件正文一律从来源 canonical 一步三方合并到 1.3 模板，仅结构迁移按相邻步骤
-  组合（1.0 三步、1.1 两步、1.2 一步）；`1.2-to-1.3` 的 `remove` 让
+- 升级成功后同样写入 `.trellis/trellisforge.json` 1.4 三类哈希收据；来源可以是
+  1.0（无收据入场，须显式项目参数）、带有效 1.1、1.2 或 1.3 收据的项目。
+  文件正文一律从来源 canonical 一步三方合并到 1.4 模板，仅结构迁移按相邻步骤
+  组合（1.0 四步、1.1 三步、1.2 两步、1.3 一步）；`1.2-to-1.3` 的 `remove` 让
   `.opencode/package.json` 退出受管集合与新收据，但不删除下游磁盘文件。已有
-  1.3 收据时，重复升级识别为 `already-current` 并安全退出。
+  1.4 收据时，重复升级识别为 `already-current` 并安全退出。
 
 ## 边界与安全检查
 
@@ -87,5 +86,5 @@ Spec。首次安装在缺少 `AGENTS.md` 时生成项目入口；已有文件由
 根 `AGENTS.md` 始终不自动覆盖。升级器对用户定制的受管文件执行三方文本合并，
 任一冲突都不会修改工作树，并在 `.git/trellisforge-upgrade/` 生成报告与候选
 文件。`TEMPLATE-CONTENTS.md` 仅供 Forge 维护者阅读，不会安装到目标仓库。
-模板只包含源码和配置，不含 Python `__pycache__` 或 `.pyc/.pyo` 缓存；安装器
+模板包含工作流源码、配置和随包 CLI 归档，不含 Python `__pycache__` 或 `.pyc/.pyo` 缓存；安装器
 发现缓存时会拒绝继续。

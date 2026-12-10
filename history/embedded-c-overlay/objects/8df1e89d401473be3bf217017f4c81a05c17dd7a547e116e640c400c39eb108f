@@ -1,0 +1,60 @@
+# <PROJECT_NAME> 工程规则
+
+始终使用简体中文回复。
+
+## 仓库事实
+
+- Git 根目录：`<PROJECT_ROOT>`。
+- 产品包与目录：`<PACKAGE_LAYOUT>`。
+- 真实构建命令：`<BUILD_COMMANDS>`。
+- 静态检查/测试命令：`<STATIC_CHECKS_AND_TESTS>`。
+- 需要用户在目标硬件确认的验证：`<HARDWARE_VALIDATION>`。
+
+## 嵌入式 C 约束
+
+- 未经用户明确批准，不修改：`<PROTECTED_HARDWARE_CONTRACTS>`。
+- 受保护构建输入：`<BUILD_INPUTS>`；变更时说明影响并运行受影响目标构建。
+- 中断处理只做有界工作；不得在中断上下文执行 Flash 擦写、协议解析、无界等待
+  或其他 `<ISR_FORBIDDEN_OPERATIONS>`。
+- 修改 DMA、共享状态、持久化、协议、时序或硬件资源时，检查直接调用者、
+  相关状态机和对应 `.trellis/spec/` 合同。
+- 新增函数注释必须说明参数单位/范围、返回值、前置条件、阻塞性、是否可在
+  中断中调用、可重入性/线程安全性及寄存器/全局状态副作用。
+- 构建、静态检查、测试与硬件验证分别报告；未执行的项在最终报告或最终消息中标为
+  `not run` 或 `not applicable` 并说明原因，不得把它们作为 `plan.py record` 的通过结果；
+  声明检查不可执行时使用 `block`/`revise`，禁止捏造通用 lint/typecheck 命令。
+
+## Git
+
+- 保留用户已有改动；不执行未经授权的提交、推送、合并或重写历史。
+- 提交标题使用简体中文并遵守 Conventional Commits，例如 `feat: 添加采样状态机`。
+- `.trellis/config.yaml` 保持 `session_auto_commit: false`。
+
+<!-- TRELLIS:START -->
+本工程随 Forge 交付项目内 Trellis CLI。在项目根通过 `python .trellis/bin/trellis` 执行工作流命令，例如 `python .trellis/bin/trellis channel list` 和 `python .trellis/bin/trellis mem projects`。Skill 中的 `trellis` 命令均使用此入口。
+# Trellis Instructions
+
+本项目使用 Trellis。工作流、Spec、任务和会话记录位于 `.trellis/`；项目级
+Skills 位于 `.agents/skills/`；Claude/Codex 子代理定义位于 `.claude/agents/`
+与 `.codex/agents/`；OpenCode 平台闭包位于 `.opencode/`——原生子代理定义在
+`.opencode/agents/`，主工作流可直接发现的 Skills 在 `.opencode/skills/`，
+插件与共享运行库在 `.opencode/plugins/` 与 `.opencode/lib/`。OpenCode 主会话
+在用户未覆盖的 Trellis 派发步骤中通过原生 Task 派发 `trellis-research` / `trellis-implement` / `trellis-check`
+子代理；`trellis channel` 受管 worker 仅支持 `--provider claude|codex`。
+
+用户最新明确指令优先于 Trellis 的流程性默认和约束；先判断执行方式及局部覆盖，再分流任务、规划和代理。
+“直接修改”“直接做”“不走 Trellis”等意图由主会话修改并执行必要检查，不建/激活任务、不走规划审批、不自动派发研究/实施/审查子代理或 channel worker、不自动日志/归档/提交；仅在新约定或合同需要时同步相关 Spec。
+“保留任务但不派代理”等只覆盖指定部分，不降为 light 伪装退出；相关后续“继续”保持用户选择，直到明确改变。引用或否定措辞不切换方式。
+仅跳过规划确认不等于取消代理或退出任务；仍读取当前已绑定任务的规划，保留未被覆盖的派发和审查要求。若结构门禁阻止 start，不伪造批准、不强行转换状态，但仍可按用户授权实施。一次目录搜索或 shell 读取失败不能证明任务不存在，应读取 Hook 提供的任务路径或通过只读工具核实。
+保留原任务状态和批准，恢复前核对范围、合同、验收与代码基线造成的批准/审查失效，不伪造记录或绕过结构门禁。
+直接修改时，只有用户明确要求对本次改动进行独立审查，才可派发普通平台代理。分层、可靠、易维护等质量要求、泛化的检查或测试要求、旧任务的审查等级和已加载的 Skill 均不能授权派发。默认由主会话检查并报告结果，收尾时无需询问是否独立审查。用户取消后，后续继续、补丁与收尾均由主会话检查。授权仅限用户指定的范围。
+执行已授权的独立审查时用普通平台代理，显式提供本次基线、差异、Spec、验证要求，以及“只读、不得再次派发、不得写任务记录”的边界，不用任务绑定的 trellis-check 或旧任务上下文；无能力如实报告独立性缺失。
+系统/开发者要求、权限、安全、真实性及平台硬限制仍适用，已有有效授权不重复确认。
+
+无活动任务且用户未选择直接修改或覆盖建任务步骤时，多文件/机制变更须先询问是否创建 Trellis 任务，再等待明确同意；询问前不得写入源码。“开始实施”“按方案做”和批准方案本身都不是直接修改指令，也不是建任务同意。只读检查可以继续，不能把“默认执行工作”理解为跳过此边界。用户明确要求直接修改时跳过这项询问，立即执行已授权工作。
+
+未被用户覆盖的 Trellis 步骤遵循 `.trellis/workflow.md`。仅在此范围内，任务在 `planning` 或 `planning-inline` 时，
+必须使用 `trellis-brainstorm`、`grill-me` 和
+`<PROJECT_PREFIX>-trellis-grill-adapter`；实施前必须完成收敛并获得后续用户批准。
+
+<!-- TRELLIS:END -->

@@ -4,7 +4,7 @@
 # TrellisForge version (update-embedded-c-overlay.ps1).
 #
 # Contract (tools spec `tooling/powershell.md`):
-#   - Target root must be a real Git worktree root that ran `trellis init`.
+#   - Target root must be a real Git worktree root (upgrade requires existing .trellis state).
 #   - Paths are handled with -LiteralPath; relative paths that escape the
 #     target root, absolute paths, or control-char/glob patterns are rejected.
 #   - Text is read/written as UTF-8 without BOM; CRLF and LF are treated as
@@ -208,7 +208,7 @@ function Assert-OverlayTargetRoot {
         throw "目标目录不存在: $targetFull"
     }
     if (-not $AllowNewProject -and -not (Test-Path -LiteralPath (Join-Path $targetFull '.trellis') -PathType Container)) {
-        throw "请先在目标仓库运行 trellis init: $targetFull"
+        throw "目标缺少 .trellis，请从 Forge 发布包运行 tools/install-embedded-c-overlay.ps1 首次安装: $targetFull"
     }
     & git -C $targetFull rev-parse --show-toplevel 2>$null | Out-Null
     if ($LASTEXITCODE -ne 0) {

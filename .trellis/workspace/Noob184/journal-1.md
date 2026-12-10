@@ -610,3 +610,25 @@ trellis-implement(sonnet) 8/8 阶段交付 templates/embedded-c-overlay/.opencod
 ### Next Steps
 
 - 由 1.4 发布收尾任务更新正式版本清单、README 和接入指南。
+
+
+## Session 21: 归档 TrellisForge 1.4 发布收尾任务
+
+**Date**: 2026-12-11
+**Task**: 归档 TrellisForge 1.4 发布收尾任务
+**Package**: main
+**Branch**: `v1.4-development`
+
+### Summary
+
+完成正式发布包、四种历史来源升级和下游首装验收。工具测试 71 项及分发包端到端 4 项全部通过。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8f92493` | (see git log) |
+
+### Status
+
+[OK] **Completed**

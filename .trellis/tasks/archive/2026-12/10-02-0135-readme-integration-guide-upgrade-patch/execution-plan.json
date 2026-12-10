@@ -1,0 +1,124 @@
+{
+  "schema": 3,
+  "task": ".trellis/tasks/10-02-0135-readme-integration-guide-upgrade-patch",
+  "revision": 3,
+  "status": "approved",
+  "audit": {
+    "required": true,
+    "file": "execution-events.jsonl"
+  },
+  "created_by": "main-session",
+  "goal": "完成 TrellisForge 1.4 正式资产与安装升级验收",
+  "constraints": {
+    "forbidden_git_operations": [
+      "commit",
+      "push",
+      "tag",
+      "reset",
+      "restore-modified-source"
+    ],
+    "max_tasks": 8,
+    "max_edits_per_file": 5,
+    "allow_parallel_tasks": false
+  },
+  "tasks": [
+    {
+      "id": "release",
+      "title": "正式资产、工具与文档",
+      "objective": "完成 TrellisForge 1.4 正式资产与安装升级验收",
+      "status": "completed",
+      "depends_on": [],
+      "scope": {
+        "read": [
+          "README.md",
+          "VERSION",
+          "tools/**",
+          "docs/接入指南.md",
+          "templates/embedded-c-overlay/**",
+          "history/embedded-c-overlay/**",
+          "migrations/embedded-c-overlay/structural/1.3-to-1.4.json",
+          "tests/**",
+          "templates/language-adaptation/**"
+        ],
+        "write": [
+          "README.md",
+          "VERSION",
+          "tools/**",
+          "docs/接入指南.md",
+          "templates/embedded-c-overlay/**",
+          "history/embedded-c-overlay/**",
+          "migrations/embedded-c-overlay/structural/1.3-to-1.4.json",
+          "tests/**",
+          "templates/language-adaptation/**"
+        ]
+      },
+      "verification": {
+        "level": "minimal",
+        "required_checks": [
+          "assets"
+        ]
+      },
+      "verification_results": {
+        "assets": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T17:10:56Z",
+          "command": "assemble.py + history SHA-256 + package smoke",
+          "summary": "正式包共 530 个文件，清单 242 项。校验 207 个历史资产、265 个唯一对象、独占目录和失败恢复。"
+        }
+      }
+    },
+    {
+      "id": "verify-final",
+      "title": "正式包复核",
+      "objective": "验证来源兼容、静态检查和正式包",
+      "status": "completed",
+      "depends_on": [
+        "release"
+      ],
+      "scope": {
+        "read": [
+          "README.md",
+          "VERSION",
+          "tools/**",
+          "docs/接入指南.md",
+          "templates/embedded-c-overlay/**",
+          "history/embedded-c-overlay/**",
+          "migrations/embedded-c-overlay/structural/1.3-to-1.4.json",
+          "tests/**",
+          "templates/language-adaptation/**"
+        ],
+        "write": [
+          ".trellis/tasks/10-02-0135-readme-integration-guide-upgrade-patch/final-report.md",
+          ".trellis/tasks/10-02-0135-readme-integration-guide-upgrade-patch/prd.md"
+        ]
+      },
+      "verification": {
+        "level": "report",
+        "required_checks": [
+          "tests",
+          "diff"
+        ],
+        "report_path": "final-report.md"
+      },
+      "verification_results": {
+        "tests": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T17:14:20Z",
+          "command": "unittest + distribution acceptance",
+          "summary": "71 项工具全过，根/模板/下游为 271/278/278 项，仅两处预期跳过。最终分发包 4 项端到端全过。",
+          "artifact": ".trellis/tasks/10-02-0135-readme-integration-guide-upgrade-patch/final-report.md"
+        },
+        "diff": {
+          "result": "pass",
+          "exit_code": 0,
+          "time": "2026-12-10T17:14:20Z",
+          "command": "git diff --check + py_compile + PowerShell Parser",
+          "summary": "114 个 Python 文件及入口、三个 PS 工具与 16 个命令示例通过语法检查，发布资产及变更复核通过。"
+        }
+      }
+    }
+  ],
+  "approved_fingerprint": "c83b57fc13f98c4121e5f39fc78547ce65eee3a1e4cd5649749322dcc377e8da"
+}

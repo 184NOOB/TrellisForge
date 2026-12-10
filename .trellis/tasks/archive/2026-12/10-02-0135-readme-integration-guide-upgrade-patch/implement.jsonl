@@ -1,0 +1,10 @@
+{"file": ".trellis/spec/main/tooling/templates-and-docs.md", "reason": "确认发布收尾对模板、版本事实、history、README、接入指南的写入边界。"}
+{"file": ".trellis/spec/main/tooling/overlay-upgrade.md", "reason": "确认覆盖层安装/升级合同与结构迁移约定。"}
+{"file": ".trellis/spec/main/tooling/powershell.md", "reason": "安装器/升级器 PowerShell 兼容与解析要求。"}
+{"file": ".trellis/spec/main/tooling/python.md", "reason": "Python 脚本与单测约定。"}
+{"file": ".trellis/spec/shared/validation.md", "reason": "静态检查、单测与 `git diff --check` 验证边界。"}
+{"file": ".trellis/spec/shared/repository-layout.md", "reason": "仓库目录与交付物布局。"}
+{"file": ".trellis/spec/guides/index.md", "reason": "父/子任务树与收尾排序约定。"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "跨层数据流一致性思考。"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "复用既有工具与资产的思考。"}
+{"file": ".trellis/spec/main/tooling/index.md", "reason": "工具仓库的验证入口。"}
